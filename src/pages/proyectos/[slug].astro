@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ProjectTabs from '../../components/ProjectTabs/ProjectTabs.astro';
+import PinBoard from '../../components/PinBoard/PinBoard.astro';
 import EditorialGallery from '../../components/EditorialGallery/EditorialGallery.astro';
 import ProjectSpecs from '../../components/ProjectSpecs/ProjectSpecs.astro';
 import ResponsiveImage from '../../components/ResponsiveImage.astro';
@@ -65,6 +66,7 @@ const sections = project.services.map((service) => ({
 		? toProjectImageUrl(project.assetsFolder, service.gallery, service.video)
 		: undefined,
 	images: (service.images ?? []).map((filename) => toProjectImageUrl(project.assetsFolder, service.gallery, filename)),
+	instagramUrl: service.type === 'Redes Sociales' ? service.url : undefined,
 	videos: (service.videos ?? []).map((filename) => toProjectImageUrl(project.assetsFolder, service.gallery, filename))
 }));
 ---
@@ -190,6 +192,25 @@ const sections = project.services.map((service) => ({
 							</div>
 						) : (
 							<div class={styles.fullBleedGallery}>
+								{project.slug === 'gea-artesania' && section.isSocialMedia ? (
+									<PinBoard images={section.images} projectTitle={project.title} profile={{
+										avatar: '/images/projects/03-gea-artesania/redes-sociales/avatar-gea.png',
+										username: 'geartesania',
+										name: 'GEA | Pendientes, collares y más joyas',
+										stats: [['192', 'publicaciones'], ['909', 'seguidores'], ['266', 'seguidos']],
+										bio: ['💎 Solo existen 3 unidades de cada modelo', '👰 Regalos personalizados invitadas boda', '👇 Pedidos por DM'],
+										highlights: ['vosotras', 'proceso', 'gea', 'celebrities'].map((n) => ({ src: `/images/projects/03-gea-artesania/redes-sociales/destacada-${n}.png`, label: n.toUpperCase() }))
+									}} />
+								) : project.slug === 'g' && section.isSocialMedia ? (
+									<div class={styles.socialSoon}>
+										<ResponsiveImage src={section.images[0]} alt={`${project.title} Instagram`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 760px" widths={[480, 768, 1024, 1500]} />
+										<a class={styles.webVisitButton} href="https://www.instagram.com/tartaspuntog/" target="_blank" rel="noreferrer">
+											<span class={styles.webVisitLabel}><span>Ver Instagram</span></span>
+											<span class={styles.webVisitDomain}>@tartaspuntog</span>
+											<span class={styles.webVisitArrow} aria-hidden="true">&#8594;</span>
+										</a>
+									</div>
+								) : (
 								<EditorialGallery
 									images={section.images}
 									projectTitle={project.title}
@@ -204,6 +225,14 @@ const sections = project.services.map((service) => ({
 									insertBrandStatement={project.slug === 'g' && section.id === 'branding'}
 									containLastImage={project.slug === 'talleres-alonso' && section.id === 'branding'}
 								/>
+								)}
+								{section.instagramUrl && (
+									<a class={styles.webVisitButton} href={section.instagramUrl} target="_blank" rel="noreferrer">
+										<span class={styles.webVisitLabel}><span>Ver Instagram</span></span>
+										<span class={styles.webVisitDomain}>@{section.instagramUrl.replace(/\/$/, '').split('/').pop()}</span>
+										<span class={styles.webVisitArrow} aria-hidden="true">&#8594;</span>
+									</a>
+								)}
 							</div>
 						)
 					}
