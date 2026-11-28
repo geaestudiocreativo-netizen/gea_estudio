@@ -17,7 +17,7 @@ const project: ProjectFolderMetadata = {
 			type: 'Branding',
 			gallery: 'branding',
 			layout: 'branding-a',
-			images: ['05.jpg', 'real-taller.jpg', 'real-fachada.jpg', '04.jpg', 'real-polo-v2.jpg', '03.jpg', '02.jpg']
+			images: ['real-fachada.jpg', 'real-taller.jpg', '05.jpg', '04.jpg', 'real-polo-v2.jpg', '03.jpg', '02.jpg']
 		},
 		{
 			type: 'Web',
