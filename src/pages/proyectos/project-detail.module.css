@@ -808,7 +808,8 @@
 
 /* Cabecera del proyecto más compacta */
 .sectionTabsWrap {
-	margin-top: 2px;
+	/* deja ver el divisor bajo la descripción (el ::before tapa 4px por encima) */
+	margin-top: 8px;
 	padding-top: 6px;
 	padding-bottom: 8px;
 }
@@ -826,4 +827,22 @@
 		padding-top: 4px;
 		padding-bottom: 6px;
 	}
+}
+
+/* El logo del proyecto siempre por debajo de la barra superior */
+@media (min-width: 1024px) {
+	.page {
+		padding-top: 72px;
+	}
+}
+
+@media (max-width: 767px) {
+	.page {
+		padding-top: calc(62px + env(safe-area-inset-top));
+	}
+}
+
+/* Pestañas pegadas a la barra superior (más fina al hacer scroll) */
+.sectionTabsWrap {
+	top: 40px;
 }

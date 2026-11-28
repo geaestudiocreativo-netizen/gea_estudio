@@ -294,3 +294,15 @@
 		pointer-events: auto;
 	}
 }
+
+/* Barra superior más fina */
+.inner,
+.overlayHeader {
+	padding-top: calc(18px + env(safe-area-inset-top));
+	padding-bottom: 18px;
+}
+
+.nav[data-scrolled='true'] .inner {
+	padding-top: calc(12px + env(safe-area-inset-top));
+	padding-bottom: 12px;
+}

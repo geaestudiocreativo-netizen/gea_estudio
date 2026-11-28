@@ -24,6 +24,7 @@ const project: ProjectFolderMetadata = {
 				'cajas.jpg',
 				'mesa-logo.jpg',
 				'pegatina.jpg',
+				'tarjetas-visita.jpg',
 				'calle-toldo-azul.jpg',
 				'Mockup_poste.png'
 			]
