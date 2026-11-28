@@ -1,0 +1,30 @@
+---
+// Tablero de redes: posts impresos clavados con chinchetas sobre una pared crema.
+import ResponsiveImage from '../ResponsiveImage.astro';
+import styles from './PinBoard.module.css';
+
+interface Props {
+	images: readonly string[];
+	projectTitle: string;
+}
+
+const { images, projectTitle } = Astro.props as Props;
+---
+
+<div class={styles.wall}>
+	<ul class={styles.board}>
+		{images.map((image, index) => (
+			<li class={styles.card}>
+				<span class={styles.pin} aria-hidden="true"></span>
+				<ResponsiveImage
+					src={image}
+					alt={`${projectTitle} post ${index + 1}`}
+					loading={index < 6 ? 'eager' : 'lazy'}
+					decoding="async"
+					sizes="(max-width: 767px) 32vw, 300px"
+					widths={[240, 360, 480]}
+				/>
+			</li>
+		))}
+	</ul>
+</div>

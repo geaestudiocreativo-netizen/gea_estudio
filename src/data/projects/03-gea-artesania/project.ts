@@ -25,7 +25,7 @@ const project: ProjectFolderMetadata = {
 				'IMG_8274.JPG', 'IMG_8832.JPG'
 			] },
 		{ type: 'Redes Sociales', gallery: 'redes-sociales', url: 'https://www.instagram.com/geartesania/', images: [
-				'ig-mockup-perfil.jpg', 'ig_1.png'
+				'tablero-01.jpg', 'tablero-02.jpg', 'tablero-03.jpg', 'tablero-04.jpg', 'tablero-05.jpg', 'tablero-06.jpg', 'tablero-07.jpg', 'tablero-08.jpg', 'tablero-09.jpg', 'tablero-10.jpg', 'tablero-11.jpg', 'tablero-12.jpg', 'tablero-13.jpg', 'tablero-14.jpg', 'tablero-15.jpg', 'tablero-16.jpg', 'tablero-17.jpg', 'tablero-18.jpg', 'tablero-19.jpg', 'tablero-20.jpg', 'tablero-21.jpg', 'tablero-22.jpg', 'tablero-23.jpg', 'tablero-24.jpg', 'tablero-25.jpg', 'tablero-26.jpg', 'tablero-27.jpg', 'tablero-28.jpg', 'tablero-29.jpg', 'tablero-30.jpg', 'tablero-31.jpg', 'tablero-32.jpg', 'tablero-33.jpg', 'tablero-34.jpg', 'tablero-35.jpg', 'tablero-36.jpg', 'tablero-37.jpg', 'tablero-38.jpg', 'tablero-39.jpg', 'tablero-40.jpg', 'tablero-41.jpg', 'tablero-42.jpg', 'tablero-43.jpg', 'tablero-44.jpg', 'tablero-45.jpg', 'tablero-46.jpg', 'tablero-47.jpg', 'tablero-48.jpg'
 			], videos: ['video-01.optimized.mp4', 'video-02.optimized.mp4', 'video-03.optimized.mp4'] }
 	],
 	gallery: {

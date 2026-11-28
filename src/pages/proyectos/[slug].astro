@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ProjectTabs from '../../components/ProjectTabs/ProjectTabs.astro';
+import PinBoard from '../../components/PinBoard/PinBoard.astro';
 import EditorialGallery from '../../components/EditorialGallery/EditorialGallery.astro';
 import ProjectSpecs from '../../components/ProjectSpecs/ProjectSpecs.astro';
 import ResponsiveImage from '../../components/ResponsiveImage.astro';
@@ -191,6 +192,9 @@ const sections = project.services.map((service) => ({
 							</div>
 						) : (
 							<div class={styles.fullBleedGallery}>
+								{project.slug === 'gea-artesania' && section.isSocialMedia ? (
+									<PinBoard images={section.images} projectTitle={project.title} />
+								) : (
 								<EditorialGallery
 									images={section.images}
 									projectTitle={project.title}
@@ -205,6 +209,7 @@ const sections = project.services.map((service) => ({
 									insertBrandStatement={project.slug === 'g' && section.id === 'branding'}
 									containLastImage={project.slug === 'talleres-alonso' && section.id === 'branding'}
 								/>
+								)}
 								{section.instagramUrl && (
 									<a class={styles.webVisitButton} href={section.instagramUrl} target="_blank" rel="noreferrer">
 										<span class={styles.webVisitLabel}><span>Ver Instagram</span></span>
