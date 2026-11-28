@@ -268,3 +268,31 @@
 		padding-left: 16px;
 	}
 }
+
+/* Nombre de la marca con el mismo estilo que el título de las cards de la home */
+.brandName {
+	font-family: 'Satoshi', sans-serif;
+	font-size: 18px;
+	font-weight: 400;
+	line-height: 1.1;
+	letter-spacing: 0.1em;
+	color: #1e1e1e;
+}
+
+@media (max-width: 767px) {
+	.brandName {
+		font-size: 13px;
+		letter-spacing: 0.16em;
+	}
+}
+
+/* Divisor vertical justo después del nombre de la marca */
+@media (max-width: 767px) {
+	.folioRowLogo {
+		grid-template-columns: auto minmax(0, 1fr);
+	}
+
+	.brandName {
+		white-space: nowrap;
+	}
+}
