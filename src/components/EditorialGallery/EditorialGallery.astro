@@ -58,8 +58,7 @@ const toOrderedBlocks = (orderedImages: readonly string[]) => {
 
 // Talleres: primera imagen sola y completa, fila de 3, frase, imagen ancha y el resto por parejas
 const blocks = leadRow ? [] : toOrderedBlocks(images);
-const leadPairs: string[][] = [];
-if (leadRow) for (let i = 4; i < images.length; i += 2) leadPairs.push(images.slice(i, i + 2));
+
 // Pie de foto tipo revista: "01 — Logotipo"
 // Numeración correlativa solo entre las imágenes que llevan pie
 const captionNumbers = new Map<string, number>();
@@ -133,36 +132,13 @@ const videoPoster = (video: string) => {
 			))}
 		</div>
 	) : leadRow ? (
-		<div class={`${styles.layout7} ${styles.leadRowGallery} ${hasCaptions ? styles.captioned : ''}`}>
-			<figure class={`${styles.item} ${styles.leadItem}`}>
-				<ResponsiveImage src={images[0]} alt={`${projectTitle} editorial 1`} loading="eager" decoding="async" sizes="100vw" widths={[640, 960, 1280, 1600, 1920]} />
-				{caption(images[0]) && <figcaption class={styles.caption}>{caption(images[0])}</figcaption>}
-			</figure>
-			{images[1] && (
-				<figure class={`${styles.item} ${styles.item4}`}>
-					<ResponsiveImage src={images[1]} alt={`${projectTitle} editorial 2`} loading="lazy" decoding="async" sizes="100vw" widths={[640, 960, 1280, 1600, 1920]} />
-					{caption(images[1]) && <figcaption class={styles.caption}>{caption(images[1])}</figcaption>}
+		<div class={`${styles.mz} ${hasCaptions ? styles.captioned : ''}`}>
+			{images.map((image, i) => (
+				<figure class={`${styles.mzItem} ${styles[`mz${i + 1}`]}`}>
+					<ResponsiveImage src={image} alt={`${projectTitle} editorial ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" sizes={i < 2 ? '100vw' : '(max-width: 767px) 100vw, 60vw'} widths={[480, 768, 960, 1280, 1600, 1920]} />
+					{caption(image) && <figcaption class={styles.caption}>{caption(image)}</figcaption>}
 				</figure>
-			)}
-			<div class={styles.tailRow} style="--tail-cols: 2">
-				{images.slice(2, 4).map((image, i) => (
-					<figure class={`${styles.item} ${styles.tailItem}`}>
-						<ResponsiveImage src={image} alt={`${projectTitle} editorial ${i + 3}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 33vw" widths={[480, 768, 960, 1280]} />
-						{caption(image) && <figcaption class={styles.caption}>{caption(image)}</figcaption>}
-					</figure>
-				))}
-			</div>
-			{statement && <div class={styles.brandStatement}><p>{statement}</p></div>}
-			{leadPairs.map((pair, p) => (
-				<div class={`${styles.tailRow} ${styles.leadPair}`} style={`--tail-cols: ${pair.length}`}>
-					{pair.map((image, i) => (
-						<figure class={`${styles.item} ${styles.tailItem}`}>
-							<ResponsiveImage src={image} alt={`${projectTitle} editorial ${5 + p * 2 + i}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 50vw" widths={[480, 768, 960, 1280]} />
-							{caption(image) && <figcaption class={styles.caption}>{caption(image)}</figcaption>}
-						</figure>
-					))}
-				</div>
-			))}
+			)).flatMap((fig, i) => (i === 3 && statement ? [fig, <div class={`${styles.brandStatement} ${styles.mzStatement}`}><p>{statement}</p></div>] : [fig]))}
 		</div>
 	) : (
 		blocks.map((blockImages, blockIndex) => (
