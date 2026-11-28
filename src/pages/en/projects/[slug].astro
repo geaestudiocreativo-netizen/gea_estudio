@@ -220,7 +220,7 @@ const sections = project.services.map((service) => ({
 						/>
 								)}
 								{section.instagramUrl && (
-									<a class={styles.webVisitButton} href={section.instagramUrl} target="_blank" rel="noreferrer">
+									<a class={`${styles.webVisitButton} ${styles.webVisitDark}`} href={section.instagramUrl} target="_blank" rel="noreferrer">
 										<span class={styles.webVisitLabel}><span>View Instagram</span></span>
 										<span class={styles.webVisitDomain}>@{section.instagramUrl.replace(/\/$/, '').split('/').pop()}</span>
 										<span class={styles.webVisitArrow} aria-hidden="true">&#8594;</span>
