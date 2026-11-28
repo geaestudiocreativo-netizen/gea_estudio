@@ -24,8 +24,8 @@ const project: ProjectFolderMetadata = {
 				'IMG_5690.jpg', 'IMG_7291.JPG', 'IMG_7812.JPG', 'IMG_7821.JPG',
 				'IMG_8274.JPG', 'IMG_8832.JPG'
 			] },
-		{ type: 'Redes Sociales', gallery: 'redes-sociales', images: [
-				'ig_1.png', 'ig_2.jpg', 'ig_3.jpg', 'ig_4.jpg'
+		{ type: 'Redes Sociales', gallery: 'redes-sociales', url: 'https://www.instagram.com/geartesania/', images: [
+				'ig-mockup-perfil.jpg', 'ig_1.png'
 			], videos: ['video-01.optimized.mp4', 'video-02.optimized.mp4', 'video-03.optimized.mp4'] }
 	],
 	gallery: {

@@ -41,6 +41,7 @@ export type ProjectServiceMetadata =
 			gallery: 'stack' | 'fotografia' | 'redes-sociales';
 			images?: string[];
 			videos?: string[];
+			url?: string;
 	  };
 
 export interface ProjectFolderMetadata {

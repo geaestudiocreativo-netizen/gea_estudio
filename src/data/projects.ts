@@ -27,6 +27,7 @@ type ProjectService =
 			gallery: 'stack' | 'fotografia' | 'redes-sociales';
 			images?: string[];
 			videos?: string[];
+			url?: string;
 	  };
 
 export interface Project {
@@ -102,7 +103,8 @@ export const projects: Project[] = projectMetadata.map((meta) => {
 			type: service.type,
 			gallery: service.gallery,
 			images: service.images,
-			videos: service.videos
+			videos: service.videos,
+			url: service.url
 		};
 	});
 

@@ -65,6 +65,7 @@ const sections = project.services.map((service) => ({
 		? toProjectImageUrl(project.assetsFolder, service.gallery, service.video)
 		: undefined,
 	images: (service.images ?? []).map((filename) => toProjectImageUrl(project.assetsFolder, service.gallery, filename)),
+	instagramUrl: service.type === 'Redes Sociales' ? service.url : undefined,
 	videos: (service.videos ?? []).map((filename) => toProjectImageUrl(project.assetsFolder, service.gallery, filename))
 }));
 ---
@@ -204,6 +205,13 @@ const sections = project.services.map((service) => ({
 									insertBrandStatement={project.slug === 'g' && section.id === 'branding'}
 									containLastImage={project.slug === 'talleres-alonso' && section.id === 'branding'}
 								/>
+								{section.instagramUrl && (
+									<a class={styles.webVisitButton} href={section.instagramUrl} target="_blank" rel="noreferrer">
+										<span class={styles.webVisitLabel}><span>Ver Instagram</span></span>
+										<span class={styles.webVisitDomain}>@{section.instagramUrl.replace(/\/$/, '').split('/').pop()}</span>
+										<span class={styles.webVisitArrow} aria-hidden="true">&#8594;</span>
+									</a>
+								)}
 							</div>
 						)
 					}
