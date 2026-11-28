@@ -59,7 +59,7 @@ const toOrderedBlocks = (orderedImages: readonly string[]) => {
 // Talleres: primera imagen sola y completa, fila de 3, frase, imagen ancha y el resto por parejas
 const blocks = leadRow ? [] : toOrderedBlocks(images);
 const leadPairs: string[][] = [];
-if (leadRow) for (let i = 5; i < images.length; i += 2) leadPairs.push(images.slice(i, i + 2));
+if (leadRow) for (let i = 4; i < images.length; i += 2) leadPairs.push(images.slice(i, i + 2));
 // Pie de foto tipo revista: "01 — Logotipo"
 // Numeración correlativa solo entre las imágenes que llevan pie
 const captionNumbers = new Map<string, number>();
@@ -144,8 +144,8 @@ const videoPoster = (video: string) => {
 					{caption(images[1]) && <figcaption class={styles.caption}>{caption(images[1])}</figcaption>}
 				</figure>
 			)}
-			<div class={styles.tailRow} style="--tail-cols: 3">
-				{images.slice(2, 5).map((image, i) => (
+			<div class={styles.tailRow} style="--tail-cols: 2">
+				{images.slice(2, 4).map((image, i) => (
 					<figure class={`${styles.item} ${styles.tailItem}`}>
 						<ResponsiveImage src={image} alt={`${projectTitle} editorial ${i + 3}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 33vw" widths={[480, 768, 960, 1280]} />
 						{caption(image) && <figcaption class={styles.caption}>{caption(image)}</figcaption>}
@@ -157,7 +157,7 @@ const videoPoster = (video: string) => {
 				<div class={`${styles.tailRow} ${styles.leadPair}`} style={`--tail-cols: ${pair.length}`}>
 					{pair.map((image, i) => (
 						<figure class={`${styles.item} ${styles.tailItem}`}>
-							<ResponsiveImage src={image} alt={`${projectTitle} editorial ${6 + p * 2 + i}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 50vw" widths={[480, 768, 960, 1280]} />
+							<ResponsiveImage src={image} alt={`${projectTitle} editorial ${5 + p * 2 + i}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 50vw" widths={[480, 768, 960, 1280]} />
 							{caption(image) && <figcaption class={styles.caption}>{caption(image)}</figcaption>}
 						</figure>
 					))}
