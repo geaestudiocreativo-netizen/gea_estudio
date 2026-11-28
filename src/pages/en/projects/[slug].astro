@@ -192,6 +192,7 @@ const sections = project.services.map((service) => ({
 									locale="en"
 											frameFirstImages={project.slug === 'g' && section.id === 'branding'}
 									naturalTail={project.slug === 'g' && section.id === 'branding'}
+									leadRow={['talleres-alonso', 'glow', 'gea-artesania'].includes(project.slug) && section.id === 'branding'}
 											insertBrandStatement={project.slug === 'g' && section.id === 'branding'}
 											containLastImage={project.slug === 'talleres-alonso' && section.id === 'branding'}
 											singleColumn={section.isSocialMedia}

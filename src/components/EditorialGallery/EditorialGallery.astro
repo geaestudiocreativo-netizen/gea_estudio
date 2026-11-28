@@ -13,6 +13,7 @@ interface Props {
 	layout?: 'editorial' | 'vertical';
 	frameFirstImages?: boolean;
 	naturalTail?: boolean;
+	leadRow?: boolean;
 	insertBrandStatement?: boolean;
 	containLastImage?: boolean;
 	singleColumn?: boolean;
@@ -28,6 +29,7 @@ const {
 	layout = 'editorial',
 	frameFirstImages = false,
 	naturalTail = false,
+	leadRow = false,
 	insertBrandStatement = false,
 	containLastImage = false,
 	singleColumn = false,
@@ -54,7 +56,9 @@ const toOrderedBlocks = (orderedImages: readonly string[]) => {
 	return orderedBlocks;
 };
 
-const blocks = toOrderedBlocks(images);
+// Talleres: primera imagen sola y completa, fila de 3, frase, imagen ancha y el resto por parejas
+const blocks = leadRow ? [] : toOrderedBlocks(images);
+
 // Pie de foto tipo revista: "01 — Logotipo"
 // Numeración correlativa solo entre las imágenes que llevan pie
 const captionNumbers = new Map<string, number>();
@@ -126,6 +130,15 @@ const videoPoster = (video: string) => {
 					/>
 				</figure>
 			))}
+		</div>
+	) : leadRow ? (
+		<div class={`${styles.mz} ${hasCaptions ? styles.captioned : ''}`}>
+			{images.map((image, i) => (
+				<figure class={`${styles.mzItem} ${styles[`mz${i + 1}`]}`}>
+					<ResponsiveImage src={image} alt={`${projectTitle} editorial ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" sizes={i < 2 ? '100vw' : '(max-width: 767px) 100vw, 60vw'} widths={[480, 768, 960, 1280, 1600, 1920]} />
+					{caption(image) && <figcaption class={styles.caption}>{caption(image)}</figcaption>}
+				</figure>
+			)).flatMap((fig, i) => (i === 3 && statement ? [fig, <div class={`${styles.brandStatement} ${styles.mzStatement}`}><p>{statement}</p></div>] : [fig]))}
 		</div>
 	) : (
 		blocks.map((blockImages, blockIndex) => (
@@ -207,7 +220,7 @@ const videoPoster = (video: string) => {
 							</div>
 
 							{
-								statement && blockIndex === 0 && blockImages[4] && (
+								!naturalTail && statement && blockIndex === 0 && blockImages[4] && (
 									<div class={styles.brandStatement}>
 														<p>{statement}</p>
 									</div>
@@ -250,8 +263,36 @@ const videoPoster = (video: string) => {
 							}
 
 							{
+								naturalTail && statement && blockIndex === 0 && blockImages[4] && (
+									<div class={styles.brandStatement}>
+														<p>{statement}</p>
+									</div>
+
+									<script>
+										const galleryVideos = document.querySelectorAll<HTMLVideoElement>('[data-video-src]');
+										const galleryObserver = new IntersectionObserver((entries) => {
+											entries.forEach((entry) => {
+												if (!entry.isIntersecting) return;
+												const video = entry.target as HTMLVideoElement;
+												const source = video.dataset.videoSrc;
+												if (source && !video.src) {
+													video.src = source;
+													video.load();
+													void video.play().catch(() => { video.controls = true; });
+												}
+												galleryObserver.unobserve(video);
+											});
+										}, { rootMargin: '300px 0px' });
+
+										galleryVideos.forEach((video) => galleryObserver.observe(video));
+									</script>
+								)
+							}
+
+
+							{
 								naturalTail && blockImages.length > 4 && (
-									<div class={styles.tailRow} style={`--tail-cols: ${blockImages.length - 4 === 4 ? 2 : Math.min(blockImages.length - 4, 3)}`}>
+									<div class={styles.tailRow} style={`--tail-cols: ${blockImages.length - 4 === 4 ? 1 : Math.min(blockImages.length - 4, 3)}`} data-single={blockImages.length - 4 === 4 ? 'true' : undefined}>
 										{blockImages.slice(4).map((image, i) => (
 											<figure class={`${styles.item} ${styles.tailItem}`}>
 												<ResponsiveImage
