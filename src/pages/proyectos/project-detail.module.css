@@ -247,8 +247,8 @@
 	gap: 12px;
 	padding: 12px 14px 12px 20px;
 	border-radius: 999px;
-	background: #160c07;
-	color: #f5ecdf;
+	background: #f2efe9;
+	color: #1a1816;
 	font-family: 'Satoshi', sans-serif;
 	font-size: 13px;
 	font-weight: 500;
@@ -256,7 +256,7 @@
 	line-height: 1;
 	text-transform: uppercase;
 	text-decoration: none;
-	box-shadow: 0 10px 30px rgba(22, 12, 7, 0.28);
+	box-shadow: 0 10px 30px rgba(22, 12, 7, 0.35);
 	transition: background 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
@@ -271,8 +271,8 @@
 	width: 30px;
 	height: 30px;
 	border-radius: 50%;
-	background: #ada175;
-	color: #160c07;
+	background: #1a1816;
+	color: #f2efe9;
 	font-size: 17px;
 	line-height: 1;
 	transform: rotate(-45deg);
