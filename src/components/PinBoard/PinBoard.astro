@@ -3,15 +3,47 @@
 import ResponsiveImage from '../ResponsiveImage.astro';
 import styles from './PinBoard.module.css';
 
+interface Profile {
+	avatar: string;
+	username: string;
+	name: string;
+	stats: Array<[string, string]>;
+	bio: string[];
+	highlights: Array<{ src: string; label: string }>;
+}
+
 interface Props {
 	images: readonly string[];
 	projectTitle: string;
+	profile?: Profile;
 }
 
-const { images, projectTitle } = Astro.props as Props;
+const { images, projectTitle, profile } = Astro.props as Props;
 ---
 
 <div class={styles.wall}>
+	{profile && (
+		<header class={styles.profile}>
+			<p class={styles.username}>{profile.username}</p>
+			<div class={styles.profileTop}>
+				<img class={styles.avatar} src={profile.avatar} alt={profile.username} width="160" height="160" loading="lazy" />
+				<div>
+					<p class={styles.name}>{profile.name}</p>
+					<dl class={styles.stats}>
+						{profile.stats.map(([value, label]) => (
+							<div><dt>{value}</dt><dd>{label}</dd></div>
+						))}
+					</dl>
+				</div>
+			</div>
+			<ul class={styles.bio}>{profile.bio.map((line) => <li>{line}</li>)}</ul>
+			<ul class={styles.highlights}>
+				{profile.highlights.map((h) => (
+					<li><img src={h.src} alt="" width="120" height="120" loading="lazy" /><span>{h.label}</span></li>
+				))}
+			</ul>
+		</header>
+	)}
 	<ul class={styles.board}>
 		{images.map((image, index) => (
 			<li class={styles.card}>

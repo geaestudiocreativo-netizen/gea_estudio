@@ -193,14 +193,22 @@ const sections = project.services.map((service) => ({
 						) : (
 							<div class={styles.fullBleedGallery}>
 								{project.slug === 'gea-artesania' && section.isSocialMedia ? (
-									<PinBoard images={section.images} projectTitle={project.title} />
+									<PinBoard images={section.images} projectTitle={project.title} profile={{
+										avatar: '/images/projects/03-gea-artesania/redes-sociales/avatar-gea.png',
+										username: 'geartesania',
+										name: 'GEA | Pendientes, collares y más joyas',
+										stats: [['192', 'publicaciones'], ['909', 'seguidores'], ['266', 'seguidos']],
+										bio: ['💎 Solo existen 3 unidades de cada modelo', '👰 Regalos personalizados invitadas boda', '👇 Pedidos por DM'],
+										highlights: ['vosotras', 'proceso', 'gea', 'celebrities'].map((n) => ({ src: `/images/projects/03-gea-artesania/redes-sociales/destacada-${n}.png`, label: n.toUpperCase() }))
+									}} />
 								) : project.slug === 'g' && section.isSocialMedia ? (
 									<div class={styles.socialSoon}>
 										<ResponsiveImage src={section.images[0]} alt={`${project.title} Instagram`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 760px" widths={[480, 768, 1024, 1500]} />
-										<span class={`${styles.webVisitButton} ${styles.webVisitSoon}`}>
-											<span class={styles.webVisitLabel}><span>Instagram</span></span>
-											<span class={styles.webVisitDomain}>Próximamente</span>
-										</span>
+										<a class={styles.webVisitButton} href="https://www.instagram.com/tartaspuntog/" target="_blank" rel="noreferrer">
+											<span class={styles.webVisitLabel}><span>Ver Instagram</span></span>
+											<span class={styles.webVisitDomain}>@tartaspuntog</span>
+											<span class={styles.webVisitArrow} aria-hidden="true">&#8594;</span>
+										</a>
 									</div>
 								) : (
 								<EditorialGallery
