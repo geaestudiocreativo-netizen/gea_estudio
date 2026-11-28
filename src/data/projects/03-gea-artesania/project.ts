@@ -15,7 +15,7 @@ const project: ProjectFolderMetadata = {
 	services: [
 		// TODO
 		{ type: 'Branding', gallery: 'branding', layout: 'branding-d', images: [
-				'branding-02.jpg', 'branding-03.png','branding-05.jpg'
+				'logo-gea-artesania.jpg', 'paleta-gea-artesania.jpg', 'branding-05.jpg', 'branding-02.jpg', 'branding-03.png'
 			] },
 		{ type: 'Fotografía', gallery: 'fotografia', images: [
 				'IMG_0143.jpg', 'IMG_0568.jpg', 'IMG_0743.JPG', 'IMG_0856.jpg',
