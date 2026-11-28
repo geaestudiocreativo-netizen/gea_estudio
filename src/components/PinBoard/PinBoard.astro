@@ -1,5 +1,6 @@
 ---
-// Tablero de redes: posts impresos clavados con chinchetas sobre una pared crema.
+// Perfil de Instagram maquetado en HTML, con el mismo aire que el mockup de .G:
+// cabecera con flecha y usuario, avatar + cifras, bio, botones claros, iconos y rejilla de 3 columnas.
 import ResponsiveImage from '../ResponsiveImage.astro';
 import styles from './PinBoard.module.css';
 
@@ -22,42 +23,44 @@ const { images, projectTitle, profile } = Astro.props as Props;
 ---
 
 <div class={styles.wall}>
-	{profile && (
-		<header class={styles.profile}>
-			<p class={styles.username}>{profile.username}</p>
-			<div class={styles.profileTop}>
-				<img class={styles.avatar} src={profile.avatar} alt={profile.username} width="160" height="160" loading="lazy" />
-				<div>
-					<p class={styles.name}>{profile.name}</p>
+	<div class={styles.phone}>
+		{profile && (
+			<header class={styles.profile}>
+				<p class={styles.topbar}>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+					<span>{profile.username}</span>
+				</p>
+				<div class={styles.profileTop}>
+					<img class={styles.avatar} src={profile.avatar} alt={profile.username} width="160" height="160" loading="lazy" />
 					<dl class={styles.stats}>
 						{profile.stats.map(([value, label]) => (
 							<div><dt>{value}</dt><dd>{label}</dd></div>
 						))}
 					</dl>
 				</div>
-			</div>
-			<ul class={styles.bio}>{profile.bio.map((line) => <li>{line}</li>)}</ul>
-			{profile.highlights?.length ? (
-				<ul class={styles.highlights}>
-					{profile.highlights.map((h) => (
-						<li><img src={h.src} alt="" width="120" height="120" loading="lazy" /><span>{h.label}</span></li>
-					))}
-				</ul>
-			) : null}
-		</header>
-	)}
-	<ul class={styles.board}>
-		{images.map((image, index) => (
-			<li class={styles.card}>
-				<ResponsiveImage
-					src={image}
-					alt={`${projectTitle} post ${index + 1}`}
-					loading={index < 6 ? 'eager' : 'lazy'}
-					decoding="async"
-					sizes="(max-width: 767px) 32vw, 300px"
-					widths={[240, 360, 480]}
-				/>
-			</li>
-		))}
-	</ul>
+				<p class={styles.name}>{profile.name}</p>
+				<ul class={styles.bio}>{profile.bio.map((line) => <li>{line}</li>)}</ul>
+				<div class={styles.actions} aria-hidden="true"><span>Seguir</span><span>Contactar</span><span>Mensaje</span></div>
+				<div class={styles.tabs} aria-hidden="true">
+					<svg viewBox="0 0 24 24"><path d="M4 4h4v4H4zM10 4h4v4h-4zM16 4h4v4h-4zM4 10h4v4H4zM10 10h4v4h-4zM16 10h4v4h-4zM4 16h4v4H4zM10 16h4v4h-4zM16 16h4v4h-4z" fill="currentColor" /></svg>
+					<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="M3.5 8.5h17M9 3.5l2.5 5M14.5 3.5l2.5 5" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="M10.5 11.5v5l4-2.5z" fill="currentColor" /></svg>
+					<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4" /><circle cx="12" cy="11" r="2.8" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="M6.8 20.5c.8-3 2.8-4.5 5.2-4.5s4.4 1.5 5.2 4.5" fill="none" stroke="currentColor" stroke-width="1.4" /></svg>
+				</div>
+			</header>
+		)}
+		<ul class={styles.board}>
+			{images.map((image, index) => (
+				<li class={styles.card}>
+					<ResponsiveImage
+						src={image}
+						alt={`${projectTitle} post ${index + 1}`}
+						loading={index < 6 ? 'eager' : 'lazy'}
+						decoding="async"
+						sizes="(max-width: 767px) 25vw, 190px"
+						widths={[240, 360, 480]}
+					/>
+				</li>
+			))}
+		</ul>
+	</div>
 </div>
