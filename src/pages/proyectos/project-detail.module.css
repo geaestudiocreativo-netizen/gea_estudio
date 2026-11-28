@@ -291,7 +291,7 @@
 	overflow: hidden;
 	padding-block: 0.15em;
 	line-height: 1.3;
-	font-size: 0.85em;
+	font-size: 1em;
 	font-weight: 400;
 	letter-spacing: 0.02em;
 	text-transform: lowercase;
@@ -888,7 +888,7 @@
 	display: grid;
 	justify-items: center;
 	padding: clamp(24px, 5vw, 72px) 16px clamp(96px, 10vw, 140px);
-	background: #ebeae6;
+	background: #f2efe9;
 }
 
 .socialSoon img {
