@@ -187,3 +187,84 @@
 .folioRowJoined > div:last-child {
 	text-align: center;
 }
+
+/* Logo dentro de una celda con divisores, al lado del tipo de negocio */
+.folioRowLogo {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: stretch;
+	gap: 0;
+	padding: 0;
+	border-image: conic-gradient(rgba(26, 24, 22, 0.12) 0 0) 1 / 0 0 1px / 0 100vw;
+}
+
+.logoCell {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 14px 22px 14px 0;
+	border-right: 1px solid rgba(26, 24, 22, 0.12);
+}
+
+.logo {
+	display: block;
+	width: auto;
+	height: clamp(30px, 3.2vw, 40px);
+	max-width: 130px;
+	object-fit: contain;
+	filter: brightness(0) saturate(100%);
+	opacity: 0.9;
+}
+
+.logo.logoWide {
+	height: auto;
+	width: clamp(120px, 14vw, 170px);
+	max-width: none;
+}
+
+.folioRowLogo > .sectorCell,
+.folioRowLogo > div:last-child {
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	margin-left: 0;
+	padding-left: 22px;
+	text-align: left;
+}
+
+/* Nombre de la marca en la celda (en vez del logo) */
+.brandName {
+	margin: 0;
+	font-family: 'Panchang', sans-serif;
+	font-size: clamp(15px, 1.5vw, 20px);
+	font-weight: 600;
+	line-height: 1.1;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+	color: #1a1816;
+	white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+	.brandName {
+		font-size: 13px;
+		white-space: normal;
+	}
+
+	.folioRowLogo {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.logoCell {
+		padding-right: 16px;
+		justify-content: flex-start;
+	}
+
+	.brandName {
+		text-align: left;
+	}
+
+	.folioRowLogo > div:last-child {
+		padding-left: 16px;
+	}
+}
