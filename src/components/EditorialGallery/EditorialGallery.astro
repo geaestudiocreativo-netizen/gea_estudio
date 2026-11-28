@@ -207,7 +207,7 @@ const videoPoster = (video: string) => {
 							</div>
 
 							{
-								statement && blockIndex === 0 && blockImages[4] && (
+								!naturalTail && statement && blockIndex === 0 && blockImages[4] && (
 									<div class={styles.brandStatement}>
 														<p>{statement}</p>
 									</div>
@@ -248,6 +248,34 @@ const videoPoster = (video: string) => {
 									</figure>
 								)
 							}
+
+							{
+								naturalTail && statement && blockIndex === 0 && blockImages[4] && (
+									<div class={styles.brandStatement}>
+														<p>{statement}</p>
+									</div>
+
+									<script>
+										const galleryVideos = document.querySelectorAll<HTMLVideoElement>('[data-video-src]');
+										const galleryObserver = new IntersectionObserver((entries) => {
+											entries.forEach((entry) => {
+												if (!entry.isIntersecting) return;
+												const video = entry.target as HTMLVideoElement;
+												const source = video.dataset.videoSrc;
+												if (source && !video.src) {
+													video.src = source;
+													video.load();
+													void video.play().catch(() => { video.controls = true; });
+												}
+												galleryObserver.unobserve(video);
+											});
+										}, { rootMargin: '300px 0px' });
+
+										galleryVideos.forEach((video) => galleryObserver.observe(video));
+									</script>
+								)
+							}
+
 
 							{
 								naturalTail && blockImages.length > 4 && (
