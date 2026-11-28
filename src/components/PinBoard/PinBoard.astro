@@ -49,7 +49,6 @@ const { images, projectTitle, profile } = Astro.props as Props;
 	<ul class={styles.board}>
 		{images.map((image, index) => (
 			<li class={styles.card}>
-				<span class={styles.pin} aria-hidden="true"></span>
 				<ResponsiveImage
 					src={image}
 					alt={`${projectTitle} post ${index + 1}`}
