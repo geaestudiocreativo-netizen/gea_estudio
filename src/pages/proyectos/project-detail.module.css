@@ -841,3 +841,8 @@
 		padding-top: calc(62px + env(safe-area-inset-top));
 	}
 }
+
+/* Pestañas pegadas a la barra superior (más fina al hacer scroll) */
+.sectionTabsWrap {
+	top: 40px;
+}

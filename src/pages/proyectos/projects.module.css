@@ -190,3 +190,8 @@
 	margin-top: 4px;
 	line-height: 1.2;
 }
+
+/* Filtros pegados a la barra superior (más fina al hacer scroll) */
+.filtersSticky {
+	top: 40px;
+}
