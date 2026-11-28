@@ -177,3 +177,13 @@
 	transform: translateX(-50%);
 	background: rgba(26, 24, 22, 0.12);
 }
+
+/* Negocio centrado */
+.folioRowJoined {
+	justify-content: center;
+}
+
+.folioRowJoined > div,
+.folioRowJoined > div:last-child {
+	text-align: center;
+}

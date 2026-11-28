@@ -828,3 +828,16 @@
 		padding-bottom: 6px;
 	}
 }
+
+/* El logo del proyecto siempre por debajo de la barra superior */
+@media (min-width: 1024px) {
+	.page {
+		padding-top: clamp(100px, 7.2vw, 112px);
+	}
+}
+
+@media (max-width: 767px) {
+	.page {
+		padding-top: calc(94px + env(safe-area-inset-top));
+	}
+}
