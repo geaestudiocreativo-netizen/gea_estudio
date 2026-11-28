@@ -808,7 +808,8 @@
 
 /* Cabecera del proyecto más compacta */
 .sectionTabsWrap {
-	margin-top: 2px;
+	/* deja ver el divisor bajo la descripción (el ::before tapa 4px por encima) */
+	margin-top: 8px;
 	padding-top: 6px;
 	padding-bottom: 8px;
 }
