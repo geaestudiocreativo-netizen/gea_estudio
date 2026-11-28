@@ -880,3 +880,28 @@
 .sectionTabsWrap {
 	top: 40px;
 }
+
+/* .G redes: perfil de Instagram en grande + botón "próximamente" (sin enlace) */
+.socialSoon {
+	display: grid;
+	justify-items: center;
+	padding: clamp(24px, 5vw, 72px) 16px clamp(96px, 10vw, 140px);
+	background: #ebeae6;
+}
+
+.socialSoon img {
+	display: block;
+	width: min(100%, 760px);
+	height: auto;
+}
+
+.webVisitSoon {
+	cursor: default;
+	padding-right: 22px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.webVisitSoon:hover {
+		transform: none;
+	}
+}

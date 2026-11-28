@@ -63,6 +63,11 @@ const project: ProjectFolderMetadata = {
 				'F9C66D75-92A4-493C-B951-187D75707B19_1_105_c.jpeg',
 				'FA3D8728-71B9-4FCC-8811-970F5B056D8A_1_105_c.jpeg',
 			]
+		},
+		{
+			type: 'Redes Sociales',
+			gallery: 'redes-sociales',
+			images: ['perfil-instagram.jpg']
 		}
 	],
 	gallery: {

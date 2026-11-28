@@ -187,6 +187,14 @@ const sections = project.services.map((service) => ({
 							<div class={styles.fullBleedGallery}>
 								{project.slug === 'gea-artesania' && section.isSocialMedia ? (
 									<PinBoard images={section.images} projectTitle={project.title} />
+								) : project.slug === 'g' && section.isSocialMedia ? (
+									<div class={styles.socialSoon}>
+										<ResponsiveImage src={section.images[0]} alt={`${project.title} Instagram`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 760px" widths={[480, 768, 1024, 1500]} />
+										<span class={`${styles.webVisitButton} ${styles.webVisitSoon}`}>
+											<span class={styles.webVisitLabel}><span>Instagram</span></span>
+											<span class={styles.webVisitDomain}>Coming soon</span>
+										</span>
+									</div>
 								) : (
 						<EditorialGallery
 							images={section.images}
