@@ -907,3 +907,19 @@
 		transform: none;
 	}
 }
+
+/* Variante oscura: sobre fondos claros (p. ej. el mockup de .G) el botón crema apenas se ve. */
+.webVisitButton.webVisitDark {
+	background: #1a1816;
+	color: #f2efe9;
+}
+
+.webVisitButton.webVisitDark .webVisitDomain {
+	border-left-color: rgba(242, 239, 233, 0.35);
+	color: rgba(242, 239, 233, 0.75);
+}
+
+.webVisitButton.webVisitDark .webVisitArrow {
+	background: #f2efe9;
+	color: #1a1816;
+}
