@@ -479,3 +479,19 @@
 .tailRow[data-single='true'] .tailItem {
 	width: min(100%, 860px);
 }
+
+/* Talleres: primera imagen sola, completa, sin recorte */
+.leadRowGallery .leadItem {
+	aspect-ratio: auto;
+	height: auto;
+}
+
+.leadRowGallery .leadItem img {
+	width: 100%;
+	height: auto;
+	object-fit: contain;
+}
+
+.leadPair .tailItem img {
+	aspect-ratio: 1 / 1;
+}
