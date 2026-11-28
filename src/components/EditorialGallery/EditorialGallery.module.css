@@ -545,3 +545,12 @@
 	.mz5 { grid-column: 1 / -1; }
 	.mz6 { grid-column: 3 / 11; }
 }
+
+/* Si la última imagen va sola (Gea Artesanía: revista), más pequeña y centrada */
+.mz5:last-child { grid-column: 4 / 10; }
+.mz5:last-child img { aspect-ratio: auto; }
+.mz5:last-child .caption { text-align: center; }
+
+@media (max-width: 767px) {
+	.mz5:last-child { grid-column: 2 / 12; }
+}
