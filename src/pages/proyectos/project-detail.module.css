@@ -279,8 +279,27 @@
 	transition: transform 180ms ease;
 }
 
+.webVisitLabel {
+	flex: none;
+}
+
 .webVisitDomain {
-	display: none; /* la URL ya se ve en la barra del navegador del mockup */
+	flex: 1 1 auto;
+	min-width: 0;
+	padding-left: 12px;
+	border-left: 1px solid rgba(26, 24, 22, 0.3);
+	overflow: hidden;
+	font-size: 0.85em;
+	font-weight: 400;
+	letter-spacing: 0.02em;
+	text-transform: lowercase;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: rgba(26, 24, 22, 0.7);
+}
+
+.webVisitArrow {
+	flex: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -635,9 +654,15 @@
 		right: 16px;
 		bottom: calc(16px + env(safe-area-inset-bottom));
 		justify-content: space-between;
-		gap: 10px;
-		padding: 10px 10px 10px 22px;
-		font-size: 13px;
+		gap: 8px;
+		padding: 10px 10px 10px 18px;
+		font-size: 12px;
+		letter-spacing: 0.05em;
+	}
+
+	.webVisitDomain {
+		padding-left: 8px;
+		letter-spacing: 0;
 	}
 
 	.webVisitArrow {
