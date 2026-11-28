@@ -279,7 +279,7 @@ const videoPoster = (video: string) => {
 
 							{
 								naturalTail && blockImages.length > 4 && (
-									<div class={styles.tailRow} style={`--tail-cols: ${blockImages.length - 4 === 4 ? 2 : Math.min(blockImages.length - 4, 3)}`}>
+									<div class={styles.tailRow} style={`--tail-cols: ${blockImages.length - 4 === 4 ? 1 : Math.min(blockImages.length - 4, 3)}`} data-single={blockImages.length - 4 === 4 ? 'true' : undefined}>
 										{blockImages.slice(4).map((image, i) => (
 											<figure class={`${styles.item} ${styles.tailItem}`}>
 												<ResponsiveImage

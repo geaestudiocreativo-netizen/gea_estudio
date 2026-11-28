@@ -469,3 +469,13 @@
 		gap: 12px;
 	}
 }
+
+/* .G: imágenes finales de una en una, centradas */
+.tailRow[data-single='true'] {
+	justify-items: center;
+	row-gap: clamp(16px, 2vw, 28px);
+}
+
+.tailRow[data-single='true'] .tailItem {
+	width: min(100%, 860px);
+}
