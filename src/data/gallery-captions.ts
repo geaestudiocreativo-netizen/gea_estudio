@@ -8,7 +8,7 @@ type Caption = { es: string; en: string };
 const captions: Record<string, Caption> = {
 	// Talleres Alonso
 	'01-talleres-alonso/branding/02.jpg': { es: 'Logotipo', en: 'Logo' },
-	'01-talleres-alonso/branding/real-polo.jpg': { es: 'Uniforme bordado', en: 'Embroidered uniform' },
+	'01-talleres-alonso/branding/real-polo-v2.jpg': { es: 'Uniforme bordado', en: 'Embroidered uniform' },
 	'01-talleres-alonso/branding/real-fachada.jpg': { es: 'Rotulación', en: 'Signage' },
 	// .G
 	'02-punto-g/branding/mesa-logo.jpg': { es: 'Logotipo', en: 'Logo' },
