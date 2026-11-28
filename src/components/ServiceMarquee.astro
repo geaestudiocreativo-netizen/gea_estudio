@@ -87,7 +87,34 @@ const films = [
 	const section = document.querySelector<HTMLElement>('.serviceMarquee');
 	if (section) {
 		section.classList.add('is-animated');
-		const blocks = section.querySelectorAll<HTMLElement>('.serviceMarquee__statement, .serviceMarquee__grid');
+		const blocks = section.querySelectorAll<HTMLElement>('.serviceMarquee__grid');
+
+		// Frase "Una marca no solo se diseña, se construye": aparece ligada al scroll,
+		// línea a línea, y vuelve a ocultarse si subes. No se ve hasta que llegas.
+		const statement = section.querySelector<HTMLElement>('.serviceMarquee__statement');
+		const lines = statement ? Array.from(statement.querySelectorAll<HTMLElement>('.serviceMarquee__eyebrow, .serviceMarquee__headlineLine, .serviceMarquee__support')) : [];
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		if (statement && lines.length && !reduce) {
+			statement.classList.add('is-scrubbed');
+			let ticking = false;
+			const update = () => {
+				ticking = false;
+				const vh = window.innerHeight;
+				const top = statement.getBoundingClientRect().top;
+				// 0 cuando la frase asoma por abajo, 1 cuando llega a ~40% de la pantalla
+				const progress = Math.min(1, Math.max(0, (vh * 0.95 - top) / (vh * 0.55)));
+				const step = 1 / (lines.length + 1);
+				lines.forEach((line, i) => {
+					const t = Math.min(1, Math.max(0, (progress - i * step) / (step * 2)));
+					line.style.opacity = String(t);
+					line.style.transform = `translateY(${(1 - t) * 36}px)`;
+				});
+			};
+			const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+			window.addEventListener('scroll', onScroll, { passive: true });
+			window.addEventListener('resize', onScroll);
+			update();
+		}
 		const reveal = new IntersectionObserver((entries) => {
 			entries.forEach((entry) => {
 				if (entry.isIntersecting) {
@@ -269,9 +296,13 @@ const films = [
 	}
 	/* ---------- Animación de entrada ---------- */
 	@media (prefers-reduced-motion: no-preference) {
-		.serviceMarquee.is-animated .serviceMarquee__eyebrow,
-		.serviceMarquee.is-animated .serviceMarquee__headlineLine,
-		.serviceMarquee.is-animated .serviceMarquee__support,
+		.serviceMarquee.is-animated .is-scrubbed .serviceMarquee__eyebrow,
+		.serviceMarquee.is-animated .is-scrubbed .serviceMarquee__headlineLine,
+		.serviceMarquee.is-animated .is-scrubbed .serviceMarquee__support {
+			opacity: 0;
+			will-change: opacity, transform;
+		}
+
 		.serviceMarquee.is-animated .serviceMarquee__film {
 			opacity: 0;
 			transform: translateY(40px);
