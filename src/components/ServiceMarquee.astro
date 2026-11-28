@@ -263,6 +263,18 @@ const films = [
 
 
 	@media (max-width: 767px) {
+		/* El texto con el mismo ancho que los vídeos */
+		.serviceMarquee__statement {
+			width: min(100%, calc((100svh - 300px) / 1.45));
+			margin-inline: auto;
+			container-type: inline-size;
+		}
+
+		/* El titular se adapta al ancho de la columna para no salirse */
+		.serviceMarquee .serviceMarquee__statement h2 {
+			font-size: min(10vw, 11.5cqi);
+		}
+
 		.serviceMarquee {
 			--content-width: 100%;
 		}
