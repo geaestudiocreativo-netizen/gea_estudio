@@ -16,7 +16,7 @@ const captions: Record<string, Caption> = {
 	'02-punto-g/branding/pegatina.jpg': { es: 'Pegatina de cierre', en: 'Seal sticker' },
 	// Gea Artesanía
 	'03-gea-artesania/branding/branding-02.jpg': { es: 'Tarjeta de producto', en: 'Product card' },
-	'03-gea-artesania/branding/branding-03-revista.png': { es: 'Catálogo editorial', en: 'Editorial catalogue' },
+	'03-gea-artesania/branding/revista-india.png': { es: 'Catálogo editorial', en: 'Editorial catalogue' },
 	// Glow
 	'04-glow/branding/04-glow-w22.jpg': { es: 'Construcción del logotipo', en: 'Logo construction' },
 };

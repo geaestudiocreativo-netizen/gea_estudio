@@ -531,7 +531,7 @@
 /* 5 tarjetas anchas a la derecha, 6 logo pequeño arriba a la izquierda */
 .mz5 { grid-column: 5 / 13; grid-row: span 1; }
 .mz6 { grid-column: 2 / 5; align-self: start; }
-.mz5 img { aspect-ratio: 4 / 3; object-fit: cover; }
+.mz5 img { aspect-ratio: 4 / 3; object-fit: contain; }
 
 @media (max-width: 767px) {
 	.mz {
