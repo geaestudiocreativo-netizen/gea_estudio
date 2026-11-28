@@ -138,21 +138,21 @@ const videoPoster = (video: string) => {
 				<ResponsiveImage src={images[0]} alt={`${projectTitle} editorial 1`} loading="eager" decoding="async" sizes="100vw" widths={[640, 960, 1280, 1600, 1920]} />
 				{caption(images[0]) && <figcaption class={styles.caption}>{caption(images[0])}</figcaption>}
 			</figure>
+			{images[1] && (
+				<figure class={`${styles.item} ${styles.item4}`}>
+					<ResponsiveImage src={images[1]} alt={`${projectTitle} editorial 2`} loading="lazy" decoding="async" sizes="100vw" widths={[640, 960, 1280, 1600, 1920]} />
+					{caption(images[1]) && <figcaption class={styles.caption}>{caption(images[1])}</figcaption>}
+				</figure>
+			)}
 			<div class={styles.tailRow} style="--tail-cols: 3">
-				{images.slice(1, 4).map((image, i) => (
+				{images.slice(2, 5).map((image, i) => (
 					<figure class={`${styles.item} ${styles.tailItem}`}>
-						<ResponsiveImage src={image} alt={`${projectTitle} editorial ${i + 2}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 33vw" widths={[480, 768, 960, 1280]} />
+						<ResponsiveImage src={image} alt={`${projectTitle} editorial ${i + 3}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 33vw" widths={[480, 768, 960, 1280]} />
 						{caption(image) && <figcaption class={styles.caption}>{caption(image)}</figcaption>}
 					</figure>
 				))}
 			</div>
 			{statement && <div class={styles.brandStatement}><p>{statement}</p></div>}
-			{images[4] && (
-				<figure class={`${styles.item} ${styles.item4}`}>
-					<ResponsiveImage src={images[4]} alt={`${projectTitle} editorial 5`} loading="lazy" decoding="async" sizes="100vw" widths={[640, 960, 1280, 1600, 1920]} />
-					{caption(images[4]) && <figcaption class={styles.caption}>{caption(images[4])}</figcaption>}
-				</figure>
-			)}
 			{leadPairs.map((pair, p) => (
 				<div class={`${styles.tailRow} ${styles.leadPair}`} style={`--tail-cols: ${pair.length}`}>
 					{pair.map((image, i) => (
