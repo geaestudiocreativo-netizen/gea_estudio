@@ -191,13 +191,12 @@ const sections = project.services.map((service) => ({
 										username: 'geartesania',
 										name: 'GEA | Pendientes, collares y más joyas',
 										stats: [['192', 'posts'], ['909', 'followers'], ['266', 'following']],
-										bio: ['💎 Solo existen 3 unidades de cada modelo', '👰 Regalos personalizados invitadas boda', '👇 Pedidos por DM'],
-										highlights: ['vosotras', 'proceso', 'gea', 'celebrities'].map((n) => ({ src: `/images/projects/03-gea-artesania/redes-sociales/destacada-${n}.png`, label: n.toUpperCase() }))
+										bio: ['💎 Solo existen 3 unidades de cada modelo', '👰 Regalos personalizados invitadas boda', '👇 Pedidos por DM']
 									}} />
 								) : project.slug === 'g' && section.isSocialMedia ? (
 									<div class={styles.socialSoon}>
 										<ResponsiveImage src={section.images[0]} alt={`${project.title} Instagram`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 760px" widths={[480, 768, 1024, 1500]} />
-										<a class={styles.webVisitButton} href="https://www.instagram.com/tartaspuntog/" target="_blank" rel="noreferrer">
+										<a class={`${styles.webVisitButton} ${styles.webVisitDark}`} href="https://www.instagram.com/tartaspuntog/" target="_blank" rel="noreferrer">
 											<span class={styles.webVisitLabel}><span>View Instagram</span></span>
 											<span class={styles.webVisitDomain}>@tartaspuntog</span>
 											<span class={styles.webVisitArrow} aria-hidden="true">&#8594;</span>

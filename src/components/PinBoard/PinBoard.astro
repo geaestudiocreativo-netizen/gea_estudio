@@ -9,7 +9,7 @@ interface Profile {
 	name: string;
 	stats: Array<[string, string]>;
 	bio: string[];
-	highlights: Array<{ src: string; label: string }>;
+	highlights?: Array<{ src: string; label: string }>;
 }
 
 interface Props {
@@ -37,11 +37,13 @@ const { images, projectTitle, profile } = Astro.props as Props;
 				</div>
 			</div>
 			<ul class={styles.bio}>{profile.bio.map((line) => <li>{line}</li>)}</ul>
-			<ul class={styles.highlights}>
-				{profile.highlights.map((h) => (
-					<li><img src={h.src} alt="" width="120" height="120" loading="lazy" /><span>{h.label}</span></li>
-				))}
-			</ul>
+			{profile.highlights?.length ? (
+				<ul class={styles.highlights}>
+					{profile.highlights.map((h) => (
+						<li><img src={h.src} alt="" width="120" height="120" loading="lazy" /><span>{h.label}</span></li>
+					))}
+				</ul>
+			) : null}
 		</header>
 	)}
 	<ul class={styles.board}>
