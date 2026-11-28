@@ -1,21 +1,115 @@
+/* Perfil de Instagram sobre el crema de la página, con el mismo aire que el mockup de .G */
 .wall {
 	background: #F2EFE9;
-	padding: clamp(48px, 8vw, 120px) clamp(40px, 10vw, 120px);
+	padding: clamp(24px, 5vw, 72px) 16px clamp(96px, 10vw, 140px);
+}
+
+.phone {
+	width: min(72vw, 560px);
+	margin: 0 auto;
+	color: #2a2622;
+	font-family: 'Satoshi', sans-serif;
+}
+
+.profile {
+	margin-bottom: clamp(12px, 2vw, 20px);
+}
+
+.topbar {
+	display: flex;
+	align-items: center;
+	gap: clamp(14px, 3vw, 28px);
+	margin: 0 0 clamp(20px, 4vw, 40px);
+	font-size: clamp(9px, 1.2vw, 14px);
+	font-weight: 500;
+}
+
+.topbar svg {
+	width: clamp(16px, 2.4vw, 26px);
+	height: auto;
+}
+
+.profileTop {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	gap: clamp(14px, 4vw, 40px);
+}
+
+.avatar {
+	width: clamp(54px, 10vw, 110px);
+	height: auto;
+	border-radius: 50%;
+}
+
+.stats {
+	display: flex;
+	justify-content: space-around;
+	margin: 0;
+	text-align: center;
+}
+
+.stats dt {
+	font-size: clamp(10px, 1.4vw, 17px);
+	font-weight: 500;
+}
+
+.stats dd {
+	margin: 0;
+	font-size: clamp(7px, 1.05vw, 13px);
+	color: rgba(42, 38, 34, 0.75);
+}
+
+.name {
+	margin: clamp(10px, 2vw, 20px) 0 2px;
+	font-size: clamp(8px, 1.15vw, 14px);
+	font-weight: 500;
+}
+
+.bio {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: clamp(8px, 1.15vw, 14px);
+	line-height: 1.5;
+}
+
+.actions {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 4px;
+	margin-top: clamp(12px, 2.2vw, 22px);
+}
+
+.actions span {
+	padding: clamp(5px, 0.9vw, 10px) 0;
+	border-radius: clamp(4px, 0.6vw, 8px);
+	background: #dedcd8;
+	color: #ffffff;
+	font-size: clamp(7px, 1.05vw, 13px);
+	text-align: center;
+}
+
+.tabs {
+	display: flex;
+	justify-content: space-around;
+	margin-top: clamp(12px, 2.2vw, 22px);
+	color: #ffffff;
+}
+
+.tabs svg {
+	width: clamp(14px, 2.2vw, 26px);
+	height: auto;
+	filter: drop-shadow(0 0 0.5px rgba(0, 0, 0, 0.25));
 }
 
 .board {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: clamp(8px, 1.4vw, 16px);
-	width: min(100%, 620px);
-	margin: 0 auto;
+	gap: 2px;
+	margin: 0;
 	padding: 0;
 	list-style: none;
-}
-
-.card {
-	position: relative;
-	box-shadow: 0 1px 1px rgba(40, 30, 20, 0.08), 0 6px 14px -6px rgba(40, 30, 20, 0.25);
 }
 
 .card img {
@@ -24,100 +118,4 @@
 	height: auto;
 	aspect-ratio: 3 / 4;
 	object-fit: cover;
-}
-
-.pin {
-	position: absolute;
-	top: -5px;
-	left: 50%;
-	z-index: 1;
-	width: clamp(9px, 1.2vw, 14px);
-	height: clamp(9px, 1.2vw, 14px);
-	border-radius: 50%;
-	background: radial-gradient(circle at 35% 30%, #ffffff 0 30%, #e9e5de 70%, #d6d0c6 100%);
-	box-shadow: 0 2px 3px rgba(40, 30, 20, 0.35);
-	transform: translateX(-50%);
-}
-
-/* Cabecera del perfil, sin fondo, sobre la pared */
-.profile {
-	width: min(100%, 620px);
-	margin: 0 auto clamp(40px, 6vw, 72px);
-	color: #1a1816;
-	font-family: 'Satoshi', sans-serif;
-}
-
-.username {
-	margin: 0 0 clamp(16px, 2.4vw, 28px);
-	font-size: clamp(20px, 2.4vw, 28px);
-	font-weight: 700;
-	text-align: center;
-}
-
-.profileTop {
-	display: grid;
-	grid-template-columns: auto 1fr;
-	align-items: center;
-	gap: clamp(16px, 4vw, 56px);
-}
-
-.avatar {
-	width: clamp(84px, 14vw, 160px);
-	height: auto;
-	border-radius: 50%;
-}
-
-.name {
-	margin: 0 0 10px;
-	font-size: clamp(14px, 1.6vw, 18px);
-	font-weight: 500;
-}
-
-.stats {
-	display: flex;
-	gap: clamp(18px, 5vw, 64px);
-	margin: 0;
-}
-
-.stats dt {
-	font-size: clamp(16px, 2vw, 24px);
-	font-weight: 500;
-}
-
-.stats dd {
-	margin: 0;
-	font-size: clamp(12px, 1.3vw, 16px);
-	color: rgba(26, 24, 22, 0.7);
-}
-
-.bio {
-	margin: clamp(16px, 2.4vw, 24px) 0 0;
-	padding: 0;
-	list-style: none;
-	font-size: clamp(13px, 1.4vw, 16px);
-	line-height: 1.55;
-}
-
-.highlights {
-	display: flex;
-	gap: clamp(14px, 3vw, 32px);
-	margin: clamp(20px, 3vw, 32px) 0 0;
-	padding: 0;
-	list-style: none;
-	overflow-x: auto;
-}
-
-.highlights li {
-	display: grid;
-	justify-items: center;
-	gap: 6px;
-	font-size: clamp(10px, 1.1vw, 13px);
-	letter-spacing: 0.04em;
-}
-
-.highlights img {
-	width: clamp(56px, 8vw, 84px);
-	height: auto;
-	border-radius: 50%;
-	box-shadow: 0 0 0 1px rgba(26, 24, 22, 0.15), 0 0 0 4px #F2EFE9, 0 0 0 5px rgba(26, 24, 22, 0.18);
 }
