@@ -1064,7 +1064,7 @@
 .gWebReel {
 	position: relative;
 	margin: 0;
-	width: min(100%, 380px);
+	width: min(100%, 320px);
 	border-radius: clamp(14px, 2vw, 22px);
 	overflow: hidden;
 	box-shadow: 0 24px 60px rgba(26, 24, 22, 0.18);
