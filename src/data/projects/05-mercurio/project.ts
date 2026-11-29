@@ -2,7 +2,7 @@ import type { ProjectFolderMetadata } from '../types';
 
 const project: ProjectFolderMetadata = {
 	slug: 'mercurio',
-	number: '04',
+	number: '02',
 	title: 'Mercurio',
 	client: 'Proyecto conceptual de Gea Estudio',
 	location: '',
