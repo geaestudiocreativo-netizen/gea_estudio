@@ -782,15 +782,14 @@
 }
 
 .mzBagWide img {
-	aspect-ratio: 3 / 2;
+	aspect-ratio: 1366 / 1024;
 }
 
 .mzBagPair {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
 	gap: clamp(8px, 1.2vw, 16px);
-	width: calc(100% - 2 * (100% / 12));
-	margin-inline: auto;
+	width: 100%;
 }
 
 .mzBagPair img {
@@ -799,9 +798,6 @@
 
 @media (max-width: 767px) {
 	.mzBagPair {
-		width: 100%;
-		padding-inline: 8px;
 		gap: 6px;
-		box-sizing: border-box;
 	}
 }
