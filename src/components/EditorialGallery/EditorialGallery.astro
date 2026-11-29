@@ -132,7 +132,7 @@ const videoPoster = (video: string) => {
 		<div class={styles.wideMix}>
 			{[images.slice(0, 3), images.slice(3)].map((group, g) => (
 				<>
-					{wideImages[g] && <figure class={styles.wideBreak}><img src={wideImages[g]} alt={`${projectTitle} ${g + 1}`} width="1536" height="768" loading={g === 0 ? 'eager' : 'lazy'} decoding="async" /></figure>}
+					{wideImages[g] && <figure class={styles.wideBreak}><img src={wideImages[g]} alt={`${projectTitle} ${g + 1}`} loading={g === 0 ? 'eager' : 'lazy'} decoding="async" /></figure>}
 					{group.length > 0 && (
 						<div class={styles.wideRow}>
 							{group.map((image, index) => (
