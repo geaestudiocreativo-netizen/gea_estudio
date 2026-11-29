@@ -347,3 +347,9 @@
 		font-size: 12px;
 	}
 }
+
+/* Etiqueta de proyecto conceptual junto al sector */
+.conceptInline {
+	margin: 0 0 0 12px;
+	white-space: nowrap;
+}
