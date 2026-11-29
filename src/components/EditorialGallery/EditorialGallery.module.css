@@ -622,6 +622,8 @@
 
 .brandStatement p.statementLines {
 	max-width: none;
+	font-size: clamp(26px, 7vw, 80px);
+	white-space: nowrap;
 }
 
 .brandStatement p em {
