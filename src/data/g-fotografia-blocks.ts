@@ -2,7 +2,7 @@
 export const gPhotoBlocks = [
 	{ type: 'wide', images: ['fotografia_tartas.JPG'] },
 	{ type: 'row', images: ['fotografia_gabi_chocolates.JPG', 'fotografia_cheescake.JPG', 'fotografia_gabi_cocinando.JPG'] },
-	{ type: 'squares', images: ['fotografia_oreo.JPG', 'C110F99B-F169-4474-BB53-D288C0980722_1_105_c.jpeg'] },
+	{ type: 'squares', images: ['fotografia_oreo.JPG', 'tarta-triangulo-cacao.jpg'] },
 	{ type: 'wide', images: ['fotografia_tarta_limon_entera.JPG'] },
 	{ type: 'row', images: ['fotografia_tarta_limon.JPG', '1F0DD323-70D9-438E-A83D-CDAE288A2282_1_105_c.jpeg', '2C04F0F4-6BF0-4C96-B034-542F445DF07A_1_105_c.jpeg'] },
 	{ type: 'pair', images: ['fotografia_7.JPG', 'FA3D8728-71B9-4FCC-8811-970F5B056D8A_1_105_c.jpeg'] },
