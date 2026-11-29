@@ -595,7 +595,7 @@
 
 .rowThreeImages {
 	display: grid;
-	grid-template-columns: 1.5fr 0.749fr 0.748fr;
+	grid-template-columns: 2.4fr 0.749fr 0.748fr;
 	gap: 8px;
 	align-items: start;
 }

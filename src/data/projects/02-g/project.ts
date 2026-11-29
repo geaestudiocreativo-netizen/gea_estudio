@@ -19,7 +19,7 @@ const project: ProjectFolderMetadata = {
 			gallery: 'branding',
 			layout: 'branding-a',
 			images: [
-				'mesa-logo.jpg',
+				'mesa-tartas.jpg',
 				'pegatina.jpg',
 				'cajas.jpg',
 				'tarjetas-visita.jpg',
