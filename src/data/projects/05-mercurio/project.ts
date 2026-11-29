@@ -15,9 +15,14 @@ const project: ProjectFolderMetadata = {
 	subtitle: 'Marca conceptual de joyería en plata fundida.',
 	services: [
 		{
+			type: 'Branding',
+			gallery: 'branding',
+			images: ['mercurio-logo-presentacion.jpg', 'mercurio-logo-colores.jpg']
+		},
+		{
 			type: 'Fotografía',
 			gallery: 'fotografia',
-			images: ['mercurio-01.jpg', 'mercurio-03.jpg', 'mercurio-pendiente.jpg', 'mercurio-04.jpg', 'mercurio-gargantilla.jpg', 'mercurio-05.jpg', 'mercurio-02.jpg']
+			images: ['mercurio-01.jpg', 'mercurio-04.jpg', 'mercurio-05.jpg', 'mercurio-pendiente.jpg', 'mercurio-gargantilla.jpg', 'mercurio-02.jpg']
 		},
 		{
 			type: 'Filmmaking',

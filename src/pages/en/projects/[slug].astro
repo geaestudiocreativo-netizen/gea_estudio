@@ -258,6 +258,8 @@ const sections = project.services.map((service) => ({
 									moodboard={project.slug === 'g' && section.id === 'branding' ? '/images/projects/02-punto-g/branding/moodboard-g.jpg' : undefined}
 									leadRow={['talleres-alonso', 'glow', 'gea-artesania'].includes(project.slug) && section.id === 'branding'}
 									fullBleedVideo={project.slug === 'glow' && section.id === 'branding'}
+									plainStack={project.slug === 'mercurio' && section.id === 'branding'}
+									wideImages={project.slug === 'mercurio' && section.isPhotography ? ['/images/projects/05-mercurio/fotografia/mercurio-ancho-museo.jpg', '/images/projects/05-mercurio/fotografia/mercurio-ancho-ola.jpg'] : []}
 									bagImages={project.slug === 'glow' && section.id === 'branding' ? ['/images/projects/04-glow/branding/glow-bolsa-caminando-recorte.jpg'] : []}
 									introLogo={project.slug === 'glow' && section.id === 'branding' ? '/images/projects/04-glow/branding/glow-logo-recorte.png' : undefined}
 									introText={project.slug === 'glow' && section.id === 'branding' ? getLocalizedProjectDescription(project, 'en') : undefined}

@@ -801,3 +801,74 @@
 		gap: 6px;
 	}
 }
+
+/* Fotografía con fotos a todo el ancho entre bloques (Mercurio) */
+.wideMix {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.wideBreak {
+	margin: 0;
+}
+
+.wideBreak img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 2 / 1;
+	object-fit: cover;
+}
+
+.wideRow {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+	padding-inline: clamp(16px, 3vw, 48px);
+}
+
+.wideRow figure {
+	margin: 0;
+	overflow: hidden;
+	border-radius: 6px;
+}
+
+.wideRow img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+@media (max-width: 767px) {
+	.wideRow {
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+		padding-inline: 8px;
+	}
+
+	.wideRow figure:first-child {
+		grid-column: 1 / -1;
+	}
+
+	.wideRow figure:first-child img {
+		aspect-ratio: 4 / 3;
+	}
+}
+
+/* Branding a imagen completa (Mercurio) */
+.plainStack {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.plainStack figure {
+	margin: 0;
+}
+
+.plainStack img {
+	display: block;
+	width: 100%;
+	height: auto;
+}

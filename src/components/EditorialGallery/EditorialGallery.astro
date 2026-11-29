@@ -27,6 +27,8 @@ interface Props {
 	introText?: string;
 	fullBleedVideo?: boolean;
 	bagImages?: readonly string[];
+	wideImages?: readonly string[];
+	plainStack?: boolean;
 }
 
 const {
@@ -43,6 +45,8 @@ const {
 	paddedImage,
 	videos = [],
 	locale = 'es',
+	wideImages = [],
+	plainStack = false,
 	moodboard,
 	rowFirstThree = false,
 	introLogo,
@@ -108,7 +112,30 @@ const videoPoster = (video: string) => {
 ---
 
 {
-	layout === 'vertical' ? (
+	plainStack ? (
+		<div class={styles.plainStack}>
+			{images.map((image, i) => (
+				<figure><img src={image} alt={`${projectTitle} ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></figure>
+			))}
+		</div>
+	) : layout === 'vertical' && wideImages.length > 0 ? (
+		<div class={styles.wideMix}>
+			{[images.slice(0, 3), images.slice(3)].map((group, g) => (
+				<>
+					{wideImages[g] && <figure class={styles.wideBreak}><img src={wideImages[g]} alt={`${projectTitle} ${g + 1}`} width="1536" height="768" loading={g === 0 ? 'eager' : 'lazy'} decoding="async" /></figure>}
+					{group.length > 0 && (
+						<div class={styles.wideRow}>
+							{group.map((image, index) => (
+								<figure>
+									<ResponsiveImage src={image} alt={`${projectTitle} editorial ${index + 1 + g * 3}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 50vw, 33vw" widths={[640, 960, 1280]} />
+								</figure>
+							))}
+						</div>
+					)}
+				</>
+			))}
+		</div>
+	) : layout === 'vertical' ? (
 		<div class={`${styles.verticalStack} ${singleColumn ? styles.singleColumn : ''} ${paddedImage ? styles.paddedSocialGallery : ''}`} data-photography-masonry={!singleColumn ? true : undefined} data-single-column={singleColumn ? 'true' : undefined}>
 			{images.slice(0, 2).map((image, index) => (
 				<figure class={styles.verticalItem} data-masonry-item {...pin(index)}>
@@ -463,7 +490,7 @@ const videoPoster = (video: string) => {
 		const arrangeMasonry = (stack: HTMLElement) => {
 			const items = Array.from(stack.querySelectorAll('[data-masonry-item]'));
 			const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-			const columnCount = stack.dataset.singleColumn === 'true' ? 1 : (isDesktop ? 4 : 2);
+			const columnCount = stack.dataset.singleColumn === 'true' ? 1 : (isDesktop ? Number(stack.dataset.cols || 4) : 2);
 			const columns = Array.from({ length: columnCount }, () => document.createElement('div'));
 			const gap = isDesktop ? 12 : 8;
 			const heights = columns.map(() => 0);
