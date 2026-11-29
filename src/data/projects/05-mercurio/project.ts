@@ -17,7 +17,7 @@ const project: ProjectFolderMetadata = {
 		{
 			type: 'Branding',
 			gallery: 'branding',
-			images: ['mercurio-logo-presentacion.jpg', 'mercurio-logo-colores.jpg']
+			images: ['mercurio-logo-presentacion.jpg', 'mercurio-logo-campana.jpg', 'mercurio-logo-colores.jpg']
 		},
 		{
 			type: 'Fotografía',
