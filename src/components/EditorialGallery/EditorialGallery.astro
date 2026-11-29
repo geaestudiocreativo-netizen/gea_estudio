@@ -160,7 +160,16 @@ const videoPoster = (video: string) => {
 					<ResponsiveImage src={image} alt={`${projectTitle} editorial ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" sizes={i < 2 ? '100vw' : '(max-width: 767px) 100vw, 60vw'} widths={[480, 768, 960, 1280, 1600, 1920]} />
 					{caption(image) && <figcaption class={styles.caption}>{caption(image)}</figcaption>}
 				</figure>
-			)).flatMap((fig, i) => (i === 3 && statement ? [fig, <div class={`${styles.brandStatement} ${styles.mzStatement}`}><p class={statementClass} set:html={statementHtml} /></div>] : [fig]))}
+			)).flatMap((fig, i, all) => {
+				const statementBlock = statement ? <div class={`${styles.brandStatement} ${styles.mzStatement}`}><p class={statementClass} set:html={statementHtml} /></div> : null;
+				// Glow: imágenes 3-5 en una fila (dos apiladas a la izquierda, una grande a la derecha)
+				if (introLogo && all.length >= 5) {
+					if (i === 2) return [<div class={styles.mzTrio}><div class={styles.mzTrioLeft}>{all[3]}{all[4]}</div><div class={styles.mzTrioRight}>{fig}</div></div>, ...(statementBlock ? [statementBlock] : [])];
+					if (i === 3 || i === 4) return [];
+					return [fig];
+				}
+				return i === 3 && statementBlock ? [fig, statementBlock] : [fig];
+			})}
 		</div>
 	) : (
 		blocks.map((blockImages, blockIndex) => (

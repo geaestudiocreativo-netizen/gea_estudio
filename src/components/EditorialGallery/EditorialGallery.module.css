@@ -679,3 +679,55 @@
 		width: min(78%, 420px);
 	}
 }
+
+/* Glow: fila de tres (silla y frasco apilados a la izquierda, pelo grande a la derecha) */
+.mzTrio {
+	grid-column: 2 / 12;
+	display: grid;
+	grid-template-columns: 1fr 2fr;
+	gap: clamp(8px, 1.2vw, 16px);
+	align-items: stretch;
+}
+
+.mzTrioLeft {
+	display: grid;
+	grid-template-rows: 1fr 1fr;
+	gap: clamp(8px, 1.2vw, 16px);
+	min-height: 0;
+}
+
+.mzTrio .mzItem {
+	grid-column: auto;
+	align-self: stretch;
+	min-height: 0;
+	position: relative;
+	overflow: hidden;
+}
+
+.mzTrio .mzItem img,
+.mzTrio .mzItem picture {
+	width: 100%;
+	height: 100%;
+	aspect-ratio: auto;
+	object-fit: cover;
+}
+
+.mzTrioLeft .mzItem img {
+	position: absolute;
+	inset: 0;
+}
+
+.mzTrioRight .mzItem img {
+	aspect-ratio: 3 / 4;
+}
+
+@media (max-width: 767px) {
+	.mzTrio {
+		grid-column: 1 / -1;
+		padding-inline: 8px;
+		gap: 6px;
+	}
+	.mzTrioLeft {
+		gap: 6px;
+	}
+}
