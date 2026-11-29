@@ -7,9 +7,11 @@ import { getLocalizedProjectDescription, localizeServiceType } from '../../data/
 interface Props {
 	project: Project;
 	locale?: Locale;
+	/** Oculta el texto del caso (cuando se muestra dentro de la galería, como en .G) */
+	hideCase?: boolean;
 }
 
-const { project, locale = 'es' } = Astro.props as Props;
+const { project, locale = 'es', hideCase = false } = Astro.props as Props;
 const en = locale === 'en';
 
 const sector = en ? project.sectorEn ?? project.sector : project.sector;
@@ -32,6 +34,6 @@ const folioServices = [...new Set(project.services.map((service) => localizeServ
 				<div class={styles.sectorCell}><dt class="sr-only">{en ? 'Business' : 'Negocio'}</dt><dd class={styles.sector}>{sector}</dd></div>
 			</div>
 		</dl>
-		{caseText && <p class={styles.case}>{caseText}</p>}
+		{caseText && !hideCase && <p class={styles.case}>{caseText}</p>}
 	</div>
 </div>

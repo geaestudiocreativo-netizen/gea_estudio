@@ -1,6 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import ProjectTabs from '../../../components/ProjectTabs/ProjectTabs.astro';
+import BrandIntro from '../../../components/BrandIntro/BrandIntro.astro';
 import PinBoard from '../../../components/PinBoard/PinBoard.astro';
 import EditorialGallery from '../../../components/EditorialGallery/EditorialGallery.astro';
 import ProjectSpecs from '../../../components/ProjectSpecs/ProjectSpecs.astro';
@@ -76,7 +77,7 @@ const sections = project.services.map((service) => ({
 <Layout title={`${project.title} | Gea Studio`} description={projectDescription}>
 	<main class={styles.page}>
 		<header class={styles.projectHeader}>
-			<ProjectSpecs project={project} locale={'en'} />
+			<ProjectSpecs project={project} locale={'en'} hideCase={project.slug === 'g'} />
 		</header>
 
 		<div class={styles.projectContent}>
@@ -203,6 +204,15 @@ const sections = project.services.map((service) => ({
 										</a>
 									</div>
 								) : (
+						<>
+						{project.slug === 'g' && section.id === 'branding' && (
+							<BrandIntro
+								ribbon="/images/projects/02-punto-g/branding/cinta-g.png"
+								logo="/images/projects/02-punto-g/logo-solo.svg"
+								byline="By Gabriel García"
+								text={projectDescription}
+							/>
+						)}
 						<EditorialGallery
 							images={section.images}
 							projectTitle={project.title}
@@ -218,6 +228,7 @@ const sections = project.services.map((service) => ({
 											singleColumn={section.isSocialMedia}
 											stackMobile={project.slug === 'gea-artesania' && section.id === 'branding'}
 						/>
+						</>
 								)}
 								{section.instagramUrl && (
 									<a class={`${styles.webVisitButton} ${styles.webVisitDark}`} href={section.instagramUrl} target="_blank" rel="noreferrer">
