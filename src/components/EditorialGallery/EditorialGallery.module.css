@@ -619,3 +619,11 @@
 		grid-column: 1 / -1;
 	}
 }
+
+.brandStatement p.statementLines {
+	max-width: none;
+}
+
+.brandStatement p em {
+	font-style: italic;
+}
