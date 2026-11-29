@@ -120,12 +120,8 @@ const sections = project.services.map((service) => ({
 										</a>
 									)}
 								</header>
-								<figure class:list={[styles.browser, styles.browserSoft, styles.gWebHero]}>
-									<div class={styles.browserBar} aria-hidden="true">
-										<span class={styles.browserDots}><i></i><i></i><i></i></span>
-										<span class={styles.browserUrl}>{(section.websiteUrl ?? '').replace(/^https?:\/\/(www\.)?/, '')}</span>
-									</div>
-									<video class={styles.browserVideo} data-video-src={section.videos[0]} autoplay loop muted playsinline preload="none" aria-label={`${project.title} web`} />
+								<figure class={styles.gWebPoster}>
+									<img src="/images/projects/02-punto-g/web/web-pagina-foto.jpg" alt={`${project.title} web`} width="1600" height="2080" loading="lazy" decoding="async" />
 								</figure>
 								<div class={styles.gWebSplit}>
 									{section.images[0] && (

@@ -1015,3 +1015,14 @@
 		order: 2;
 	}
 }
+
+.gWebPoster {
+	margin: 0;
+	width: min(100%, 1120px);
+}
+
+.gWebPoster img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
