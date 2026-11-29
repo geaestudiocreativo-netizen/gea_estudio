@@ -573,3 +573,17 @@
 @media (max-width: 767px) {
 	.mz5:last-child { grid-column: 2 / 12; }
 }
+
+.moodboard {
+	margin: 0;
+	padding: clamp(56px, 8vw, 128px) 16px;
+	background: #f2efe9;
+	display: grid;
+	justify-items: center;
+}
+
+.moodboard img {
+	display: block;
+	width: min(100%, 760px);
+	height: auto;
+}

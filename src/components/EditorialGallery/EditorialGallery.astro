@@ -21,6 +21,7 @@ interface Props {
 	 paddedImage?: string;
 	videos?: readonly string[];
 	locale?: Locale;
+	moodboard?: string;
 }
 
 const {
@@ -36,7 +37,8 @@ const {
 	stackMobile = false,
 	paddedImage,
 	videos = [],
-	locale = 'es'
+	locale = 'es',
+	moodboard
 } = Astro.props as Props;
 const content = projectDetailContent[locale];
 const IMAGES_PER_BLOCK = 7;
@@ -218,6 +220,12 @@ const videoPoster = (video: string) => {
 									{caption(blockImages[2], blockIndex * IMAGES_PER_BLOCK + 3) && <figcaption class={styles.caption}>{caption(blockImages[2], blockIndex * IMAGES_PER_BLOCK + 3)}</figcaption>}
 								</figure>
 							</div>
+
+							{moodboard && blockIndex === 0 && (
+								<figure class={styles.moodboard}>
+									<img src={moodboard} alt={`${projectTitle} moodboard`} width="1240" height="1890" loading="lazy" decoding="async" />
+								</figure>
+							)}
 
 							{
 								!naturalTail && statement && blockIndex === 0 && blockImages[4] && (
