@@ -1168,3 +1168,10 @@
 		font-size: 13px;
 	}
 }
+
+/* Móvil: captura de la web más pequeña, para verla casi entera */
+@media (max-width: 767px) {
+	.gWebPoster img {
+		width: min(64vw, 260px);
+	}
+}
