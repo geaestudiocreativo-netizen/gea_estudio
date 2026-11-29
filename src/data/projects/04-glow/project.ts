@@ -10,7 +10,7 @@ const project: ProjectFolderMetadata = {
 	sectorEn: 'Hair and beauty shop',
 	year: 2026,
 	description:
-		'Una tienda de peluquería y cosmética profesional que aún no existía. Diseñamos su logotipo, una firma geométrica donde la W son dos 22, y la web con la que abre sus puertas.',
+		'Una tienda de peluquería y cosmética profesional que aún no existía. Diseñamos su logotipo, una firma geométrica en la que la W nace de dos 2, el 22 de su nombre, GLOW22, y la web con la que abre sus puertas.',
 	subtitle:
 		'Logotipo y web para una tienda de peluquería y cosmética profesional que aún no existía.',
 	services: [
