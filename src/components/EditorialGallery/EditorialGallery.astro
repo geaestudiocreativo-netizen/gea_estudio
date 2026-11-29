@@ -29,7 +29,7 @@ interface Props {
 	bagImages?: readonly string[];
 	wideImages?: readonly string[];
 	plainStack?: boolean;
-	photoBlocks?: readonly { type: 'wide' | 'row' | 'squares' | 'pair' | 'masonry'; images: readonly string[] }[];
+	photoBlocks?: readonly { type: 'wide' | 'row' | 'squares' | 'pair' | 'masonry' | 'feature' | 'featureRev' | 'centered'; images: readonly string[] }[];
 }
 
 const {
@@ -127,7 +127,7 @@ const videoPoster = (video: string) => {
 					))}
 				</div>
 			) : (
-				<div class={`${styles.wideRow} ${block.type === 'squares' ? styles.rowSquares : ''} ${block.type === 'pair' || block.type === 'squares' ? styles.rowPair : ''}`}>
+				<div class={`${styles.wideRow} ${block.type === 'squares' ? styles.rowSquares : ''} ${block.type === 'pair' || block.type === 'squares' ? styles.rowPair : ''} ${block.type === 'feature' ? styles.rowFeature : ''} ${block.type === 'featureRev' ? styles.rowFeatureRev : ''} ${block.type === 'centered' ? styles.rowCentered : ''}`}>
 					{block.images.map((image, index) => (
 						<figure>
 							<ResponsiveImage src={image} alt={`${projectTitle} ${b + 1}.${index + 1}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 50vw" widths={[640, 960, 1280, 1600]} />
