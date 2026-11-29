@@ -13,8 +13,8 @@ const { ribbon, logo, byline, text } = Astro.props as Props;
 
 <section class="brandIntro">
 	<img class="brandIntro__ribbon" src={ribbon} alt="" width="2400" height="470" loading="eager" decoding="async" />
-	<p class="brandIntro__byline">{byline}</p>
 	<img class="brandIntro__logo" src={logo} alt=".G" width="168" height="112" />
+	<p class="brandIntro__byline">{byline}</p>
 	{text && <p class="brandIntro__text">{text}</p>}
 </section>
 
@@ -34,7 +34,7 @@ const { ribbon, logo, byline, text } = Astro.props as Props;
 	}
 
 	.brandIntro__byline {
-		margin: clamp(32px, 5vw, 72px) 0 0;
+		margin: clamp(16px, 2vw, 28px) 0 0;
 		color: #452928;
 		font-family: 'Satoshi', sans-serif;
 		font-size: clamp(10px, 0.9vw, 13px);
@@ -46,18 +46,19 @@ const { ribbon, logo, byline, text } = Astro.props as Props;
 	.brandIntro__logo {
 		width: clamp(150px, 19vw, 280px);
 		height: auto;
-		margin-top: clamp(20px, 3vw, 40px);
+		margin-top: clamp(32px, 5vw, 72px);
 	}
 
 	.brandIntro__text {
-		max-width: 52ch;
-		margin: clamp(48px, 7vw, 112px) 16px 0;
+		max-width: min(46ch, calc(100% - 32px));
+		margin: clamp(48px, 7vw, 112px) auto 0;
 		color: #452928;
 		font-family: 'Satoshi', sans-serif;
 		font-size: clamp(12px, 1vw, 15px);
 		font-weight: 400;
-		line-height: 1.5;
-		text-align: center;
-		text-wrap: balance;
+		line-height: 1.32;
+		text-align: justify;
+		text-align-last: center;
+		hyphens: auto;
 	}
 </style>
