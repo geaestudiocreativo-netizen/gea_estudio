@@ -296,3 +296,54 @@
 		white-space: nowrap;
 	}
 }
+
+/* Divisor del proyecto más fino: menos alto, más arriba, líneas más suaves */
+.specs {
+	margin-top: 0;
+}
+
+.article {
+	margin-top: 4px;
+}
+
+.folio,
+.folioRowLogo {
+	border-image-source: conic-gradient(rgba(26, 24, 22, 0.08) 0 0);
+}
+
+.logoCell {
+	padding: 8px 18px 8px 0;
+	border-right-color: rgba(26, 24, 22, 0.08);
+}
+
+.folioRowLogo > .sectorCell,
+.folioRowLogo > div:last-child {
+	padding-left: 18px;
+}
+
+.brandName {
+	font-size: 14px;
+	letter-spacing: 0.14em;
+}
+
+.sector {
+	font-size: 8.5px;
+}
+
+.case::after {
+	background: rgba(26, 24, 22, 0.08);
+}
+
+@media (max-width: 767px) {
+	.logoCell {
+		padding: 7px 14px 7px 0;
+	}
+
+	.folioRowLogo > div:last-child {
+		padding-left: 14px;
+	}
+
+	.brandName {
+		font-size: 12px;
+	}
+}
