@@ -624,7 +624,7 @@
 	display: grid;
 	width: fit-content;
 	max-width: none;
-	margin-inline: auto;
+	margin: clamp(40px, 6vw, 96px) auto;
 	font-size: clamp(46px, 12.5vw, 156px);
 	line-height: 0.84;
 	letter-spacing: -0.035em;
