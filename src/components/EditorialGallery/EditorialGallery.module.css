@@ -743,3 +743,21 @@
 .mzStatement p.statementLines em {
 	font-style: italic;
 }
+
+/* Vídeo a pantalla completa, sin márgenes (Glow) */
+.videoFullBleed {
+	padding: 0;
+	gap: 0;
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
+}
+
+.videoFullBleed .editorialVideo {
+	width: 100%;
+	height: 100vh;
+	height: 100svh;
+	aspect-ratio: auto;
+	max-width: none;
+	object-fit: cover;
+	background: #1a1816;
+}

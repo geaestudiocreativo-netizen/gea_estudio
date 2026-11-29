@@ -25,6 +25,7 @@ interface Props {
 	rowFirstThree?: boolean;
 	introLogo?: string;
 	introText?: string;
+	fullBleedVideo?: boolean;
 }
 
 const {
@@ -44,7 +45,8 @@ const {
 	moodboard,
 	rowFirstThree = false,
 	introLogo,
-	introText
+	introText,
+	fullBleedVideo = false
 } = Astro.props as Props;
 const content = projectDetailContent[locale];
 const IMAGES_PER_BLOCK = 7;
@@ -428,7 +430,7 @@ const videoPoster = (video: string) => {
 }
 
 {layout === 'editorial' && videos.length > 0 && (
-	<section class={styles.editorialVideoBand} aria-label={`${projectTitle} vídeo`}>
+	<section class={`${styles.editorialVideoBand} ${fullBleedVideo ? styles.videoFullBleed : ''}`} aria-label={`${projectTitle} vídeo`}>
 		{videos.map((video, index) => (
 			<video
 				class={styles.editorialVideo}
