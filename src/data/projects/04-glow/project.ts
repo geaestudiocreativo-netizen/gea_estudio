@@ -22,7 +22,7 @@ const project: ProjectFolderMetadata = {
 				'glow-logo-transparente.png',
 				'glow-w22-champu.jpg',
 				'glow-pelo.jpg',
-				'05-glow-silla.jpg',
+				'glow-silla-zoom.jpg',
 				'06-glow-frasco.jpg'
 			],
 			videos: ['glow-logo-presentacion.mp4']
