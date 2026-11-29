@@ -6,9 +6,10 @@ interface Props {
 	logo: string;
 	byline: string;
 	text?: string;
+	moodboard?: string;
 }
 
-const { ribbon, logo, byline, text } = Astro.props as Props;
+const { ribbon, logo, byline, text, moodboard } = Astro.props as Props;
 ---
 
 <section class="brandIntro">
@@ -16,6 +17,7 @@ const { ribbon, logo, byline, text } = Astro.props as Props;
 	<img class="brandIntro__logo" src={logo} alt=".G" width="168" height="112" />
 	<p class="brandIntro__byline">{byline}</p>
 	{text && <p class="brandIntro__text">{text}</p>}
+	{moodboard && <img class="brandIntro__mood" src={moodboard} alt="Moodboard de .G: ivory, dark brown y baby blue" width="1240" height="2162" loading="lazy" decoding="async" />}
 </section>
 
 <style>
@@ -63,5 +65,11 @@ const { ribbon, logo, byline, text } = Astro.props as Props;
 		text-align: justify;
 		text-align-last: center;
 		hyphens: auto;
+	}
+	.brandIntro__mood {
+		display: block;
+		width: min(calc(100% - 32px), 760px);
+		height: auto;
+		margin-top: clamp(40px, 6vw, 96px);
 	}
 </style>

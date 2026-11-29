@@ -19,11 +19,9 @@ const project: ProjectFolderMetadata = {
 			gallery: 'branding',
 			layout: 'branding-a',
 			images: [
-				'Color_ivory.jpg',
-				'Color_brown.jpg',
-				'cajas.jpg',
 				'mesa-logo.jpg',
 				'pegatina.jpg',
+				'cajas.jpg',
 				'tarjetas-visita.jpg',
 				'calle-toldo-azul.jpg',
 				'Mockup_poste.png'
