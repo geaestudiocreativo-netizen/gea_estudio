@@ -122,7 +122,11 @@ const videoPoster = (video: string) => {
 					))}
 				</div>
 			)}
-			{introText && <p class={`${styles.mzIntroText} ${styles.plainText}`}>{introText}</p>}
+			{introText && (
+				<div class={styles.plainText}>
+					{introText.split('|').map((part, i) => <p class={i === 0 ? styles.plainKicker : styles.plainBody}>{part}</p>)}
+				</div>
+			)}
 		</div>
 	) : layout === 'vertical' && wideImages.length > 0 ? (
 		<div class={styles.wideMix}>
