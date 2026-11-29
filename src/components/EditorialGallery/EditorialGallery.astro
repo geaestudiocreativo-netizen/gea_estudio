@@ -212,7 +212,7 @@ const videoPoster = (video: string) => {
 											</figure>
 										))}
 									</div>
-									{caption(blockImages[0]) && <p class={styles.caption}>{caption(blockImages[0])}</p>}
+									{getGalleryCaption(blockImages[0], locale) && <p class={styles.caption}>{getGalleryCaption(blockImages[0], locale)}</p>}
 								</div>
 							) : (
 							<div class={styles.topBlock}>
