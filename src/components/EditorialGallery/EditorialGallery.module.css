@@ -621,10 +621,23 @@
 }
 
 .brandStatement p.statementLines {
+	display: grid;
+	width: fit-content;
 	max-width: none;
-	font-size: clamp(26px, 7vw, 80px);
+	margin-inline: auto;
+	font-size: clamp(46px, 12.5vw, 156px);
+	line-height: 0.84;
+	letter-spacing: -0.035em;
 	white-space: nowrap;
+	text-align: left;
+	text-wrap: nowrap;
 }
+
+/* Composición escalonada tipo revista: cada línea con su sangría */
+.brandStatement p.statementLines > span:nth-child(1) { justify-self: start; }
+.brandStatement p.statementLines > span:nth-child(2) { justify-self: start; padding-left: 1.5em; }
+.brandStatement p.statementLines > span:nth-child(3) { justify-self: start; padding-left: 0.2em; }
+.brandStatement p.statementLines > span:nth-child(4) { justify-self: end; }
 
 .brandStatement p em {
 	font-style: italic;

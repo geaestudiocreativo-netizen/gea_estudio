@@ -80,7 +80,7 @@ const statementHtml = statement
 	? statement
 			.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 			.replace(/\*([^*]+)\*/g, '<em>$1</em>')
-			.replace(/\n/g, '<br />')
+			.split('\n').map((line) => `<span>${line}</span>`).join(statement.includes('\n') ? '' : ' ')
 	: undefined;
 const statementClass = statement?.includes('\n') ? styles.statementLines : '';
 

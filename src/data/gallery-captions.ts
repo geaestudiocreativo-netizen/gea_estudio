@@ -29,7 +29,7 @@ export const getGalleryCaption = (src: string, locale: Locale = 'es') => {
 // La clave es la carpeta del proyecto.
 const statements: Record<string, Caption> = {
 	'01-talleres-alonso': { es: 'Cuarenta años de oficio, ahora con una imagen a su altura.', en: 'Forty years of craft, now with an image to match.' },
-	'02-punto-g': { es: 'Hechas a mano,\npensadas para *quedarse*.', en: 'Handmade,\ndesigned to *last*.' },
+	'02-punto-g': { es: 'Hechas\na *mano*,\npensadas para\n*quedarse*.', en: 'Made\nby *hand*,\ndesigned to\n*last*.' },
 	'04-glow': { es: 'Dos 22 que forman una firma.', en: 'Two 22s that make a signature.' }
 };
 
