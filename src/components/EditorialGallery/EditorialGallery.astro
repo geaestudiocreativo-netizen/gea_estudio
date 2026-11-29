@@ -114,9 +114,15 @@ const videoPoster = (video: string) => {
 {
 	plainStack ? (
 		<div class={styles.plainStack}>
-			{images.map((image, i) => (
-				<figure><img src={image} alt={`${projectTitle} ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" /></figure>
-			))}
+			<figure><img src={images[0]} alt={`${projectTitle} 1`} loading="eager" decoding="async" /></figure>
+			{images.length > 1 && (
+				<div class={styles.plainGrid}>
+					{images.slice(1).map((image, i) => (
+						<figure><img src={image} alt={`${projectTitle} ${i + 2}`} loading="lazy" decoding="async" /></figure>
+					))}
+				</div>
+			)}
+			{introText && <p class={`${styles.mzIntroText} ${styles.plainText}`}>{introText}</p>}
 		</div>
 	) : layout === 'vertical' && wideImages.length > 0 ? (
 		<div class={styles.wideMix}>

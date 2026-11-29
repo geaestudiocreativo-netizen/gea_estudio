@@ -872,3 +872,23 @@
 	width: 100%;
 	height: auto;
 }
+
+.plainGrid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 12px;
+	padding-inline: clamp(16px, 3vw, 48px);
+}
+
+@media (max-width: 767px) {
+	.plainGrid {
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+		padding-inline: 8px;
+	}
+}
+
+.plainText {
+	margin: clamp(28px, 4vw, 56px) auto clamp(8px, 2vw, 24px);
+	padding-inline: 16px;
+}
