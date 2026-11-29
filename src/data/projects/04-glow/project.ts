@@ -20,9 +20,8 @@ const project: ProjectFolderMetadata = {
 			layout: 'branding-b',
 			images: [
 				'glow-logo-transparente.png',
-				'04-glow-w22.jpg',
+				'glow-w22-champu.jpg',
 				'glow-pelo.jpg',
-				'03-glow-champu.jpg',
 				'05-glow-silla.jpg',
 				'06-glow-frasco.jpg'
 			],

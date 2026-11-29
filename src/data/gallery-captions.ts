@@ -16,7 +16,7 @@ const captions: Record<string, Caption> = {
 	'03-gea-artesania/branding/branding-02.jpg': { es: 'Tarjeta de producto', en: 'Product card' },
 	'03-gea-artesania/branding/revista-india.png': { es: 'Catálogo editorial', en: 'Editorial catalogue' },
 	// Glow
-	'04-glow/branding/04-glow-w22.jpg': { es: 'Construcción del logotipo', en: 'Logo construction' },
+	'04-glow/branding/glow-w22-champu.jpg': { es: 'Construcción del logotipo', en: 'Logo construction' },
 };
 
 export const getGalleryCaption = (src: string, locale: Locale = 'es') => {
