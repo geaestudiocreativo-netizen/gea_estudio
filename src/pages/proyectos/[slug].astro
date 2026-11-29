@@ -106,10 +106,10 @@ const sections = project.services.map((service) => ({
 				>
 					<h2 id={`section-${section.id}`} class={styles.sectionTitle}>{section.title}</h2>
 					{
-						project.slug === 'g' && section.isWeb ? (
+						(project.slug === 'g' || project.slug === 'glow') && section.isWeb ? (
 							<div class={styles.gWeb}>
 								<header class={styles.gWebIntro}>
-									<p class={styles.gWebDomain}>tartaspuntog<em>.es</em></p>
+									<p class={styles.gWebDomain}>{project.slug === 'glow' ? <>glow22<em>.es</em></> : <>tartaspuntog<em>.es</em></>}</p>
 									{section.websiteUrl && (
 										<a class={styles.webVisitButton} href={section.websiteUrl} target="_blank" rel="noreferrer">
 											<span class={styles.webVisitLabel}><span>{content.visitWeb}</span></span>
@@ -118,10 +118,10 @@ const sections = project.services.map((service) => ({
 										</a>
 									)}
 								</header>
-								<figure class={styles.gWebPoster} style="--g-web-bg: url('/images/projects/02-punto-g/web/web-fondo-bn.jpg')">
-									<img src="/images/projects/02-punto-g/web/web-pagina-captura.jpg" alt={`${project.title} web`} width="1400" height="3060" loading="lazy" decoding="async" />
+								<figure class={styles.gWebPoster} style={`--g-web-bg: url('/images/projects/${project.slug === 'glow' ? '04-glow' : '02-punto-g'}/web/web-fondo-bn.jpg')`}>
+									<img src={`/images/projects/${project.slug === 'glow' ? '04-glow' : '02-punto-g'}/web/web-pagina-captura.jpg`} alt={`${project.title} web`} width="1400" height={project.slug === 'glow' ? 3241 : 3060} loading="lazy" decoding="async" />
 								</figure>
-								<figure class={styles.gWebReel}>
+								{project.slug === 'g' && (<><figure class={styles.gWebReel}>
 									<video src="/images/projects/02-punto-g/web/reel-web-g.mp4" poster="/images/projects/02-punto-g/web/reel-web-g-poster.jpg" autoplay loop muted playsinline preload="metadata" width="720" height="1280" aria-label="Reel de la web de .G" />
 									<button type="button" class={styles.gWebSound} data-g-sound data-on="Activar sonido" data-off="Silenciar">Activar sonido</button>
 								</figure>
@@ -135,7 +135,7 @@ const sections = project.services.map((service) => ({
 											btn.textContent = video.muted ? btn.dataset.on ?? '' : btn.dataset.off ?? '';
 										});
 									});
-								</script>
+								</script></>)}
 							</div>
 						) : section.isWeb && (section.background || section.video || section.videos.length > 0) ? (
 
