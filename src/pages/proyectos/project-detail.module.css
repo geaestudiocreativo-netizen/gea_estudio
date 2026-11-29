@@ -980,6 +980,7 @@
 
 .gWebSide {
 	margin: 0;
+	width: min(100%, 520px);
 }
 
 .gWebSide img {
@@ -1017,12 +1018,17 @@
 }
 
 .gWebPoster {
-	margin: 0;
-	width: min(100%, 1120px);
+	margin: 0 calc(50% - 50vw);
+	width: 100vw;
+	padding: clamp(64px, 12vw, 200px) 16px;
+	display: grid;
+	justify-items: center;
+	background: #1a1816 var(--g-web-bg) center 40% / cover no-repeat;
 }
 
 .gWebPoster img {
 	display: block;
-	width: 100%;
+	width: min(100% - 48px, 680px);
 	height: auto;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }

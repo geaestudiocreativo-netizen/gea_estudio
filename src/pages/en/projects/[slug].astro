@@ -107,7 +107,7 @@ const sections = project.services.map((service) => ({
 				>
 					<h2 id={`section-${section.id}`} class={styles.sectionTitle}>{section.title}</h2>
 					{
-						project.slug === 'g' && section.isWeb && section.videos.length >= 3 ? (
+						project.slug === 'g' && section.isWeb ? (
 							<div class={styles.gWeb}>
 								<header class={styles.gWebIntro}>
 									<p class={styles.gWebDomain}>tartaspuntog<em>.es</em></p>
@@ -120,27 +120,14 @@ const sections = project.services.map((service) => ({
 										</a>
 									)}
 								</header>
-								<figure class={styles.gWebPoster}>
-									<img src="/images/projects/02-punto-g/web/web-pagina-foto.jpg" alt={`${project.title} web`} width="1600" height="2080" loading="lazy" decoding="async" />
+								<figure class={styles.gWebPoster} style="--g-web-bg: url('/images/projects/02-punto-g/web/web-fondo-bn.jpg')">
+									<img src="/images/projects/02-punto-g/web/web-pagina-captura.jpg" alt={`${project.title} web`} width="1430" height="2394" loading="lazy" decoding="async" />
 								</figure>
-								<div class={styles.gWebSplit}>
-									{section.images[0] && (
-										<figure class={styles.gWebSide}>
-											<ResponsiveImage src={section.images[0]} alt={`${project.title} web`} loading="lazy" decoding="async" sizes="(max-width: 767px) 92vw, 34vw" widths={[480, 768, 960, 1152]} />
-										</figure>
-									)}
-									<div class={styles.gWebStack}>
-										{section.videos.slice(1).map((clip) => (
-											<figure class:list={[styles.browser, styles.browserSoft]}>
-												<div class={styles.browserBar} aria-hidden="true">
-													<span class={styles.browserDots}><i></i><i></i><i></i></span>
-													<span class={styles.browserUrl}>{(section.websiteUrl ?? '').replace(/^https?:\/\/(www\.)?/, '')}</span>
-												</div>
-												<video class={styles.browserVideo} data-video-src={clip} autoplay loop muted playsinline preload="none" aria-label={`${project.title} web`} />
-											</figure>
-										))}
-									</div>
-								</div>
+								{section.images[0] && (
+									<figure class={styles.gWebSide}>
+										<ResponsiveImage src={section.images[0]} alt={`${project.title} web`} loading="lazy" decoding="async" sizes="(max-width: 767px) 92vw, 520px" widths={[480, 768, 960, 1152]} />
+									</figure>
+								)}
 							</div>
 						) : section.isWeb && (section.background || section.video || section.videos.length > 0) ? (
 
