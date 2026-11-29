@@ -30,7 +30,7 @@ const folioServices = [...new Set(project.services.map((service) => localizeServ
 				<div class={styles.logoCell}>
 					<h1 class={styles.brandName}>{project.title}</h1>
 				</div>
-				<div class={styles.sectorCell}><dt class="sr-only">{en ? 'Business' : 'Negocio'}</dt><dd class={styles.sector}>{sector}</dd>{project.concept && <span class={`concept-tag ${styles.conceptInline}`}>{en ? 'Concept project - AI' : 'Proyecto conceptual - IA'}</span>}</div>
+				<div class={styles.sectorCell}><dt class="sr-only">{en ? 'Business' : 'Negocio'}</dt><dd class={styles.sector}>{sector}{project.concept && (en ? ' — Concept project' : ' — Proyecto conceptual')}</dd></div>
 			</div>
 		</dl>
 		{caseText && !hideCase && <p class={styles.case}>{caseText}</p>}
