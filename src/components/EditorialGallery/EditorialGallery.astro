@@ -29,6 +29,7 @@ interface Props {
 	bagImages?: readonly string[];
 	wideImages?: readonly string[];
 	plainStack?: boolean;
+	photoBlocks?: readonly { type: 'wide' | 'row' | 'squares' | 'pair' | 'masonry'; images: readonly string[] }[];
 }
 
 const {
@@ -47,6 +48,7 @@ const {
 	locale = 'es',
 	wideImages = [],
 	plainStack = false,
+	photoBlocks = [],
 	moodboard,
 	rowFirstThree = false,
 	introLogo,
@@ -112,7 +114,29 @@ const videoPoster = (video: string) => {
 ---
 
 {
-	plainStack ? (
+	layout === 'vertical' && photoBlocks.length > 0 ? (
+		<div class={styles.wideMix}>
+			{photoBlocks.map((block, b) => block.type === 'wide' ? (
+				<figure class={styles.wideBreak}><ResponsiveImage src={block.images[0]} alt={`${projectTitle} ${b + 1}`} loading={b === 0 ? 'eager' : 'lazy'} decoding="async" sizes="100vw" widths={[960, 1280, 1600, 1920, 2400]} /></figure>
+			) : block.type === 'masonry' ? (
+				<div class={styles.verticalStack} data-photography-masonry>
+					{block.images.map((image, index) => (
+						<figure class={styles.verticalItem} data-masonry-item {...pin(index)}>
+							<ResponsiveImage src={image} alt={`${projectTitle} ${b + 1}.${index + 1}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 50vw, 25vw" widths={[480, 768, 960]} />
+						</figure>
+					))}
+				</div>
+			) : (
+				<div class={`${styles.wideRow} ${block.type === 'squares' ? styles.rowSquares : ''} ${block.type === 'pair' || block.type === 'squares' ? styles.rowPair : ''}`}>
+					{block.images.map((image, index) => (
+						<figure>
+							<ResponsiveImage src={image} alt={`${projectTitle} ${b + 1}.${index + 1}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 50vw" widths={[640, 960, 1280, 1600]} />
+						</figure>
+					))}
+				</div>
+			))}
+		</div>
+	) : plainStack ? (
 		<div class={styles.plainStack}>
 			<figure><img src={images[0]} alt={`${projectTitle} 1`} loading="eager" decoding="async" /></figure>
 			{images.length > 1 && (

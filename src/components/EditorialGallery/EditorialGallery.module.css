@@ -836,9 +836,31 @@
 	display: block;
 	width: 100%;
 	height: auto;
-	aspect-ratio: 752 / 1344;
 	object-fit: cover;
 	object-position: center top;
+}
+
+.wideRow picture {
+	display: block;
+}
+
+.wideBreak picture {
+	display: block;
+}
+
+.wideBreak img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.rowPair {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rowSquares img {
+	aspect-ratio: 1 / 1;
+	object-position: center;
 }
 
 @media (max-width: 767px) {
@@ -918,4 +940,18 @@
 	font-size: clamp(16px, 1.6vw, 22px);
 	line-height: 1.2;
 	color: #1a1816;
+}
+
+@media (max-width: 767px) {
+	.rowPair figure:first-child {
+		grid-column: auto;
+	}
+
+	.rowPair figure:first-child img {
+		aspect-ratio: auto;
+	}
+
+	.rowSquares figure:first-child img {
+		aspect-ratio: 1 / 1;
+	}
 }

@@ -4,6 +4,7 @@ import ProjectTabs from '../../components/ProjectTabs/ProjectTabs.astro';
 import { getLocalizedProjectDescription } from '../../data/projects-i18n';
 import BrandIntro from '../../components/BrandIntro/BrandIntro.astro';
 import PinBoard from '../../components/PinBoard/PinBoard.astro';
+import { resolveGPhotoBlocks } from '../../data/g-fotografia-blocks';
 import EditorialGallery from '../../components/EditorialGallery/EditorialGallery.astro';
 import ProjectSpecs from '../../components/ProjectSpecs/ProjectSpecs.astro';
 import ResponsiveImage from '../../components/ResponsiveImage.astro';
@@ -267,6 +268,7 @@ const sections = project.services.map((service) => ({
 									moodboard={project.slug === 'g' && section.id === 'branding' ? '/images/projects/02-punto-g/branding/moodboard-g.jpg' : undefined}
 									leadRow={['talleres-alonso', 'glow', 'gea-artesania'].includes(project.slug) && section.id === 'branding'}
 									fullBleedVideo={project.slug === 'glow' && section.id === 'branding'}
+									photoBlocks={project.slug === 'g' && section.isPhotography ? resolveGPhotoBlocks('/images/projects/02-punto-g/fotografia') : []}
 									plainStack={project.slug === 'mercurio' && section.id === 'branding'}
 									wideImages={project.slug === 'mercurio' && section.isPhotography ? ['/images/projects/05-mercurio/fotografia/mercurio-ancho-museo-v3.jpg', '/images/projects/05-mercurio/fotografia/mercurio-ancho-ola.jpg'] : []}
 									bagImages={project.slug === 'glow' && section.id === 'branding' ? ['/images/projects/04-glow/branding/glow-bolsa-caminando-recorte.jpg'] : []}
