@@ -107,7 +107,47 @@ const sections = project.services.map((service) => ({
 				>
 					<h2 id={`section-${section.id}`} class={styles.sectionTitle}>{section.title}</h2>
 					{
-						section.isWeb && (section.background || section.video || section.videos.length > 0) ? (
+						project.slug === 'g' && section.isWeb && section.videos.length >= 3 ? (
+							<div class={styles.gWeb}>
+								<header class={styles.gWebIntro}>
+									<p class={styles.gWebDomain}>tartaspuntog<em>.es</em></p>
+									<p class={styles.gWebLead}>An editorial website where the cakes look as good as they taste: the menu, custom orders and direct ordering on WhatsApp.</p>
+									{section.websiteUrl && (
+										<a class={`${styles.webVisitButton} ${styles.webVisitDark} ${styles.webVisitStatic}`} href={section.websiteUrl} target="_blank" rel="noreferrer">
+											<span class={styles.webVisitLabel}><span>{content.visitWeb}</span></span>
+											<span class={styles.webVisitDomain}>{section.websiteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+											<span class={styles.webVisitArrow} aria-hidden="true">&#8594;</span>
+										</a>
+									)}
+								</header>
+								<figure class:list={[styles.browser, styles.browserSoft, styles.gWebHero]}>
+									<div class={styles.browserBar} aria-hidden="true">
+										<span class={styles.browserDots}><i></i><i></i><i></i></span>
+										<span class={styles.browserUrl}>{(section.websiteUrl ?? '').replace(/^https?:\/\/(www\.)?/, '')}</span>
+									</div>
+									<video class={styles.browserVideo} data-video-src={section.videos[0]} autoplay loop muted playsinline preload="none" aria-label={`${project.title} web`} />
+								</figure>
+								<div class={styles.gWebSplit}>
+									{section.images[0] && (
+										<figure class={styles.gWebSide}>
+											<ResponsiveImage src={section.images[0]} alt={`${project.title} web`} loading="lazy" decoding="async" sizes="(max-width: 767px) 92vw, 34vw" widths={[480, 768, 960, 1152]} />
+										</figure>
+									)}
+									<div class={styles.gWebStack}>
+										{section.videos.slice(1).map((clip) => (
+											<figure class:list={[styles.browser, styles.browserSoft]}>
+												<div class={styles.browserBar} aria-hidden="true">
+													<span class={styles.browserDots}><i></i><i></i><i></i></span>
+													<span class={styles.browserUrl}>{(section.websiteUrl ?? '').replace(/^https?:\/\/(www\.)?/, '')}</span>
+												</div>
+												<video class={styles.browserVideo} data-video-src={clip} autoplay loop muted playsinline preload="none" aria-label={`${project.title} web`} />
+											</figure>
+										))}
+									</div>
+								</div>
+							</div>
+						) : section.isWeb && (section.background || section.video || section.videos.length > 0) ? (
+
 							<div
 								class={`${styles.webComposition} ${!section.background ? styles.webCompositionPlain : ''} ${project.slug === 'g' ? styles.webCompositionG : ''} ${project.slug === 'glow' ? styles.webCompositionBrowser : ''}`}
 								style={section.background ? `--web-background-image: url("${section.background}")` : '--web-background-image: none'}

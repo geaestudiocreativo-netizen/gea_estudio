@@ -923,3 +923,95 @@
 	background: #f2efe9;
 	color: #1a1816;
 }
+
+/* .G · Web: apertura con dominio, portada grande y fila partida foto + secciones */
+.gWeb {
+	display: grid;
+	justify-items: center;
+	gap: clamp(48px, 7vw, 112px);
+	padding: clamp(32px, 5vw, 72px) 16px clamp(72px, 9vw, 140px);
+	background: #f2efe9;
+}
+
+.gWebIntro {
+	display: grid;
+	justify-items: center;
+	gap: clamp(16px, 2vw, 24px);
+	max-width: 46ch;
+	text-align: center;
+}
+
+.gWebDomain {
+	margin: 0;
+	font-family: 'Bodoni Moda', serif;
+	font-size: clamp(40px, 7.5vw, 112px);
+	font-weight: 400;
+	line-height: 0.95;
+	letter-spacing: -0.03em;
+	color: #1a1816;
+}
+
+.gWebDomain em {
+	font-style: italic;
+}
+
+.gWebLead {
+	margin: 0;
+	font-family: 'Satoshi', sans-serif;
+	font-size: clamp(13px, 1.05vw, 15px);
+	line-height: 1.4;
+	color: #1a1816;
+}
+
+.webVisitButton.webVisitStatic {
+	position: static;
+	margin-top: 8px;
+}
+
+.gWebHero {
+	width: min(100%, 1120px);
+}
+
+.gWebSplit {
+	display: grid;
+	width: min(100%, 1120px);
+	gap: clamp(24px, 3vw, 40px);
+}
+
+.gWebSide {
+	margin: 0;
+}
+
+.gWebSide img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.gWebStack {
+	display: grid;
+	gap: clamp(24px, 3vw, 40px);
+	align-content: center;
+}
+
+.gWebStack .browserSoft {
+	width: 100%;
+}
+
+@media (min-width: 768px) {
+	.gWebSplit {
+		grid-template-columns: 0.62fr 1fr;
+		align-items: center;
+	}
+}
+
+@media (max-width: 767px) {
+	.webVisitButton.webVisitStatic {
+		justify-content: center;
+		gap: 10px;
+	}
+
+	.gWebSplit .gWebSide {
+		order: 2;
+	}
+}
