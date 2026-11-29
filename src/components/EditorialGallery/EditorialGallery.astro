@@ -169,13 +169,9 @@ const videoPoster = (video: string) => {
 				// Glow: imágenes 3-5 en una fila (dos apiladas a la izquierda, una grande a la derecha)
 				if (introLogo && all.length >= 5) {
 					if (i === 2) {
-						const bagBlock = bagImages.length >= 3 ? (
+						const bagBlock = bagImages.length >= 1 ? (
 							<div class={styles.mzBag}>
 								<figure class={styles.mzBagWide}><img src={bagImages[0]} alt={`${projectTitle} bolsa`} width="1366" height="1024" loading="lazy" decoding="async" /></figure>
-								<div class={styles.mzBagPair}>
-									<figure><img src={bagImages[1]} alt={`${projectTitle} bolsa`} width="1536" height="1024" loading="lazy" decoding="async" /></figure>
-									<figure><img src={bagImages[2]} alt={`${projectTitle} bolsa`} width="1099" height="882" loading="lazy" decoding="async" /></figure>
-								</div>
 							</div>
 						) : null;
 						return [<div class={styles.mzTrio}><div class={styles.mzTrioLeft}>{all[3]}{all[4]}</div><div class={styles.mzTrioRight}>{fig}</div></div>, ...(statementBlock ? [statementBlock] : []), ...(bagBlock ? [bagBlock] : [])];
