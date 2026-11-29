@@ -1,5 +1,5 @@
 .page {
-	background: #F2EFE9;
+	background: #FFFFFF;
 	padding: clamp(92px, 10vw, 132px) clamp(10px, 2.4vw, 24px) clamp(72px, 9vw, 110px);
 }
 
@@ -36,7 +36,7 @@
 	z-index: 8;
 	margin: clamp(54px, 7vw, 78px) auto 0;
 	padding: 12px 0 9px;
-	background: #F2EFE9;
+	background: #FFFFFF;
 
 }
 
@@ -47,7 +47,7 @@
 	left: 50%;
 	width: 100vw;
 	height: 17px;
-	background: #F2EFE9;
+	background: #FFFFFF;
 	border-bottom: 1px solid #111111;
 	box-sizing: border-box;
 	transform: translateX(-50%);
@@ -60,7 +60,7 @@
 	left: 50%;
 	width: 100vw;
 	height: 4px;
-	background: #F2EFE9;
+	background: #FFFFFF;
 	transform: translateX(-50%);
 }
 
@@ -169,13 +169,13 @@
 }
 
 .header {
-	background: #F2EFE9;
-	box-shadow: 0 0 0 100vmax #F2EFE9;
+	background: #FFFFFF;
+	box-shadow: 0 0 0 100vmax #FFFFFF;
 	clip-path: inset(-100vmax -100vmax calc(-1 * var(--filters-gap)) -100vmax);
 }
 
 .filtersSticky {
-	box-shadow: 0 0 0 100vmax #F2EFE9;
+	box-shadow: 0 0 0 100vmax #FFFFFF;
 	clip-path: inset(-4px -100vmax -17px -100vmax);
 }
 
@@ -194,4 +194,8 @@
 /* Filtros pegados a la barra superior (más fina al hacer scroll) */
 .filtersSticky {
 	top: 40px;
+}
+/* Página de proyectos toda en blanco */
+:global(body):has(.page) :global([data-site-nav]) {
+	background: #FFFFFF;
 }
