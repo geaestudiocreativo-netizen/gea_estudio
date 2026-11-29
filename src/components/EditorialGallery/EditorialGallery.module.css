@@ -642,3 +642,279 @@
 .brandStatement p em {
 	font-style: italic;
 }
+
+/* Apertura tipo .G: logo suelto y descripción del proyecto debajo */
+.mzIntro {
+	display: grid;
+	justify-items: center;
+	padding: clamp(72px, 11vw, 180px) 16px clamp(24px, 4vw, 64px);
+}
+
+.mzIntro + .mz2 {
+	margin-top: 0;
+}
+
+.mzIntro img.mzIntroLogo {
+	display: block;
+	width: min(52%, 640px);
+	max-width: none;
+	height: auto;
+}
+
+.mzIntroText {
+	max-width: min(46ch, calc(100% - 32px));
+	margin: clamp(56px, 8vw, 128px) auto 0;
+	color: #1a1816;
+	font-family: 'Satoshi', sans-serif;
+	font-size: clamp(12px, 1vw, 15px);
+	font-weight: 400;
+	line-height: 1.32;
+	text-align: justify;
+	text-align-last: center;
+	hyphens: auto;
+}
+
+@media (max-width: 767px) {
+	.mzIntro img.mzIntroLogo {
+		width: min(78%, 420px);
+	}
+}
+
+/* Glow: fila de tres (silla y frasco apilados a la izquierda, pelo grande a la derecha) */
+.mzTrio {
+	grid-column: 2 / 12;
+	display: grid;
+	grid-template-columns: 1fr 2fr;
+	gap: clamp(8px, 1.2vw, 16px);
+	align-items: stretch;
+}
+
+.mzTrioLeft {
+	display: grid;
+	grid-template-rows: 1fr 1fr;
+	gap: clamp(8px, 1.2vw, 16px);
+	min-height: 0;
+}
+
+.mzTrio .mzItem {
+	grid-column: auto;
+	align-self: stretch;
+	min-height: 0;
+	position: relative;
+	overflow: hidden;
+}
+
+.mzTrio .mzItem img,
+.mzTrio .mzItem picture {
+	width: 100%;
+	height: 100%;
+	aspect-ratio: auto;
+	object-fit: cover;
+}
+
+.mzTrioLeft .mzItem img {
+	position: absolute;
+	inset: 0;
+}
+
+.mzTrioRight .mzItem img {
+	aspect-ratio: 3 / 4;
+}
+
+@media (max-width: 767px) {
+	.mzTrio {
+		grid-column: 1 / -1;
+		padding-inline: 8px;
+		gap: 6px;
+	}
+	.mzTrioLeft {
+		gap: 6px;
+	}
+}
+
+/* Frase escalonada dentro del layout revista (Glow): Bodoni, recta, con cursiva en la palabra marcada */
+.mzStatement p.statementLines {
+	line-height: 0.94;
+	font-family: 'Bodoni Moda', serif;
+	font-style: normal;
+	font-weight: 400;
+}
+
+.mzStatement p.statementLines em {
+	font-style: italic;
+}
+
+/* Vídeo a pantalla completa, sin márgenes (Glow) */
+.videoFullBleed {
+	padding: 0;
+	gap: 0;
+	width: 100vw;
+	margin-left: calc(50% - 50vw);
+}
+
+.videoFullBleed .editorialVideo {
+	width: 100%;
+	height: 100vh;
+	height: 100svh;
+	aspect-ratio: auto;
+	max-width: none;
+	object-fit: cover;
+	background: #1a1816;
+}
+
+/* Glow: serie de la bolsa (caminando a todo el ancho, debajo banco + frontal) */
+.mzBag {
+	grid-column: 1 / -1;
+	display: grid;
+	gap: clamp(8px, 1.2vw, 16px);
+}
+
+.mzBag figure {
+	margin: 0;
+	overflow: hidden;
+}
+
+.mzBag img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.mzBagWide img {
+	aspect-ratio: 1366 / 1024;
+}
+
+.mzBagPair {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: clamp(8px, 1.2vw, 16px);
+	width: 100%;
+}
+
+.mzBagPair img {
+	aspect-ratio: 4 / 3.4;
+}
+
+@media (max-width: 767px) {
+	.mzBagPair {
+		gap: 6px;
+	}
+}
+
+/* Fotografía con fotos a todo el ancho entre bloques (Mercurio) */
+.wideMix {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.wideBreak {
+	margin: 0;
+}
+
+.wideBreak img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 2 / 1;
+	object-fit: cover;
+}
+
+.wideRow {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+	padding-inline: clamp(16px, 3vw, 48px);
+}
+
+.wideRow figure {
+	margin: 0;
+	overflow: hidden;
+	border-radius: 6px;
+}
+
+.wideRow img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+}
+
+@media (max-width: 767px) {
+	.wideRow {
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+		padding-inline: 8px;
+	}
+
+	.wideRow figure:first-child {
+		grid-column: 1 / -1;
+	}
+
+	.wideRow figure:first-child img {
+		aspect-ratio: 4 / 3;
+	}
+}
+
+/* Branding a imagen completa (Mercurio) */
+.plainStack {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.plainStack figure {
+	margin: 0;
+}
+
+.plainStack img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.plainGrid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 12px;
+	padding-inline: clamp(16px, 3vw, 48px);
+}
+
+@media (max-width: 767px) {
+	.plainGrid {
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+		padding-inline: 8px;
+	}
+}
+
+.plainText {
+	margin: clamp(28px, 4vw, 56px) auto clamp(8px, 2vw, 24px);
+	padding-inline: 16px;
+}
+
+.plainText {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 14px;
+	text-align: center;
+}
+
+.plainKicker {
+	margin: 0;
+	font-family: 'Satoshi', sans-serif;
+	font-size: clamp(10px, 0.9vw, 12px);
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: #8a857e;
+}
+
+.plainBody {
+	margin: 0;
+	max-width: 34ch;
+	font-family: 'Bodoni Moda', serif;
+	font-size: clamp(16px, 1.6vw, 22px);
+	line-height: 1.2;
+	color: #1a1816;
+}

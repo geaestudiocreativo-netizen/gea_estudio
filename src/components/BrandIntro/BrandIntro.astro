@@ -36,7 +36,7 @@ const { ribbon, logo, byline, text, moodboard } = Astro.props as Props;
 	}
 
 	.brandIntro__byline {
-		margin: clamp(6px, 0.8vw, 12px) 0 0;
+		margin: clamp(14px, 1.6vw, 24px) 0 0;
 		color: #1a1816;
 		font-family: 'Satoshi', sans-serif;
 		font-size: clamp(10px, 0.9vw, 13px);
@@ -48,9 +48,7 @@ const { ribbon, logo, byline, text, moodboard } = Astro.props as Props;
 	.brandIntro__logo {
 		width: clamp(120px, 15vw, 220px);
 		height: auto;
-		/* Logo en negro (el SVG original es marrón) */
-		filter: brightness(0);
-		opacity: 0.92;
+		/* Logo en su marrón oscuro original (#452928) */
 		margin-top: clamp(32px, 5vw, 72px);
 	}
 

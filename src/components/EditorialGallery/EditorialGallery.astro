@@ -23,6 +23,12 @@ interface Props {
 	locale?: Locale;
 	moodboard?: string;
 	rowFirstThree?: boolean;
+	introLogo?: string;
+	introText?: string;
+	fullBleedVideo?: boolean;
+	bagImages?: readonly string[];
+	wideImages?: readonly string[];
+	plainStack?: boolean;
 }
 
 const {
@@ -39,8 +45,14 @@ const {
 	paddedImage,
 	videos = [],
 	locale = 'es',
+	wideImages = [],
+	plainStack = false,
 	moodboard,
-	rowFirstThree = false
+	rowFirstThree = false,
+	introLogo,
+	introText,
+	fullBleedVideo = false,
+	bagImages = []
 } = Astro.props as Props;
 const content = projectDetailContent[locale];
 const IMAGES_PER_BLOCK = 7;
@@ -100,7 +112,40 @@ const videoPoster = (video: string) => {
 ---
 
 {
-	layout === 'vertical' ? (
+	plainStack ? (
+		<div class={styles.plainStack}>
+			<figure><img src={images[0]} alt={`${projectTitle} 1`} loading="eager" decoding="async" /></figure>
+			{images.length > 1 && (
+				<div class={styles.plainGrid}>
+					{images.slice(1).map((image, i) => (
+						<figure><img src={image} alt={`${projectTitle} ${i + 2}`} loading="lazy" decoding="async" /></figure>
+					))}
+				</div>
+			)}
+			{introText && (
+				<div class={styles.plainText}>
+					{introText.split('|').map((part, i) => <p class={i === 0 ? styles.plainKicker : styles.plainBody}>{part}</p>)}
+				</div>
+			)}
+		</div>
+	) : layout === 'vertical' && wideImages.length > 0 ? (
+		<div class={styles.wideMix}>
+			{[images.slice(0, 3), images.slice(3)].map((group, g) => (
+				<>
+					{wideImages[g] && <figure class={styles.wideBreak}><img src={wideImages[g]} alt={`${projectTitle} ${g + 1}`} width="1536" height="768" loading={g === 0 ? 'eager' : 'lazy'} decoding="async" /></figure>}
+					{group.length > 0 && (
+						<div class={styles.wideRow}>
+							{group.map((image, index) => (
+								<figure>
+									<ResponsiveImage src={image} alt={`${projectTitle} editorial ${index + 1 + g * 3}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 50vw, 33vw" widths={[640, 960, 1280]} />
+								</figure>
+							))}
+						</div>
+					)}
+				</>
+			))}
+		</div>
+	) : layout === 'vertical' ? (
 		<div class={`${styles.verticalStack} ${singleColumn ? styles.singleColumn : ''} ${paddedImage ? styles.paddedSocialGallery : ''}`} data-photography-masonry={!singleColumn ? true : undefined} data-single-column={singleColumn ? 'true' : undefined}>
 			{images.slice(0, 2).map((image, index) => (
 				<figure class={styles.verticalItem} data-masonry-item {...pin(index)}>
@@ -146,12 +191,33 @@ const videoPoster = (video: string) => {
 		</div>
 	) : leadRow ? (
 		<div class={`${styles.mz} ${hasCaptions ? styles.captioned : ''}`}>
-			{images.map((image, i) => (
+			{images.map((image, i) => i === 0 && introLogo ? (
+				<figure class={`${styles.mzItem} ${styles.mz1} ${styles.mzIntro}`}>
+					<img class={styles.mzIntroLogo} src={introLogo} alt={projectTitle} width="994" height="401" loading="eager" decoding="async" />
+					{introText && <p class={styles.mzIntroText}>{introText}</p>}
+				</figure>
+			) : (
 				<figure class={`${styles.mzItem} ${styles[`mz${i + 1}`]}`}>
 					<ResponsiveImage src={image} alt={`${projectTitle} editorial ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" sizes={i < 2 ? '100vw' : '(max-width: 767px) 100vw, 60vw'} widths={[480, 768, 960, 1280, 1600, 1920]} />
 					{caption(image) && <figcaption class={styles.caption}>{caption(image)}</figcaption>}
 				</figure>
-			)).flatMap((fig, i) => (i === 3 && statement ? [fig, <div class={`${styles.brandStatement} ${styles.mzStatement}`}><p class={statementClass} set:html={statementHtml} /></div>] : [fig]))}
+			)).flatMap((fig, i, all) => {
+				const statementBlock = statement ? <div class={`${styles.brandStatement} ${styles.mzStatement}`}><p class={statementClass} set:html={statementHtml} /></div> : null;
+				// Glow: imágenes 3-5 en una fila (dos apiladas a la izquierda, una grande a la derecha)
+				if (introLogo && all.length >= 5) {
+					if (i === 2) {
+						const bagBlock = bagImages.length >= 1 ? (
+							<div class={styles.mzBag}>
+								<figure class={styles.mzBagWide}><img src={bagImages[0]} alt={`${projectTitle} bolsa`} width="1366" height="1024" loading="lazy" decoding="async" /></figure>
+							</div>
+						) : null;
+						return [<div class={styles.mzTrio}><div class={styles.mzTrioLeft}>{all[3]}{all[4]}</div><div class={styles.mzTrioRight}>{fig}</div></div>, ...(statementBlock ? [statementBlock] : []), ...(bagBlock ? [bagBlock] : [])];
+					}
+					if (i === 3 || i === 4) return [];
+					return [fig];
+				}
+				return i === 3 && statementBlock ? [fig, statementBlock] : [fig];
+			})}
 		</div>
 	) : (
 		blocks.map((blockImages, blockIndex) => (
@@ -410,7 +476,7 @@ const videoPoster = (video: string) => {
 }
 
 {layout === 'editorial' && videos.length > 0 && (
-	<section class={styles.editorialVideoBand} aria-label={`${projectTitle} vídeo`}>
+	<section class={`${styles.editorialVideoBand} ${fullBleedVideo ? styles.videoFullBleed : ''}`} aria-label={`${projectTitle} vídeo`}>
 		{videos.map((video, index) => (
 			<video
 				class={styles.editorialVideo}
@@ -434,7 +500,7 @@ const videoPoster = (video: string) => {
 		const arrangeMasonry = (stack: HTMLElement) => {
 			const items = Array.from(stack.querySelectorAll('[data-masonry-item]'));
 			const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
-			const columnCount = stack.dataset.singleColumn === 'true' ? 1 : (isDesktop ? 4 : 2);
+			const columnCount = stack.dataset.singleColumn === 'true' ? 1 : (isDesktop ? Number(stack.dataset.cols || 4) : 2);
 			const columns = Array.from({ length: columnCount }, () => document.createElement('div'));
 			const gap = isDesktop ? 12 : 8;
 			const heights = columns.map(() => 0);

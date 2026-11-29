@@ -1028,7 +1028,7 @@
 
 .gWebPoster img {
 	display: block;
-	width: min(100% - 48px, 680px);
+	width: min(100% - 48px, 420px);
 	height: auto;
 	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
 }
@@ -1166,5 +1166,12 @@
 
 	.projectNav .projectNavTitle {
 		font-size: 13px;
+	}
+}
+
+/* Móvil: captura de la web más pequeña, para verla casi entera */
+@media (max-width: 767px) {
+	.gWebPoster img {
+		width: min(64vw, 260px);
 	}
 }
