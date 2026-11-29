@@ -76,7 +76,7 @@ const sections = project.services.map((service) => ({
 <Layout title={`${project.title} | Gea Estudio`} description={project.description}>
 	<main class={styles.page}>
 		<header class={styles.projectHeader}>
-			<ProjectSpecs project={project} locale={'es'} hideCase={project.slug === 'g'} />
+			<ProjectSpecs project={project} locale={'es'} hideCase={project.slug === 'g' || project.slug === 'glow'} />
 		</header>
 
 		<div class={styles.projectContent}>
@@ -266,6 +266,8 @@ const sections = project.services.map((service) => ({
 									rowFirstThree={project.slug === 'g' && section.id === 'branding'}
 									moodboard={project.slug === 'g' && section.id === 'branding' ? '/images/projects/02-punto-g/branding/moodboard-g.jpg' : undefined}
 									leadRow={['talleres-alonso', 'glow', 'gea-artesania'].includes(project.slug) && section.id === 'branding'}
+									introLogo={project.slug === 'glow' && section.id === 'branding' ? '/images/projects/04-glow/branding/glow-logo-recorte.png' : undefined}
+									introText={project.slug === 'glow' && section.id === 'branding' ? getLocalizedProjectDescription(project, 'es') : undefined}
 									insertBrandStatement={project.slug === 'g' && section.id === 'branding'}
 									containLastImage={project.slug === 'talleres-alonso' && section.id === 'branding'}
 								/>

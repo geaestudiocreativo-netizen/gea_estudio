@@ -23,6 +23,8 @@ interface Props {
 	locale?: Locale;
 	moodboard?: string;
 	rowFirstThree?: boolean;
+	introLogo?: string;
+	introText?: string;
 }
 
 const {
@@ -40,7 +42,9 @@ const {
 	videos = [],
 	locale = 'es',
 	moodboard,
-	rowFirstThree = false
+	rowFirstThree = false,
+	introLogo,
+	introText
 } = Astro.props as Props;
 const content = projectDetailContent[locale];
 const IMAGES_PER_BLOCK = 7;
@@ -146,7 +150,12 @@ const videoPoster = (video: string) => {
 		</div>
 	) : leadRow ? (
 		<div class={`${styles.mz} ${hasCaptions ? styles.captioned : ''}`}>
-			{images.map((image, i) => (
+			{images.map((image, i) => i === 0 && introLogo ? (
+				<figure class={`${styles.mzItem} ${styles.mz1} ${styles.mzIntro}`}>
+					<img class={styles.mzIntroLogo} src={introLogo} alt={projectTitle} width="994" height="401" loading="eager" decoding="async" />
+					{introText && <p class={styles.mzIntroText}>{introText}</p>}
+				</figure>
+			) : (
 				<figure class={`${styles.mzItem} ${styles[`mz${i + 1}`]}`}>
 					<ResponsiveImage src={image} alt={`${projectTitle} editorial ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" sizes={i < 2 ? '100vw' : '(max-width: 767px) 100vw, 60vw'} widths={[480, 768, 960, 1280, 1600, 1920]} />
 					{caption(image) && <figcaption class={styles.caption}>{caption(image)}</figcaption>}

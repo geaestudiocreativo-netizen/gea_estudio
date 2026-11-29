@@ -642,3 +642,40 @@
 .brandStatement p em {
 	font-style: italic;
 }
+
+/* Apertura tipo .G: logo suelto y descripción del proyecto debajo */
+.mzIntro {
+	display: grid;
+	justify-items: center;
+	padding: clamp(72px, 11vw, 180px) 16px clamp(24px, 4vw, 64px);
+}
+
+.mzIntro + .mz2 {
+	margin-top: 0;
+}
+
+.mzIntro img.mzIntroLogo {
+	display: block;
+	width: min(52%, 640px);
+	max-width: none;
+	height: auto;
+}
+
+.mzIntroText {
+	max-width: min(46ch, calc(100% - 32px));
+	margin: clamp(56px, 8vw, 128px) auto 0;
+	color: #1a1816;
+	font-family: 'Satoshi', sans-serif;
+	font-size: clamp(12px, 1vw, 15px);
+	font-weight: 400;
+	line-height: 1.32;
+	text-align: justify;
+	text-align-last: center;
+	hyphens: auto;
+}
+
+@media (max-width: 767px) {
+	.mzIntro img.mzIntroLogo {
+		width: min(78%, 420px);
+	}
+}
