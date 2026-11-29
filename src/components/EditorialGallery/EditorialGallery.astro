@@ -21,6 +21,8 @@ interface Props {
 	 paddedImage?: string;
 	videos?: readonly string[];
 	locale?: Locale;
+	moodboard?: string;
+	rowFirstThree?: boolean;
 }
 
 const {
@@ -36,7 +38,9 @@ const {
 	stackMobile = false,
 	paddedImage,
 	videos = [],
-	locale = 'es'
+	locale = 'es',
+	moodboard,
+	rowFirstThree = false
 } = Astro.props as Props;
 const content = projectDetailContent[locale];
 const IMAGES_PER_BLOCK = 7;
@@ -71,6 +75,15 @@ const caption = (src: string | undefined, _position?: number) => {
 };
 const statement = layout === 'editorial' ? getGalleryStatement(images[0], locale) ?? (insertBrandStatement ? content.brandStatement : undefined) : undefined;
 // Fotografía tipo Pinterest: cada foto con un formato distinto según un patrón fijo
+// Frase: "\n" = salto de línea, *palabra* = cursiva
+const statementHtml = statement
+	? statement
+			.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+			.replace(/\*([^*]+)\*/g, '<em>$1</em>')
+			.split('\n').map((line) => `<span>${line}</span>`).join(statement.includes('\n') ? '' : ' ')
+	: undefined;
+const statementClass = statement?.includes('\n') ? styles.statementLines : '';
+
 const PIN_RATIOS = [[2, 3], [4, 5], [3, 4], [1, 1], [3, 5], [4, 5], [2, 3], [5, 6]];
 const pin = (index: number) => {
 	if (singleColumn || layout !== 'vertical') return {};
@@ -138,7 +151,7 @@ const videoPoster = (video: string) => {
 					<ResponsiveImage src={image} alt={`${projectTitle} editorial ${i + 1}`} loading={i === 0 ? 'eager' : 'lazy'} decoding="async" sizes={i < 2 ? '100vw' : '(max-width: 767px) 100vw, 60vw'} widths={[480, 768, 960, 1280, 1600, 1920]} />
 					{caption(image) && <figcaption class={styles.caption}>{caption(image)}</figcaption>}
 				</figure>
-			)).flatMap((fig, i) => (i === 3 && statement ? [fig, <div class={`${styles.brandStatement} ${styles.mzStatement}`}><p>{statement}</p></div>] : [fig]))}
+			)).flatMap((fig, i) => (i === 3 && statement ? [fig, <div class={`${styles.brandStatement} ${styles.mzStatement}`}><p class={statementClass} set:html={statementHtml} /></div>] : [fig]))}
 		</div>
 	) : (
 		blocks.map((blockImages, blockIndex) => (
@@ -183,6 +196,25 @@ const videoPoster = (video: string) => {
 						</div>
 					) : (
 						<>
+							{rowFirstThree && blockIndex === 0 ? (
+								<div class={styles.rowThree}>
+									<div class={styles.rowThreeImages}>
+										{blockImages.slice(0, 3).map((src, i) => (
+											<figure class={styles.rowThreeItem}>
+												<ResponsiveImage
+													src={src}
+													alt={`${projectTitle} editorial ${i + 1}`}
+													loading="lazy"
+													decoding="async"
+													sizes="(max-width: 767px) 50vw, 34vw"
+													widths={[480, 768, 960, 1280]}
+												/>
+											</figure>
+										))}
+									</div>
+									{getGalleryCaption(blockImages[0], locale) && <p class={styles.caption}>{getGalleryCaption(blockImages[0], locale)}</p>}
+								</div>
+							) : (
 							<div class={styles.topBlock}>
 								<figure class={`${styles.item} ${styles.item1}`}>
 									<ResponsiveImage
@@ -218,11 +250,18 @@ const videoPoster = (video: string) => {
 									{caption(blockImages[2], blockIndex * IMAGES_PER_BLOCK + 3) && <figcaption class={styles.caption}>{caption(blockImages[2], blockIndex * IMAGES_PER_BLOCK + 3)}</figcaption>}
 								</figure>
 							</div>
+							)}
+
+							{moodboard && blockIndex === 0 && (
+								<figure class={styles.moodboard}>
+									<img src={moodboard} alt={`${projectTitle} moodboard`} width="1240" height="1656" loading="lazy" decoding="async" />
+								</figure>
+							)}
 
 							{
 								!naturalTail && statement && blockIndex === 0 && blockImages[4] && (
 									<div class={styles.brandStatement}>
-														<p>{statement}</p>
+														<p class={statementClass} set:html={statementHtml} />
 									</div>
 
 									<script>
@@ -265,7 +304,7 @@ const videoPoster = (video: string) => {
 							{
 								naturalTail && statement && blockIndex === 0 && blockImages[4] && (
 									<div class={styles.brandStatement}>
-														<p>{statement}</p>
+														<p class={statementClass} set:html={statementHtml} />
 									</div>
 
 									<script>

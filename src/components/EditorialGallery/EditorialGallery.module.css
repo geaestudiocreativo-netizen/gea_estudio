@@ -573,3 +573,72 @@
 @media (max-width: 767px) {
 	.mz5:last-child { grid-column: 2 / 12; }
 }
+
+.moodboard {
+	margin: 0;
+	padding: clamp(56px, 8vw, 128px) 16px;
+	background: #f2efe9;
+	display: grid;
+	justify-items: center;
+}
+
+.moodboard img {
+	display: block;
+	width: min(100%, 760px);
+	height: auto;
+}
+
+/* .G: las tres primeras imágenes en fila, misma altura, un solo pie */
+.rowThree {
+	padding-inline: 8px;
+}
+
+.rowThreeImages {
+	display: grid;
+	grid-template-columns: 2.4fr 0.749fr 0.748fr;
+	gap: 8px;
+	align-items: start;
+}
+
+.rowThreeItem {
+	margin: 0;
+}
+
+.rowThreeItem img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+@media (max-width: 767px) {
+	.rowThreeImages {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.rowThreeItem:first-child {
+		grid-column: 1 / -1;
+	}
+}
+
+.brandStatement p.statementLines {
+	display: grid;
+	width: fit-content;
+	max-width: none;
+	margin: clamp(40px, 6vw, 96px) auto;
+	font-size: clamp(46px, 12.5vw, 156px);
+	line-height: 0.84;
+	letter-spacing: -0.035em;
+	white-space: nowrap;
+	text-align: left;
+	text-wrap: nowrap;
+}
+
+/* Composición escalonada tipo revista: cada línea con su sangría */
+.brandStatement p.statementLines > span:nth-child(1) { justify-self: start; }
+.brandStatement p.statementLines > span:nth-child(2) { justify-self: start; padding-left: 1.5em; }
+.brandStatement p.statementLines > span:nth-child(3) { justify-self: start; padding-left: 0.2em; }
+.brandStatement p.statementLines > span:nth-child(4) { justify-self: end; }
+
+.brandStatement p em {
+	font-style: italic;
+}

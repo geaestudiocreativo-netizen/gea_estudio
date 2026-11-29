@@ -11,9 +11,7 @@ const captions: Record<string, Caption> = {
 	'01-talleres-alonso/branding/real-polo-v2.jpg': { es: 'Uniforme bordado', en: 'Embroidered uniform' },
 	'01-talleres-alonso/branding/real-fachada-v2.jpg': { es: 'Rotulación', en: 'Signage' },
 	// .G
-	'02-punto-g/branding/mesa-logo.jpg': { es: 'Logotipo', en: 'Logo' },
-	'02-punto-g/branding/cajas.jpg': { es: 'Packaging', en: 'Packaging' },
-	'02-punto-g/branding/pegatina.jpg': { es: 'Pegatina de cierre', en: 'Seal sticker' },
+	'02-punto-g/branding/mesa-tartas.jpg': { es: 'Tartas, pegatina y packaging', en: 'Cakes, seal sticker and packaging' },
 	// Gea Artesanía
 	'03-gea-artesania/branding/branding-02.jpg': { es: 'Tarjeta de producto', en: 'Product card' },
 	'03-gea-artesania/branding/revista-india.png': { es: 'Catálogo editorial', en: 'Editorial catalogue' },
@@ -31,7 +29,7 @@ export const getGalleryCaption = (src: string, locale: Locale = 'es') => {
 // La clave es la carpeta del proyecto.
 const statements: Record<string, Caption> = {
 	'01-talleres-alonso': { es: 'Cuarenta años de oficio, ahora con una imagen a su altura.', en: 'Forty years of craft, now with an image to match.' },
-	'02-punto-g': { es: 'Hechas a mano, pensadas para quedarse.', en: 'Handmade, designed to last.' },
+	'02-punto-g': { es: 'Hechas\na *mano*,\npensadas para\n*quedarse*.', en: 'Made\nby *hand*,\ndesigned to\n*last*.' },
 	'04-glow': { es: 'Dos 22 que forman una firma.', en: 'Two 22s that make a signature.' }
 };
 
