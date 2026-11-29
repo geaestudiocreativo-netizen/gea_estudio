@@ -19,8 +19,6 @@ const project: ProjectFolderMetadata = {
 			gallery: 'branding',
 			layout: 'branding-a',
 			images: [
-				'Color_ivory.jpg',
-				'Color_brown.jpg',
 				'cajas.jpg',
 				'mesa-logo.jpg',
 				'pegatina.jpg',
@@ -32,7 +30,7 @@ const project: ProjectFolderMetadata = {
 		{
 			type: 'Web',
 			gallery: 'web',
-			videos: ['web-01-inicio.mp4', 'web-02-tartas.mp4', 'web-03-encargos.mp4'],
+			videos: ['web-01-inicio.mp4', 'web-02-tartas.mp4', 'web-03-encargos.jpg'],
 			url: 'https://www.tartaspuntog.es',
 			images: ['web-sofa.jpg']
 		},

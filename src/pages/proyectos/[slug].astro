@@ -119,7 +119,11 @@ const sections = project.services.map((service) => ({
 													<span class={styles.browserDots}><i></i><i></i><i></i></span>
 													<span class={styles.browserUrl}>{(section.websiteUrl ?? '').replace(/^https?:\/\/(www\.)?/, '')}</span>
 												</div>
+												{/\.(jpe?g|png|webp)$/i.test(clip) ? (
+												<img class={styles.browserVideo} src={clip} alt={`${project.title} web`} loading="lazy" decoding="async" />
+											) : (
 												<video class={styles.browserVideo} data-video-src={clip} autoplay loop muted playsinline preload="none" aria-label={`${project.title} web`} />
+											)}
 											</figure>
 										))}
 									</div>
@@ -218,6 +222,11 @@ const sections = project.services.map((service) => ({
 										ribbon="/images/projects/02-punto-g/branding/cinta-g.png"
 										logo="/images/projects/02-punto-g/logo-solo.svg"
 										byline="By Gabriel García"
+										palette={[
+											{ name: 'Ivory', hex: '#FFFAF4', image: '/images/projects/02-punto-g/branding/paleta-ivory.jpg' },
+											{ name: 'Dark Brown', hex: '#1B1917', image: '/images/projects/02-punto-g/branding/paleta-brown.jpg' },
+											{ name: 'Baby Blue', hex: '#A3BDCA', image: '/images/projects/02-punto-g/branding/paleta-azul.jpg' }
+										]}
 										text={getLocalizedProjectDescription(project, 'es')}
 									/>
 								)}

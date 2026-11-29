@@ -6,9 +6,10 @@ interface Props {
 	logo: string;
 	byline: string;
 	text?: string;
+	palette?: Array<{ name: string; hex: string; image: string }>;
 }
 
-const { ribbon, logo, byline, text } = Astro.props as Props;
+const { ribbon, logo, byline, text, palette } = Astro.props as Props;
 ---
 
 <section class="brandIntro">
@@ -16,6 +17,18 @@ const { ribbon, logo, byline, text } = Astro.props as Props;
 	<img class="brandIntro__logo" src={logo} alt=".G" width="168" height="112" />
 	<p class="brandIntro__byline">{byline}</p>
 	{text && <p class="brandIntro__text">{text}</p>}
+	{palette && (
+		<ul class="brandIntro__palette">
+			{palette.map((c) => (
+				<li>
+					<img src={c.image} alt="" width="800" height="800" loading="lazy" decoding="async" />
+					<span class="brandIntro__swatch" style={`background:${c.hex}`}></span>
+					<span class="brandIntro__name">{c.name}</span>
+					<span class="brandIntro__hex">{c.hex}</span>
+				</li>
+			))}
+		</ul>
+	)}
 </section>
 
 <style>
@@ -60,5 +73,51 @@ const { ribbon, logo, byline, text } = Astro.props as Props;
 		text-align: justify;
 		text-align-last: center;
 		hyphens: auto;
+	}
+
+	/* Paleta: detalle real de cada color + muestra plana, nombre y HEX */
+	.brandIntro__palette {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: clamp(8px, 1.4vw, 20px);
+		width: min(calc(100% - 32px), 900px);
+		margin: clamp(56px, 8vw, 120px) auto 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.brandIntro__palette li {
+		display: grid;
+		gap: 0;
+	}
+
+	.brandIntro__palette img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+	}
+
+	.brandIntro__swatch {
+		display: block;
+		height: clamp(28px, 4vw, 56px);
+	}
+
+	.brandIntro__name {
+		margin-top: 10px;
+		color: #452928;
+		font-family: 'Satoshi', sans-serif;
+		font-size: clamp(9px, 0.85vw, 12px);
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+	}
+
+	.brandIntro__hex {
+		margin-top: 3px;
+		color: rgba(69, 41, 40, 0.6);
+		font-family: 'Satoshi', sans-serif;
+		font-size: clamp(9px, 0.8vw, 11px);
+		letter-spacing: 0.12em;
 	}
 </style>
