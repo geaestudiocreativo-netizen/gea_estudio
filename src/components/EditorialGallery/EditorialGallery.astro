@@ -26,6 +26,7 @@ interface Props {
 	introLogo?: string;
 	introText?: string;
 	fullBleedVideo?: boolean;
+	bagImages?: readonly string[];
 }
 
 const {
@@ -46,7 +47,8 @@ const {
 	rowFirstThree = false,
 	introLogo,
 	introText,
-	fullBleedVideo = false
+	fullBleedVideo = false,
+	bagImages = []
 } = Astro.props as Props;
 const content = projectDetailContent[locale];
 const IMAGES_PER_BLOCK = 7;
@@ -166,7 +168,18 @@ const videoPoster = (video: string) => {
 				const statementBlock = statement ? <div class={`${styles.brandStatement} ${styles.mzStatement}`}><p class={statementClass} set:html={statementHtml} /></div> : null;
 				// Glow: imágenes 3-5 en una fila (dos apiladas a la izquierda, una grande a la derecha)
 				if (introLogo && all.length >= 5) {
-					if (i === 2) return [<div class={styles.mzTrio}><div class={styles.mzTrioLeft}>{all[3]}{all[4]}</div><div class={styles.mzTrioRight}>{fig}</div></div>, ...(statementBlock ? [statementBlock] : [])];
+					if (i === 2) {
+						const bagBlock = bagImages.length >= 3 ? (
+							<div class={styles.mzBag}>
+								<figure class={styles.mzBagWide}><img src={bagImages[0]} alt={`${projectTitle} bolsa`} width="1536" height="1024" loading="lazy" decoding="async" /></figure>
+								<div class={styles.mzBagPair}>
+									<figure><img src={bagImages[1]} alt={`${projectTitle} bolsa`} width="1536" height="1024" loading="lazy" decoding="async" /></figure>
+									<figure><img src={bagImages[2]} alt={`${projectTitle} bolsa`} width="1099" height="882" loading="lazy" decoding="async" /></figure>
+								</div>
+							</div>
+						) : null;
+						return [<div class={styles.mzTrio}><div class={styles.mzTrioLeft}>{all[3]}{all[4]}</div><div class={styles.mzTrioRight}>{fig}</div></div>, ...(statementBlock ? [statementBlock] : []), ...(bagBlock ? [bagBlock] : [])];
+					}
 					if (i === 3 || i === 4) return [];
 					return [fig];
 				}
