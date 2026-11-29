@@ -106,7 +106,39 @@ const sections = project.services.map((service) => ({
 				>
 					<h2 id={`section-${section.id}`} class={styles.sectionTitle}>{section.title}</h2>
 					{
-						section.isWeb && (section.background || section.video || section.videos.length > 0) ? (
+						project.slug === 'g' && section.isWeb ? (
+							<div class={styles.gWeb}>
+								<header class={styles.gWebIntro}>
+									<p class={styles.gWebDomain}>tartaspuntog<em>.es</em></p>
+									{section.websiteUrl && (
+										<a class={styles.webVisitButton} href={section.websiteUrl} target="_blank" rel="noreferrer">
+											<span class={styles.webVisitLabel}><span>{content.visitWeb}</span></span>
+											<span class={styles.webVisitDomain}>{section.websiteUrl.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+											<span class={styles.webVisitArrow} aria-hidden="true">&#8594;</span>
+										</a>
+									)}
+								</header>
+								<figure class={styles.gWebPoster} style="--g-web-bg: url('/images/projects/02-punto-g/web/web-fondo-bn.jpg')">
+									<img src="/images/projects/02-punto-g/web/web-pagina-captura.jpg" alt={`${project.title} web`} width="1400" height="3060" loading="lazy" decoding="async" />
+								</figure>
+								<figure class={styles.gWebReel}>
+									<video src="/images/projects/02-punto-g/web/reel-web-g.mp4" poster="/images/projects/02-punto-g/web/reel-web-g-poster.jpg" autoplay loop muted playsinline preload="metadata" width="720" height="1280" aria-label="Reel de la web de .G" />
+									<button type="button" class={styles.gWebSound} data-g-sound data-on="Activar sonido" data-off="Silenciar">Activar sonido</button>
+								</figure>
+								<script>
+									document.querySelectorAll('[data-g-sound]').forEach((btn) => {
+										const video = btn.parentElement?.querySelector('video');
+										if (!(btn instanceof HTMLElement) || !video) return;
+										btn.addEventListener('click', () => {
+											video.muted = !video.muted;
+											if (!video.muted) video.play();
+											btn.textContent = video.muted ? btn.dataset.on ?? '' : btn.dataset.off ?? '';
+										});
+									});
+								</script>
+							</div>
+						) : section.isWeb && (section.background || section.video || section.videos.length > 0) ? (
+
 							<div
 								class={`${styles.webComposition} ${!section.background ? styles.webCompositionPlain : ''} ${project.slug === 'g' ? styles.webCompositionG : ''} ${project.slug === 'glow' ? styles.webCompositionBrowser : ''}`}
 								style={section.background ? `--web-background-image: url("${section.background}")` : '--web-background-image: none'}

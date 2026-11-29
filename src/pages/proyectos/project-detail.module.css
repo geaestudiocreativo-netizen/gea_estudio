@@ -923,3 +923,248 @@
 	background: #f2efe9;
 	color: #1a1816;
 }
+
+/* .G · Web: apertura con dominio, portada grande y fila partida foto + secciones */
+.gWeb {
+	display: grid;
+	justify-items: center;
+	gap: clamp(48px, 7vw, 112px);
+	padding: clamp(32px, 5vw, 72px) 16px clamp(72px, 9vw, 140px);
+	background: #f2efe9;
+}
+
+.gWebIntro {
+	display: grid;
+	justify-items: center;
+	gap: clamp(16px, 2vw, 24px);
+	max-width: 46ch;
+	text-align: center;
+}
+
+.gWebDomain {
+	margin: 0;
+	font-family: 'Bodoni Moda', serif;
+	font-size: clamp(40px, 7.5vw, 112px);
+	font-weight: 400;
+	line-height: 0.95;
+	letter-spacing: -0.03em;
+	color: #1a1816;
+}
+
+.gWebDomain em {
+	font-style: italic;
+}
+
+.gWebLead {
+	margin: 0;
+	font-family: 'Satoshi', sans-serif;
+	font-size: clamp(13px, 1.05vw, 15px);
+	line-height: 1.4;
+	color: #1a1816;
+}
+
+.webVisitButton.webVisitStatic {
+	position: static;
+	margin-top: 8px;
+}
+
+.gWebHero {
+	width: min(100%, 1120px);
+}
+
+.gWebSplit {
+	display: grid;
+	width: min(100%, 1120px);
+	gap: clamp(24px, 3vw, 40px);
+}
+
+.gWebSide {
+	margin: 0;
+	width: min(100%, 520px);
+}
+
+.gWebSide img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.gWebStack {
+	display: grid;
+	gap: clamp(24px, 3vw, 40px);
+	align-content: center;
+}
+
+.gWebStack .browserSoft {
+	width: 100%;
+}
+
+@media (min-width: 768px) {
+	.gWebSplit {
+		grid-template-columns: 0.62fr 1fr;
+		align-items: center;
+	}
+}
+
+@media (max-width: 767px) {
+	.webVisitButton.webVisitStatic {
+		justify-content: center;
+		gap: 10px;
+	}
+
+	.gWebSplit .gWebSide {
+		order: 2;
+	}
+}
+
+.gWebPoster {
+	margin: 0 calc(50% - 50vw);
+	width: 100vw;
+	padding: clamp(64px, 12vw, 200px) 16px;
+	display: grid;
+	justify-items: center;
+	background: #1a1816 var(--g-web-bg) center 40% / cover no-repeat;
+}
+
+.gWebPoster img {
+	display: block;
+	width: min(100% - 48px, 680px);
+	height: auto;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* .G · Web: tres pantallas de móvil en fila */
+.gWebPhones {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: clamp(12px, 3vw, 48px);
+	width: min(100%, 900px);
+	align-items: start;
+}
+
+.gWebPhone {
+	margin: 0;
+	padding: clamp(4px, 0.6vw, 8px);
+	border-radius: clamp(18px, 3vw, 40px);
+	background: #1a1816;
+	box-shadow: 0 18px 40px rgba(26, 24, 22, 0.16);
+}
+
+.gWebPhone img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: clamp(14px, 2.4vw, 32px);
+}
+
+.gWebPhone:nth-child(2) {
+	margin-top: clamp(24px, 5vw, 72px);
+}
+
+.gWebReel {
+	position: relative;
+	margin: 0;
+	width: min(100%, 320px);
+	border-radius: clamp(14px, 2vw, 22px);
+	overflow: hidden;
+	box-shadow: 0 24px 60px rgba(26, 24, 22, 0.18);
+	background: #1a1816;
+}
+
+.gWebReel video {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 9 / 16;
+	object-fit: cover;
+}
+
+.gWebSound {
+	position: absolute;
+	right: 12px;
+	bottom: 12px;
+	padding: 8px 14px;
+	border: 0;
+	border-radius: 999px;
+	background: rgba(242, 239, 233, 0.92);
+	color: #1a1816;
+	font: 500 10px/1 'Satoshi', system-ui, sans-serif;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+
+/* Anterior / siguiente: más fino (una sola línea fina, título en Satoshi) */
+.projectNav,
+.projectNav.projectNavTalleres {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0;
+	border-bottom: 0;
+	border-top: 1px solid rgba(26, 24, 22, 0.16);
+	margin-top: clamp(24px, 4vw, 56px);
+}
+
+.projectNav .projectLink,
+.projectNav.projectNavTalleres .projectLink {
+	padding: clamp(28px, 4vw, 56px) 0 clamp(36px, 5vw, 72px);
+	color: #1a1816;
+}
+
+.projectNav .projectLink::before {
+	content: none;
+}
+
+.projectNav .projectLink + .projectLink {
+	border-left: 1px solid rgba(26, 24, 22, 0.16);
+}
+
+.projectNav .projectNavBody {
+	margin-top: 0;
+	gap: clamp(6px, 1vw, 12px);
+}
+
+.projectNav .projectNavLabel {
+	order: -1;
+	font-size: 10px;
+	letter-spacing: 0.2em;
+	color: #8a857e;
+}
+
+.projectNav .projectLink:first-of-type .projectNavLabel::before {
+	content: '← ';
+}
+
+.projectNav .projectLink:last-of-type .projectNavLabel::after {
+	content: ' →';
+}
+
+.projectNav .projectNavTitle {
+	font-family: 'Satoshi', sans-serif;
+	font-size: clamp(14px, 1.5vw, 20px);
+	font-weight: 400;
+	letter-spacing: 0.14em;
+	line-height: 1.2;
+	text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.projectNav .projectLink:hover .projectNavTitle {
+		opacity: 0.6;
+	}
+}
+
+@media (max-width: 767px) {
+	.projectNav,
+	.projectNav.projectNavTalleres {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0;
+	}
+
+	.projectNav .projectNavLabel {
+		font-size: 9px;
+	}
+
+	.projectNav .projectNavTitle {
+		font-size: 13px;
+	}
+}
