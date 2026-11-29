@@ -122,11 +122,13 @@ const sections = project.services.map((service) => ({
 								<figure class={styles.gWebPoster} style="--g-web-bg: url('/images/projects/02-punto-g/web/web-fondo-bn.jpg')">
 									<img src="/images/projects/02-punto-g/web/web-pagina-captura.jpg" alt={`${project.title} web`} width="1400" height="3060" loading="lazy" decoding="async" />
 								</figure>
-								{section.images[0] && (
-									<figure class={styles.gWebSide}>
-										<ResponsiveImage src={section.images[0]} alt={`${project.title} web`} loading="lazy" decoding="async" sizes="(max-width: 767px) 92vw, 520px" widths={[480, 768, 960, 1152]} />
-									</figure>
-								)}
+								<div class={styles.gWebPhones}>
+									{[1, 2, 3].map((n) => (
+										<figure class={styles.gWebPhone}>
+											<img src={`/images/projects/02-punto-g/web/web-movil-${n}.jpg`} alt={`${project.title} web móvil ${n}`} width="640" height="1131" loading="lazy" decoding="async" />
+										</figure>
+									))}
+								</div>
 							</div>
 						) : section.isWeb && (section.background || section.video || section.videos.length > 0) ? (
 
