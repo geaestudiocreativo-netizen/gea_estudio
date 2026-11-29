@@ -587,3 +587,35 @@
 	width: min(100%, 760px);
 	height: auto;
 }
+
+/* .G: las tres primeras imágenes en fila, misma altura, un solo pie */
+.rowThree {
+	padding-inline: 8px;
+}
+
+.rowThreeImages {
+	display: grid;
+	grid-template-columns: 1.5fr 0.749fr 0.748fr;
+	gap: 8px;
+	align-items: start;
+}
+
+.rowThreeItem {
+	margin: 0;
+}
+
+.rowThreeItem img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+@media (max-width: 767px) {
+	.rowThreeImages {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.rowThreeItem:first-child {
+		grid-column: 1 / -1;
+	}
+}

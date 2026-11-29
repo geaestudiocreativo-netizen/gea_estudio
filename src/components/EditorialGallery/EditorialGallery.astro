@@ -22,6 +22,7 @@ interface Props {
 	videos?: readonly string[];
 	locale?: Locale;
 	moodboard?: string;
+	rowFirstThree?: boolean;
 }
 
 const {
@@ -38,7 +39,8 @@ const {
 	paddedImage,
 	videos = [],
 	locale = 'es',
-	moodboard
+	moodboard,
+	rowFirstThree = false
 } = Astro.props as Props;
 const content = projectDetailContent[locale];
 const IMAGES_PER_BLOCK = 7;
@@ -185,6 +187,25 @@ const videoPoster = (video: string) => {
 						</div>
 					) : (
 						<>
+							{rowFirstThree && blockIndex === 0 ? (
+								<div class={styles.rowThree}>
+									<div class={styles.rowThreeImages}>
+										{blockImages.slice(0, 3).map((src, i) => (
+											<figure class={styles.rowThreeItem}>
+												<ResponsiveImage
+													src={src}
+													alt={`${projectTitle} editorial ${i + 1}`}
+													loading="lazy"
+													decoding="async"
+													sizes="(max-width: 767px) 50vw, 34vw"
+													widths={[480, 768, 960, 1280]}
+												/>
+											</figure>
+										))}
+									</div>
+									{caption(blockImages[0]) && <p class={styles.caption}>{caption(blockImages[0])}</p>}
+								</div>
+							) : (
 							<div class={styles.topBlock}>
 								<figure class={`${styles.item} ${styles.item1}`}>
 									<ResponsiveImage
@@ -220,6 +241,7 @@ const videoPoster = (video: string) => {
 									{caption(blockImages[2], blockIndex * IMAGES_PER_BLOCK + 3) && <figcaption class={styles.caption}>{caption(blockImages[2], blockIndex * IMAGES_PER_BLOCK + 3)}</figcaption>}
 								</figure>
 							</div>
+							)}
 
 							{moodboard && blockIndex === 0 && (
 								<figure class={styles.moodboard}>

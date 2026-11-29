@@ -11,9 +11,7 @@ const captions: Record<string, Caption> = {
 	'01-talleres-alonso/branding/real-polo-v2.jpg': { es: 'Uniforme bordado', en: 'Embroidered uniform' },
 	'01-talleres-alonso/branding/real-fachada-v2.jpg': { es: 'Rotulación', en: 'Signage' },
 	// .G
-	'02-punto-g/branding/mesa-logo.jpg': { es: 'Logotipo', en: 'Logo' },
-	'02-punto-g/branding/cajas.jpg': { es: 'Packaging', en: 'Packaging' },
-	'02-punto-g/branding/pegatina.jpg': { es: 'Pegatina de cierre', en: 'Seal sticker' },
+	'02-punto-g/branding/mesa-logo.jpg': { es: 'Logotipo, pegatina y packaging', en: 'Logo, seal sticker and packaging' },
 	// Gea Artesanía
 	'03-gea-artesania/branding/branding-02.jpg': { es: 'Tarjeta de producto', en: 'Product card' },
 	'03-gea-artesania/branding/revista-india.png': { es: 'Catálogo editorial', en: 'Editorial catalogue' },
