@@ -268,10 +268,10 @@ const sections = project.services.map((service) => ({
 									leadRow={['talleres-alonso', 'glow', 'gea-artesania'].includes(project.slug) && section.id === 'branding'}
 									fullBleedVideo={project.slug === 'glow' && section.id === 'branding'}
 									plainStack={project.slug === 'mercurio' && section.id === 'branding'}
-									wideImages={project.slug === 'mercurio' && section.isPhotography ? ['/images/projects/05-mercurio/fotografia/mercurio-ancho-museo.jpg', '/images/projects/05-mercurio/fotografia/mercurio-ancho-ola.jpg'] : []}
+									wideImages={project.slug === 'mercurio' && section.isPhotography ? ['/images/projects/05-mercurio/fotografia/mercurio-ancho-museo-v2.jpg', '/images/projects/05-mercurio/fotografia/mercurio-ancho-ola.jpg'] : []}
 									bagImages={project.slug === 'glow' && section.id === 'branding' ? ['/images/projects/04-glow/branding/glow-bolsa-caminando-recorte.jpg'] : []}
 									introLogo={project.slug === 'glow' && section.id === 'branding' ? '/images/projects/04-glow/branding/glow-logo-recorte.png' : undefined}
-									introText={project.slug === 'mercurio' && section.id === 'branding' ? 'Una marca de joyería en plata fundida|Su logotipo nace del mercurio de la tabla periódica: Hg, número 80, dibujado con letras líquidas, como el metal cuando se funde.' : project.slug === 'glow' && section.id === 'branding' ? getLocalizedProjectDescription(project, 'es') : undefined}
+									introText={project.slug === 'mercurio' && section.id === 'branding' ? 'Una marca de joyería en plata fundida|Su logotipo nace del mercurio de la tabla periódica: Hg, número 80. Hg viene de hydrargyrum, plata líquida, y así son sus piezas: plata que parece recién fundida.' : project.slug === 'glow' && section.id === 'branding' ? getLocalizedProjectDescription(project, 'es') : undefined}
 									insertBrandStatement={project.slug === 'g' && section.id === 'branding'}
 									containLastImage={project.slug === 'talleres-alonso' && section.id === 'branding'}
 								/>
