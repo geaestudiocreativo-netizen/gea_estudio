@@ -122,13 +122,21 @@ const sections = project.services.map((service) => ({
 								<figure class={styles.gWebPoster} style="--g-web-bg: url('/images/projects/02-punto-g/web/web-fondo-bn.jpg')">
 									<img src="/images/projects/02-punto-g/web/web-pagina-captura.jpg" alt={`${project.title} web`} width="1400" height="3060" loading="lazy" decoding="async" />
 								</figure>
-								<div class={styles.gWebPhones}>
-									{[1, 2, 3].map((n) => (
-										<figure class={styles.gWebPhone}>
-											<img src={`/images/projects/02-punto-g/web/web-movil-${n}.jpg`} alt={`${project.title} web móvil ${n}`} width="640" height="1131" loading="lazy" decoding="async" />
-										</figure>
-									))}
-								</div>
+								<figure class={styles.gWebReel}>
+									<video src="/images/projects/02-punto-g/web/reel-web-g.mp4" poster="/images/projects/02-punto-g/web/reel-web-g-poster.jpg" autoplay loop muted playsinline preload="metadata" width="720" height="1280" aria-label=".G website reel" />
+									<button type="button" class={styles.gWebSound} data-g-sound data-on="Sound on" data-off="Mute">Sound on</button>
+								</figure>
+								<script>
+									document.querySelectorAll('[data-g-sound]').forEach((btn) => {
+										const video = btn.parentElement?.querySelector('video');
+										if (!(btn instanceof HTMLElement) || !video) return;
+										btn.addEventListener('click', () => {
+											video.muted = !video.muted;
+											if (!video.muted) video.play();
+											btn.textContent = video.muted ? btn.dataset.on ?? '' : btn.dataset.off ?? '';
+										});
+									});
+								</script>
 							</div>
 						) : section.isWeb && (section.background || section.video || section.videos.length > 0) ? (
 
