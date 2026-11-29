@@ -731,3 +731,15 @@
 		gap: 6px;
 	}
 }
+
+/* Frase escalonada dentro del layout revista (Glow): Bodoni, recta, con cursiva en la palabra marcada */
+.mzStatement p.statementLines {
+	line-height: 0.94;
+	font-family: 'Bodoni Moda', serif;
+	font-style: normal;
+	font-weight: 400;
+}
+
+.mzStatement p.statementLines em {
+	font-style: italic;
+}
