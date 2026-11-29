@@ -835,8 +835,10 @@
 .wideRow img {
 	display: block;
 	width: 100%;
-	aspect-ratio: 4 / 5;
+	height: auto;
+	aspect-ratio: 752 / 1344;
 	object-fit: cover;
+	object-position: center top;
 }
 
 @media (max-width: 767px) {
@@ -851,7 +853,7 @@
 	}
 
 	.wideRow figure:first-child img {
-		aspect-ratio: 4 / 3;
+		aspect-ratio: 4 / 5;
 	}
 }
 
