@@ -5,7 +5,7 @@ export const geaArtesaniaPhotoBlocks = [
 	{ type: 'squares', images: ['IMG_0856.jpg', 'IMG_2193.JPG'] },
 	{ type: 'feature', images: ['IMG_0743.JPG', 'IMG_5389.jpg'] },
 	{ type: 'centered', images: ['IMG_7812.JPG'] },
-	{ type: 'wide', images: ['gea-ancho-amatista.jpg'] },
+	{ type: 'wide', images: ['IMG_7291.JPG'] },
 	{ type: 'row', images: ['IMG_5191.jpg', 'IMG_4492.jpg', 'IMG_5690.jpg'] },
 	{ type: 'pair', images: ['IMG_1886.JPG', 'IMG_4067.jpg'] },
 	{ type: 'featureRev', images: ['IMG_8832.JPG', 'IMG_8274.JPG'] },
