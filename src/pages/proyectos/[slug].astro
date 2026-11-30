@@ -384,17 +384,15 @@ const sections = project.services.map((service) => ({
 			window.scrollTo({ top: previousScrollY, behavior: 'auto' });
 
 			requestAnimationFrame(() => {
-				const tabsRect = tabsWrap?.getBoundingClientRect();
-				const targetTitle = document.getElementById(`section-${targetId}`);
-				if (!tabsRect || !targetTitle || tabsRect.top > 80) return;
-
-				const titleRect = targetTitle.getBoundingClientRect();
-				const targetTop = window.scrollY + titleRect.top - tabsRect.bottom - 16;
-
-				window.scrollTo({
-					top: Math.max(0, targetTop),
-					behavior: 'smooth'
-				});
+				// Si las pestañas ya quedaron por encima de la pantalla (p. ej. al final de una galería larga),
+				// sube hasta ellas para que la nueva sección se vea desde el principio y no quede en blanco.
+				if (!tabsWrap) return;
+				const tabsTop = tabsWrap.getBoundingClientRect().top + window.scrollY;
+				const headerOffset = 72;
+				if (window.scrollY > tabsTop - headerOffset) {
+					projectMain.style.minHeight = '';
+					window.scrollTo({ top: Math.max(0, tabsTop - headerOffset), behavior: 'auto' });
+				}
 			});
 		};
 
