@@ -387,12 +387,13 @@ const sections = project.services.map((service) => ({
 				// Si las pestañas ya quedaron por encima de la pantalla (p. ej. al final de una galería larga),
 				// sube hasta ellas para que la nueva sección se vea desde el principio y no quede en blanco.
 				if (!tabsWrap) return;
-				const tabsTop = tabsWrap.getBoundingClientRect().top + window.scrollY;
-				const headerOffset = 72;
-				if (window.scrollY > tabsTop - headerOffset) {
-					projectMain.style.minHeight = '';
-					window.scrollTo({ top: Math.max(0, tabsTop - headerOffset), behavior: 'auto' });
-				}
+				projectMain.style.minHeight = '';
+				const panel = document.querySelector(`[data-panel-id="${targetId}"]`) as HTMLElement | null;
+				if (!panel) return;
+				// Las pestañas son fijas (sticky): colocamos el inicio de la sección justo debajo de ellas
+				const stickyBottom = parseFloat(getComputedStyle(tabsWrap).top) + tabsWrap.offsetHeight;
+				const panelTop = panel.getBoundingClientRect().top + window.scrollY;
+				window.scrollTo({ top: Math.max(0, panelTop - stickyBottom), behavior: 'auto' });
 			});
 		};
 

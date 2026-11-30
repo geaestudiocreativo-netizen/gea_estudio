@@ -321,16 +321,14 @@ const sections = project.services.map((service) => ({
 		const switchTabInPlace = (targetId: string) => {
 			setActiveTab(targetId);
 			requestAnimationFrame(() => {
-				const targetTitle = document.getElementById(`section-${targetId}`);
-				if (!targetTitle) return;
-
-				const stickyOffset = tabsWrap?.getBoundingClientRect().height ?? 0;
-				const targetTop = window.scrollY + targetTitle.getBoundingClientRect().top - stickyOffset;
-
-				window.scrollTo({
-					top: Math.max(0, targetTop),
-					behavior: 'smooth'
-				});
+				// Always jump to the start of the new section, right below the tabs
+				if (!tabsWrap) return;
+				const panel = document.querySelector(`[data-panel-id="${targetId}"]`) as HTMLElement | null;
+				if (!panel) return;
+				// Las pestañas son fijas (sticky): colocamos el inicio de la sección justo debajo de ellas
+				const stickyBottom = parseFloat(getComputedStyle(tabsWrap).top) + tabsWrap.offsetHeight;
+				const panelTop = panel.getBoundingClientRect().top + window.scrollY;
+				window.scrollTo({ top: Math.max(0, panelTop - stickyBottom), behavior: 'auto' });
 			});
 		};
 
