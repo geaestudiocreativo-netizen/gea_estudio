@@ -18,7 +18,7 @@
 	margin-bottom: 10px;
 	break-inside: avoid;
 	overflow: hidden;
-	border-radius: 12px;
+	border-radius: 0;
 	background: #f3f0ee;
 }
 
@@ -469,7 +469,7 @@
 
 .verticalStack[data-photography-masonry]:not(.singleColumn) .verticalItem[data-pin-ratio] {
 	aspect-ratio: var(--pin);
-	border-radius: 14px;
+	border-radius: 0;
 }
 
 .verticalStack[data-photography-masonry]:not(.singleColumn) .verticalItem[data-pin-ratio] img {
