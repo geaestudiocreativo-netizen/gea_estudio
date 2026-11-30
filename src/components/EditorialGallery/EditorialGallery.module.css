@@ -662,7 +662,7 @@
 }
 
 .mzIntroText {
-	max-width: min(46ch, calc(100% - 32px));
+	max-width: min(64ch, calc(100% - 32px));
 	margin: clamp(56px, 8vw, 128px) auto 0;
 	color: #1a1816;
 	font-family: 'Satoshi', sans-serif;
@@ -935,10 +935,11 @@
 
 .plainBody {
 	margin: 0;
-	max-width: 34ch;
-	font-family: 'Bodoni Moda', serif;
-	font-size: clamp(16px, 1.6vw, 22px);
-	line-height: 1.2;
+	max-width: min(64ch, calc(100% - 32px));
+	font-family: 'Satoshi', sans-serif;
+	font-size: clamp(12px, 1vw, 15px);
+	font-weight: 400;
+	line-height: 1.4;
 	color: #1a1816;
 }
 
