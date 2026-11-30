@@ -3,6 +3,8 @@ import Layout from '../../../layouts/Layout.astro';
 import ProjectTabs from '../../../components/ProjectTabs/ProjectTabs.astro';
 import BrandIntro from '../../../components/BrandIntro/BrandIntro.astro';
 import PinBoard from '../../../components/PinBoard/PinBoard.astro';
+import { resolveGeaArtesaniaPhotoBlocks } from '../../../data/gea-artesania-fotografia-blocks';
+import { resolveGPhotoBlocks } from '../../../data/g-fotografia-blocks';
 import EditorialGallery from '../../../components/EditorialGallery/EditorialGallery.astro';
 import ProjectSpecs from '../../../components/ProjectSpecs/ProjectSpecs.astro';
 import ResponsiveImage from '../../../components/ResponsiveImage.astro';
@@ -77,7 +79,7 @@ const sections = project.services.map((service) => ({
 <Layout title={`${project.title} | Gea Studio`} description={projectDescription}>
 	<main class={styles.page}>
 		<header class={styles.projectHeader}>
-			<ProjectSpecs project={project} locale={'en'} hideCase={project.slug === 'g' || project.slug === 'glow' || project.slug === 'mercurio'} />
+			<ProjectSpecs project={project} locale={'en'} hideCase={project.slug === 'g' || project.slug === 'glow' || project.slug === 'mercurio' || project.slug === 'gea-artesania'} />
 		</header>
 
 		<div class={styles.projectContent}>
@@ -258,11 +260,13 @@ const sections = project.services.map((service) => ({
 									moodboard={project.slug === 'g' && section.id === 'branding' ? '/images/projects/02-punto-g/branding/moodboard-g.jpg' : undefined}
 									leadRow={['talleres-alonso', 'glow', 'gea-artesania'].includes(project.slug) && section.id === 'branding'}
 									fullBleedVideo={project.slug === 'glow' && section.id === 'branding'}
+									photoBlocks={project.slug === 'g' && section.isPhotography ? resolveGPhotoBlocks('/images/projects/02-punto-g/fotografia') : project.slug === 'gea-artesania' && section.isPhotography ? resolveGeaArtesaniaPhotoBlocks('/images/projects/03-gea-artesania/fotografia') : []}
 									plainStack={project.slug === 'mercurio' && section.id === 'branding'}
-									wideImages={project.slug === 'mercurio' && section.isPhotography ? ['/images/projects/05-mercurio/fotografia/mercurio-ancho-museo-v2.jpg', '/images/projects/05-mercurio/fotografia/mercurio-ancho-ola.jpg'] : []}
+									wideImages={project.slug === 'mercurio' && section.isPhotography ? ['/images/projects/05-mercurio/fotografia/mercurio-ancho-museo-v3.jpg', '/images/projects/05-mercurio/fotografia/mercurio-ancho-ola.jpg'] : []}
+									plates={project.slug === 'glow' && section.id === 'branding' ? ['/images/projects/04-glow/branding/glow-paleta.jpg', '/images/projects/04-glow/branding/glow-versiones.jpg'] : []}
 									bagImages={project.slug === 'glow' && section.id === 'branding' ? ['/images/projects/04-glow/branding/glow-bolsa-caminando-recorte.jpg'] : []}
 									introLogo={project.slug === 'glow' && section.id === 'branding' ? '/images/projects/04-glow/branding/glow-logo-recorte.png' : undefined}
-									introText={project.slug === 'mercurio' && section.id === 'branding' ? 'A molten-silver jewellery brand|Its logo comes from mercury in the periodic table: Hg, number 80. Hg stands for hydrargyrum, liquid silver, and so are its pieces: silver that looks freshly melted.' : project.slug === 'glow' && section.id === 'branding' ? getLocalizedProjectDescription(project, 'en') : undefined}
+									introText={project.slug === 'gea-artesania' && section.id === 'branding' ? 'Where Gea began|My own polymer-clay earring brand. Logo, product photography and Instagram: this is where I learned to build a brand from scratch.' : project.slug === 'mercurio' && section.id === 'branding' ? 'A molten-silver jewellery brand|Its logo comes from mercury in the periodic table: Hg, number 80. Hg stands for hydrargyrum, liquid silver, and so are its pieces: silver that looks freshly melted.' : project.slug === 'glow' && section.id === 'branding' ? getLocalizedProjectDescription(project, 'en') : undefined}
 											insertBrandStatement={project.slug === 'g' && section.id === 'branding'}
 											containLastImage={project.slug === 'talleres-alonso' && section.id === 'branding'}
 											singleColumn={section.isSocialMedia}

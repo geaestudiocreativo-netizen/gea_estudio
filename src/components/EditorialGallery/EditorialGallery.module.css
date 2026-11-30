@@ -18,7 +18,7 @@
 	margin-bottom: 10px;
 	break-inside: avoid;
 	overflow: hidden;
-	border-radius: 12px;
+	border-radius: 0;
 	background: #f3f0ee;
 }
 
@@ -469,7 +469,7 @@
 
 .verticalStack[data-photography-masonry]:not(.singleColumn) .verticalItem[data-pin-ratio] {
 	aspect-ratio: var(--pin);
-	border-radius: 14px;
+	border-radius: 0;
 }
 
 .verticalStack[data-photography-masonry]:not(.singleColumn) .verticalItem[data-pin-ratio] img {
@@ -662,7 +662,7 @@
 }
 
 .mzIntroText {
-	max-width: min(46ch, calc(100% - 32px));
+	max-width: min(64ch, calc(100% - 32px));
 	margin: clamp(56px, 8vw, 128px) auto 0;
 	color: #1a1816;
 	font-family: 'Satoshi', sans-serif;
@@ -829,14 +829,38 @@
 .wideRow figure {
 	margin: 0;
 	overflow: hidden;
-	border-radius: 6px;
+	border-radius: 0;
 }
 
 .wideRow img {
 	display: block;
 	width: 100%;
-	aspect-ratio: 4 / 5;
+	height: auto;
 	object-fit: cover;
+	object-position: center top;
+}
+
+.wideRow picture {
+	display: block;
+}
+
+.wideBreak picture {
+	display: block;
+}
+
+.wideBreak img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.rowPair {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.rowSquares img {
+	aspect-ratio: 1 / 1;
+	object-position: center;
 }
 
 @media (max-width: 767px) {
@@ -851,7 +875,7 @@
 	}
 
 	.wideRow figure:first-child img {
-		aspect-ratio: 4 / 3;
+		aspect-ratio: 4 / 5;
 	}
 }
 
@@ -911,9 +935,95 @@
 
 .plainBody {
 	margin: 0;
-	max-width: 34ch;
-	font-family: 'Bodoni Moda', serif;
-	font-size: clamp(16px, 1.6vw, 22px);
-	line-height: 1.2;
+	max-width: min(64ch, calc(100% - 32px));
+	font-family: 'Satoshi', sans-serif;
+	font-size: clamp(12px, 1vw, 15px);
+	font-weight: 400;
+	line-height: 1.4;
 	color: #1a1816;
 }
+
+@media (max-width: 767px) {
+	.rowPair figure:first-child {
+		grid-column: auto;
+	}
+
+	.rowPair figure:first-child img {
+		aspect-ratio: auto;
+	}
+
+	.rowSquares figure:first-child img {
+		aspect-ratio: 1 / 1;
+	}
+}
+
+/* Bloques con contraste de tamaño (.G) */
+.rowFeature {
+	grid-template-columns: 2fr 1fr;
+	align-items: end;
+	gap: clamp(12px, 3vw, 48px);
+}
+
+.rowFeatureRev {
+	grid-template-columns: 1fr 2fr;
+	align-items: start;
+	gap: clamp(12px, 3vw, 48px);
+}
+
+.rowCentered {
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: center;
+	padding-block: clamp(48px, 8vw, 140px);
+}
+
+.rowCentered figure {
+	width: min(38%, 420px);
+}
+
+@media (max-width: 767px) {
+	.rowFeature,
+	.rowFeatureRev {
+		gap: 8px;
+	}
+
+	.rowFeature figure:first-child,
+	.rowFeatureRev figure:first-child {
+		grid-column: auto;
+	}
+
+	.rowFeature figure:first-child img,
+	.rowFeatureRev figure:first-child img {
+		aspect-ratio: auto;
+	}
+
+	.rowCentered figure {
+		width: 62%;
+	}
+
+	.rowCentered figure:first-child img {
+		aspect-ratio: auto;
+	}
+}
+
+/* Láminas de identidad (paleta, versiones del logo) */
+.mzPlate {
+	grid-column: 2 / 12;
+	margin: 0;
+}
+
+.mzPlate img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+@media (max-width: 767px) {
+	.mzPlate {
+		grid-column: 1 / -1;
+		padding-inline: 8px;
+	}
+}
+
+/* Descripción justo debajo del logo (Gea Artesanía) */
+.mzText { grid-column: 1 / -1; margin: 0 auto; }
+.mzText + .mz2 { margin-top: 0; }

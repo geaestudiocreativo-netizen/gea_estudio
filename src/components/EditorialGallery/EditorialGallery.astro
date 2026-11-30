@@ -29,6 +29,8 @@ interface Props {
 	bagImages?: readonly string[];
 	wideImages?: readonly string[];
 	plainStack?: boolean;
+	plates?: readonly string[];
+	photoBlocks?: readonly { type: 'wide' | 'row' | 'squares' | 'pair' | 'masonry' | 'feature' | 'featureRev' | 'centered'; images: readonly string[] }[];
 }
 
 const {
@@ -47,6 +49,8 @@ const {
 	locale = 'es',
 	wideImages = [],
 	plainStack = false,
+	plates = [],
+	photoBlocks = [],
 	moodboard,
 	rowFirstThree = false,
 	introLogo,
@@ -112,7 +116,29 @@ const videoPoster = (video: string) => {
 ---
 
 {
-	plainStack ? (
+	layout === 'vertical' && photoBlocks.length > 0 ? (
+		<div class={styles.wideMix}>
+			{photoBlocks.map((block, b) => block.type === 'wide' ? (
+				<figure class={styles.wideBreak}><ResponsiveImage src={block.images[0]} alt={`${projectTitle} ${b + 1}`} loading={b === 0 ? 'eager' : 'lazy'} decoding="async" sizes="100vw" widths={[960, 1280, 1600, 1920, 2400]} /></figure>
+			) : block.type === 'masonry' ? (
+				<div class={styles.verticalStack} data-photography-masonry>
+					{block.images.map((image, index) => (
+						<figure class={styles.verticalItem} data-masonry-item {...pin(index)}>
+							<ResponsiveImage src={image} alt={`${projectTitle} ${b + 1}.${index + 1}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 50vw, 25vw" widths={[480, 768, 960]} />
+						</figure>
+					))}
+				</div>
+			) : (
+				<div class={`${styles.wideRow} ${block.type === 'squares' ? styles.rowSquares : ''} ${block.type === 'pair' || block.type === 'squares' ? styles.rowPair : ''} ${block.type === 'feature' ? styles.rowFeature : ''} ${block.type === 'featureRev' ? styles.rowFeatureRev : ''} ${block.type === 'centered' ? styles.rowCentered : ''}`}>
+					{block.images.map((image, index) => (
+						<figure>
+							<ResponsiveImage src={image} alt={`${projectTitle} ${b + 1}.${index + 1}`} loading="lazy" decoding="async" sizes="(max-width: 767px) 100vw, 50vw" widths={[640, 960, 1280, 1600]} />
+						</figure>
+					))}
+				</div>
+			))}
+		</div>
+	) : plainStack ? (
 		<div class={styles.plainStack}>
 			<figure><img src={images[0]} alt={`${projectTitle} 1`} loading="eager" decoding="async" /></figure>
 			{images.length > 1 && (
@@ -132,7 +158,6 @@ const videoPoster = (video: string) => {
 		<div class={styles.wideMix}>
 			{[images.slice(0, 3), images.slice(3)].map((group, g) => (
 				<>
-					{wideImages[g] && <figure class={styles.wideBreak}><img src={wideImages[g]} alt={`${projectTitle} ${g + 1}`} loading={g === 0 ? 'eager' : 'lazy'} decoding="async" /></figure>}
 					{group.length > 0 && (
 						<div class={styles.wideRow}>
 							{group.map((image, index) => (
@@ -142,6 +167,7 @@ const videoPoster = (video: string) => {
 							))}
 						</div>
 					)}
+					{wideImages[g] && <figure class={styles.wideBreak}><img src={wideImages[g]} alt={`${projectTitle} ${g + 1}`} loading="lazy" decoding="async" /></figure>}
 				</>
 			))}
 		</div>
@@ -211,11 +237,13 @@ const videoPoster = (video: string) => {
 								<figure class={styles.mzBagWide}><img src={bagImages[0]} alt={`${projectTitle} bolsa`} width="1366" height="1024" loading="lazy" decoding="async" /></figure>
 							</div>
 						) : null;
-						return [<div class={styles.mzTrio}><div class={styles.mzTrioLeft}>{all[3]}{all[4]}</div><div class={styles.mzTrioRight}>{fig}</div></div>, ...(statementBlock ? [statementBlock] : []), ...(bagBlock ? [bagBlock] : [])];
+						const plate = (src?: string) => src ? <figure class={styles.mzPlate}><img src={src} alt={`${projectTitle} identidad`} loading="lazy" decoding="async" /></figure> : null;
+						return [...(plates[0] ? [plate(plates[0])] : []), <div class={styles.mzTrio}><div class={styles.mzTrioLeft}>{all[3]}{all[4]}</div><div class={styles.mzTrioRight}>{fig}</div></div>, ...(statementBlock ? [statementBlock] : []), ...(plates[1] ? [plate(plates[1])] : []), ...(bagBlock ? [bagBlock] : [])];
 					}
 					if (i === 3 || i === 4) return [];
 					return [fig];
 				}
+				if (i === 0 && introText && !introLogo) return [fig, <div class={`${styles.plainText} ${styles.mzText}`}>{introText.split('|').map((part, j) => <p class={j === 0 ? styles.plainKicker : styles.plainBody}>{part}</p>)}</div>];
 				return i === 3 && statementBlock ? [fig, statementBlock] : [fig];
 			})}
 		</div>
