@@ -243,6 +243,7 @@ const videoPoster = (video: string) => {
 					if (i === 3 || i === 4) return [];
 					return [fig];
 				}
+				if (i === 0 && introText && !introLogo) return [fig, <div class={`${styles.plainText} ${styles.mzText}`}>{introText.split('|').map((part, j) => <p class={j === 0 ? styles.plainKicker : styles.plainBody}>{part}</p>)}</div>];
 				return i === 3 && statementBlock ? [fig, statementBlock] : [fig];
 			})}
 		</div>

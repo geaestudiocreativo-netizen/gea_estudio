@@ -1022,3 +1022,7 @@
 		padding-inline: 8px;
 	}
 }
+
+/* Descripción justo debajo del logo (Gea Artesanía) */
+.mzText { grid-column: 1 / -1; margin: 0 auto; }
+.mzText + .mz2 { margin-top: 0; }
