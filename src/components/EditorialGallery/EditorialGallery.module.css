@@ -829,7 +829,7 @@
 .wideRow figure {
 	margin: 0;
 	overflow: hidden;
-	border-radius: 6px;
+	border-radius: 0;
 }
 
 .wideRow img {
