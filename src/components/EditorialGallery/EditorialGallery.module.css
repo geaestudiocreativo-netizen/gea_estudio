@@ -1003,3 +1003,22 @@
 		aspect-ratio: auto;
 	}
 }
+
+/* Láminas de identidad (paleta, versiones del logo) */
+.mzPlate {
+	grid-column: 2 / 12;
+	margin: 0;
+}
+
+.mzPlate img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+@media (max-width: 767px) {
+	.mzPlate {
+		grid-column: 1 / -1;
+		padding-inline: 8px;
+	}
+}

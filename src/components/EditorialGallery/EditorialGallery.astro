@@ -29,6 +29,7 @@ interface Props {
 	bagImages?: readonly string[];
 	wideImages?: readonly string[];
 	plainStack?: boolean;
+	plates?: readonly string[];
 	photoBlocks?: readonly { type: 'wide' | 'row' | 'squares' | 'pair' | 'masonry' | 'feature' | 'featureRev' | 'centered'; images: readonly string[] }[];
 }
 
@@ -48,6 +49,7 @@ const {
 	locale = 'es',
 	wideImages = [],
 	plainStack = false,
+	plates = [],
 	photoBlocks = [],
 	moodboard,
 	rowFirstThree = false,
@@ -235,7 +237,8 @@ const videoPoster = (video: string) => {
 								<figure class={styles.mzBagWide}><img src={bagImages[0]} alt={`${projectTitle} bolsa`} width="1366" height="1024" loading="lazy" decoding="async" /></figure>
 							</div>
 						) : null;
-						return [<div class={styles.mzTrio}><div class={styles.mzTrioLeft}>{all[3]}{all[4]}</div><div class={styles.mzTrioRight}>{fig}</div></div>, ...(statementBlock ? [statementBlock] : []), ...(bagBlock ? [bagBlock] : [])];
+						const plate = (src?: string) => src ? <figure class={styles.mzPlate}><img src={src} alt={`${projectTitle} identidad`} loading="lazy" decoding="async" /></figure> : null;
+						return [...(plates[0] ? [plate(plates[0])] : []), <div class={styles.mzTrio}><div class={styles.mzTrioLeft}>{all[3]}{all[4]}</div><div class={styles.mzTrioRight}>{fig}</div></div>, ...(statementBlock ? [statementBlock] : []), ...(plates[1] ? [plate(plates[1])] : []), ...(bagBlock ? [bagBlock] : [])];
 					}
 					if (i === 3 || i === 4) return [];
 					return [fig];
