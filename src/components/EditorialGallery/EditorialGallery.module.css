@@ -1027,3 +1027,12 @@
 /* Descripción justo debajo del logo (Gea Artesanía) */
 .mzText { grid-column: 1 / -1; margin: 0 auto; }
 .mzText + .mz2 { margin-top: 0; }
+
+/* Tarjetas de visita (Glow): foto ancha + detalle pequeño */
+.mzCards { grid-column: 2 / 12; display: grid; grid-template-columns: 2fr 1fr; gap: clamp(12px, 2vw, 32px); align-items: end; }
+.mzCards figure { margin: 0; }
+.mzCards img { display: block; width: 100%; height: auto; }
+@media (max-width: 767px) {
+	.mzCards { grid-column: 1 / -1; grid-template-columns: 1fr; padding-inline: 16px; }
+	.mzCards figure:last-child { width: 62%; margin-left: auto; }
+}
