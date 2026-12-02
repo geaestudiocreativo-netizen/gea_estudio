@@ -1040,3 +1040,6 @@
 /* Glow: la W más contenida, no a todo el ancho */
 .mzIntro + .mz2 { grid-column: 3 / 11; }
 @media (max-width: 767px) { .mzIntro + .mz2 { grid-column: 2 / 12; } }
+
+.mzCardsSingle { grid-column: 3 / 11; grid-template-columns: 1fr; }
+@media (max-width: 767px) { .mzCardsSingle { grid-column: 1 / -1; } .mzCards.mzCardsSingle figure:last-child { width: 100%; margin-left: 0; } }
