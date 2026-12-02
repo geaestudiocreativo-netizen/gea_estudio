@@ -232,7 +232,7 @@ const videoPoster = (video: string) => {
 			)).flatMap((fig, i, all) => {
 				const statementBlock = statement ? <div class={`${styles.brandStatement} ${styles.mzStatement}`}><p class={statementClass} set:html={statementHtml} /></div> : null;
 				// Glow: imágenes 3-5 en una fila (dos apiladas a la izquierda, una grande a la derecha)
-				if (introLogo && all.length >= 5) {
+				if (introLogo && all.length >= 4) {
 					if (i === 2) {
 						const bagBlock = bagImages.length >= 1 ? (
 							<div class={styles.mzBag}>

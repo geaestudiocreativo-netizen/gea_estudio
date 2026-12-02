@@ -1043,3 +1043,7 @@
 
 .mzCardsSingle { grid-column: 3 / 11; grid-template-columns: 1fr; }
 @media (max-width: 767px) { .mzCardsSingle { grid-column: 1 / -1; } .mzCards.mzCardsSingle figure:last-child { width: 100%; margin-left: 0; } }
+
+/* Glow: trío con una sola foto a la izquierda */
+.mzTrioLeft:has(> :only-child) { grid-template-rows: 1fr; }
+.mzTrioLeft:has(> :only-child) img { object-position: 0% 50%; }
