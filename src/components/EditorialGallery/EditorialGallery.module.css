@@ -1047,3 +1047,9 @@
 /* Glow: trío con una sola foto a la izquierda */
 .mzTrioLeft:has(> :only-child) { grid-template-rows: 1fr; }
 .mzTrioLeft:has(> :only-child) img { object-position: 0% 50%; }
+
+/* Glow: tarjetas a sangre, justo debajo de la descripción */
+.mzCardsFull { grid-column: 1 / -1; margin: 0; }
+.mzCardsFull img { display: block; width: 100%; height: auto; }
+.mzCardsFull + .mz2 { margin-top: 0; grid-column: 3 / 11; }
+@media (max-width: 767px) { .mzCardsFull + .mz2 { grid-column: 2 / 12; } }
