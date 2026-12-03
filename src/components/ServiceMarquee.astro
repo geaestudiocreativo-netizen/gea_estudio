@@ -109,13 +109,14 @@ const films = [
 				const top = statement.getBoundingClientRect().top;
 				// 0 cuando la frase asoma por abajo, 1 tras ~1,2 pantallas de scroll
 				const progress = clamp01((vh * 0.95 - top) / (vh * 1.2));
-				const step = 1 / (items.length + 1);
+				// La frase se anima sola; los vídeos dependen solo de su propia posición en pantalla
+				const step = 1 / (lines.length + 1);
 				items.forEach((item, i) => {
 					let t = clamp01((progress - i * step) / (step * 2));
 					if (i >= lines.length) {
-						// En móvil los vídeos van debajo: además esperan a entrar en pantalla
-						const own = clamp01((vh * 0.98 - item.getBoundingClientRect().top) / (vh * 0.35));
-						t = Math.min(t, own);
+						// Cada vídeo aparece en cuanto asoma en pantalla, uno detrás de otro (no al final del scroll)
+						const k = i - lines.length;
+						t = clamp01((vh * 0.98 - item.getBoundingClientRect().top) / (vh * 0.3) - k * 0.12);
 						item.style.transform = `translateY(${(1 - t) * 60}px) scale(${0.94 + 0.06 * t})`;
 					} else {
 						item.style.transform = `translateY(${(1 - t) * 36}px)`;

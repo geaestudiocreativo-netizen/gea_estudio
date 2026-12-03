@@ -232,7 +232,7 @@ const videoPoster = (video: string) => {
 			)).flatMap((fig, i, all) => {
 				const statementBlock = statement ? <div class={`${styles.brandStatement} ${styles.mzStatement}`}><p class={statementClass} set:html={statementHtml} /></div> : null;
 				// Glow: imágenes 3-5 en una fila (dos apiladas a la izquierda, una grande a la derecha)
-				if (introLogo && all.length >= 5) {
+				if (introLogo && all.length >= 4) {
 					if (i === 2) {
 						const bagBlock = bagImages.length >= 1 ? (
 							<div class={styles.mzBag}>
@@ -240,8 +240,9 @@ const videoPoster = (video: string) => {
 							</div>
 						) : null;
 						const plate = (src?: string) => src ? <figure class={styles.mzPlate}><img src={src} alt={`${projectTitle} identidad`} loading="lazy" decoding="async" /></figure> : null;
-						return [...(plates[0] ? [plate(plates[0])] : []), <div class={styles.mzTrio}><div class={styles.mzTrioLeft}>{all[3]}{all[4]}</div><div class={styles.mzTrioRight}>{fig}</div></div>, ...(statementBlock ? [statementBlock] : []), ...(plates[1] ? [plate(plates[1])] : []), ...(bagBlock ? [bagBlock] : []), ...(cardImages.length ? [<div class={`${styles.mzCards} ${cardImages.length === 1 ? styles.mzCardsSingle : ''}`}>{cardImages.map((src) => <figure><img src={src} alt={`${projectTitle} tarjetas de visita`} loading="lazy" decoding="async" /></figure>)}</div>] : [])];
+						return [...(plates[0] ? [plate(plates[0])] : []), <div class={styles.mzTrio}><div class={styles.mzTrioLeft}>{all[3]}{all[4]}</div><div class={styles.mzTrioRight}>{fig}</div></div>, ...(statementBlock ? [statementBlock] : []), ...(plates[1] ? [plate(plates[1])] : []), ...(bagBlock ? [bagBlock] : [])];
 					}
+					if (i === 1 && cardImages.length) return [<figure class={styles.mzCardsFull}><img src={cardImages[0]} alt={`${projectTitle} tarjetas de visita`} loading="eager" decoding="async" /></figure>, fig];
 					if (i === 3 || i === 4) return [];
 					return [fig];
 				}
