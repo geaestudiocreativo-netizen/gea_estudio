@@ -27,6 +27,17 @@ const project: ProjectFolderMetadata = {
 			videos: ['glow-logo-presentacion.mp4']
 		},
 		{
+			type: 'Fotografía',
+			gallery: 'fotografia',
+			images: [
+				'glow-foto-perfect-repair.jpg',
+				'glow-foto-colorete.jpg',
+				'glow-foto-estanteria.jpg',
+				'glow-foto-laca.jpg',
+				'glow-foto-champus.jpg'
+			]
+		},
+		{
 			type: 'Web',
 			gallery: 'web',
 			background: 'background_glow_blur.jpg',
