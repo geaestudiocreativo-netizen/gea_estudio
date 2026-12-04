@@ -260,7 +260,7 @@ const sections = project.services.map((service) => ({
 									moodboard={project.slug === 'g' && section.id === 'branding' ? '/images/projects/02-punto-g/branding/moodboard-g.jpg' : undefined}
 									leadRow={['talleres-alonso', 'glow', 'gea-artesania'].includes(project.slug) && section.id === 'branding'}
 									fullBleedVideo={project.slug === 'glow' && section.id === 'branding'}
-									photoBlocks={project.slug === 'g' && section.isPhotography ? resolveGPhotoBlocks('/images/projects/02-punto-g/fotografia') : project.slug === 'gea-artesania' && section.isPhotography ? resolveGeaArtesaniaPhotoBlocks('/images/projects/03-gea-artesania/fotografia') : []}
+									photoBlocks={project.slug === 'g' && section.isPhotography ? resolveGPhotoBlocks('/images/projects/02-punto-g/fotografia') : project.slug === 'gea-artesania' && section.isPhotography ? resolveGeaArtesaniaPhotoBlocks('/images/projects/03-gea-artesania/fotografia') : project.slug === 'glow' && section.isPhotography ? [{ type: 'feature', images: section.images.slice(0, 2) }, { type: 'row', images: section.images.slice(2, 5) }] : []}
 									plainStack={project.slug === 'mercurio' && section.id === 'branding'}
 									wideImages={project.slug === 'mercurio' && section.isPhotography ? ['/images/projects/05-mercurio/fotografia/mercurio-ancho-museo-v3.jpg', '/images/projects/05-mercurio/fotografia/mercurio-ancho-ola.jpg'] : []}
 									plates={project.slug === 'glow' && section.id === 'branding' ? ['', '/images/projects/04-glow/branding/glow-versiones.jpg'] : []}
