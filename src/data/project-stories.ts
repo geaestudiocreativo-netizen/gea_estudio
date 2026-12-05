@@ -56,3 +56,41 @@ export const projectStories: Record<string, StoryCopy> = {
 		}
 	}
 };
+
+// Las seis áreas de Gea, en el orden de la página de Servicios, para filtros y etiquetas.
+export const areaOrder = ['concepto', 'identidad', 'producto', 'espacio', 'imagen', 'digital'] as const;
+export type AreaId = (typeof areaOrder)[number];
+
+export const areaLabels: Record<Locale, Record<AreaId, string>> = {
+	es: {
+		concepto: 'Concepto',
+		identidad: 'Identidad',
+		producto: 'Producto',
+		espacio: 'Espacio',
+		imagen: 'Imagen y contenido',
+		digital: 'Presencia digital'
+	},
+	en: {
+		concepto: 'Concept',
+		identidad: 'Identity',
+		producto: 'Product',
+		espacio: 'Space',
+		imagen: 'Imagery and content',
+		digital: 'Digital presence'
+	}
+};
+
+const typeToArea: Record<string, AreaId> = {
+	Branding: 'identidad',
+	Fotografía: 'imagen',
+	Filmmaking: 'imagen',
+	'Redes Sociales': 'imagen',
+	Web: 'digital',
+	Papelería: 'producto',
+	Decoración: 'espacio'
+};
+
+export const areasForServiceTypes = (types: string[]): AreaId[] => {
+	const found = new Set(types.map((t) => typeToArea[t]).filter(Boolean));
+	return areaOrder.filter((a) => found.has(a));
+};

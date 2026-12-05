@@ -1,4 +1,5 @@
 ---
+import { areaLabels, areaOrder, areasForServiceTypes } from '../../data/project-stories';
 import Layout from '../../layouts/Layout.astro';
 import ProjectCard from '../../components/ProjectCard/ProjectCard.astro';
 import ServicePill from '../../components/ServicePill/ServicePill.astro';
@@ -31,6 +32,9 @@ const normalizeService = (value: string) =>
 
 const content = projectsPageContent.es;
 
+// Filtros por las áreas de Gea (no por servicios sueltos).
+const usedAreas = new Set(projects.flatMap((p) => areasForServiceTypes(p.services.map((sv) => sv.type))));
+const areaFilters = areaOrder.filter((a) => usedAreas.has(a));
 ---
 
 <Layout title="Proyectos | Gea Estudio" description="Proyectos de Gea Estudio, estudio de dirección creativa en Logroño: identidad, producto, imagen y web para negocios y marcas.">
@@ -44,12 +48,8 @@ const content = projectsPageContent.es;
 			<div class={styles.filtersBar} role="group" aria-label={content.filterAria} data-filter-bar>
 				<ServicePill label={content.allFilter} pressed buttonRole="project-filter" dataService="all" />
 				{
-					serviceFilters.map((service) => (
-						<ServicePill
-							label={localizeServiceType(service, 'es')}
-							buttonRole="project-filter"
-							dataService={normalizeService(service)}
-						/>
+					areaFilters.map((area) => (
+						<ServicePill label={areaLabels.es[area]} buttonRole="project-filter" dataService={area} />
 					))
 				}
 			</div>
@@ -62,7 +62,7 @@ const content = projectsPageContent.es;
 						class={styles.item}
 						data-project-item
 						data-services={JSON.stringify(
-							project.services.map((service) => normalizeService(service.type))
+							areasForServiceTypes(project.services.map((service) => service.type))
 						)}
 					>
 						<ProjectCard {...project} number={project.id} compactMobile variant="grid" locale="es" />
