@@ -140,7 +140,8 @@ export const footerContent = {
 export const visualChapterContent = {
 	es: {
 		ariaLabel: 'Capítulo visual',
-		heading: 'DIRECCIÓN CREATIVA',
+		// Sin descriptor encima del titular
+		heading: '',
 		lines: ['Ni una agencia de marketing.', 'Ni un estudio de interiorismo.'],
 		support: 'Imaginamos lo que tu negocio puede llegar a ser y dirigimos cada detalle para hacerlo realidad'
 	},

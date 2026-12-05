@@ -24,7 +24,7 @@ const content = visualChapterContent[locale];
 				widths={[640, 960, 1280, 1600, 1920]}
 			/>
 			<p class={styles.copy}>
-				<span class={styles.mainLineA}>{content.heading}</span>
+				{content.heading && <span class={styles.mainLineA}>{content.heading}</span>}
 				<span class={styles.mainLineB}>
 					{content.lines.map((line) => <span class={styles.mainLineBLine}>{line}</span>)}
 				</span>
