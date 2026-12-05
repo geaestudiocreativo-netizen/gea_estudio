@@ -2,7 +2,7 @@
 import ResponsiveImage from './ResponsiveImage.astro';
 import { services } from '../data/services';
 import { servicesEn } from '../data/services-en';
-import { servicesSectionContent } from '../i18n/home-content';
+import { serviceBlocksContent, servicesSectionContent } from '../i18n/home-content';
 import { getLocalizedPath, type Locale } from '../i18n/site';
 
 interface Props {
@@ -11,6 +11,8 @@ interface Props {
 
 const { locale = 'es' } = Astro.props as Props;
 const content = servicesSectionContent[locale];
+// La Home española muestra tres bloques de dirección creativa; la inglesa mantiene los seis servicios.
+const blocks = locale === 'es' ? serviceBlocksContent.es : null;
 const list = locale === 'en' ? servicesEn : services;
 const serviceBasePath = getLocalizedPath(locale, '/services');
 
@@ -59,11 +61,31 @@ const getServiceName = (serviceTitle: string) => {
 };
 ---
 
-<section id="services" class="services-editorial" aria-labelledby="services-title">
+<section id="services" class:list={['services-editorial', blocks && 'services-editorial--blocks']} aria-labelledby="services-title">
 	<div class="services-editorial__inner">
-		
+
 
 		<div class="services-editorial__layout">
+			{blocks ? (
+			<ul class="services-editorial__list" role="list">
+				{blocks.map((block, index) => (
+					<li class="services-editorial__item" data-index={index}>
+						<div class="services-editorial__link">
+							<span class="services-editorial__index">[{String(index + 1).padStart(2, '0')}]</span>
+							<span class="services-editorial__content">
+								<span class="services-editorial__name" data-service-name={block.id}>
+									{block.nameLines.map((line, lineIndex) => (
+										<span class:list={["services-editorial__name-line", lineIndex === 0 && "services-editorial__name-line--first"]}>{line}</span>
+									))}
+								</span>
+								<span class="services-editorial__title">{block.title}</span>
+								<span class="services-editorial__description">{block.description}</span>
+							</span>
+						</div>
+					</li>
+				))}
+			</ul>
+			) : (
 			<ul class="services-editorial__list" role="list">
 				{list.map((service, index) => (
 					<li class="services-editorial__item" data-index={index}>
@@ -81,7 +103,9 @@ const getServiceName = (serviceTitle: string) => {
 					</li>
 				))}
 			</ul>
+			)}
 
+			{!blocks && (
 			<div class="services-editorial__visuals" aria-hidden="true">
 				{list.map((service, index) => (
 					<div class={`services-editorial__visual ${index === 0 ? 'is-active' : ''}`} data-index={index}>
@@ -96,6 +120,7 @@ const getServiceName = (serviceTitle: string) => {
 					</div>
 				))}
 			</div>
+			)}
 		</div>
 	</div>
 </section>
@@ -692,6 +717,46 @@ const getServiceName = (serviceTitle: string) => {
 	.services-editorial { --svc-title-size: clamp(34px, 3.6vw, 68px); }
 	@media (max-width: 900px) { .services-editorial { --svc-title-size: clamp(22px, 6.4vw, 40px); } }
 	.services-editorial .services-editorial__index { line-height: 1; margin-top: calc((var(--svc-title-size) * 0.98 - 1em) / 2); }
+
+	/* Home española: tres bloques (Pensamos / Construimos / Damos forma y visibilidad).
+	   Misma UI; solo se añade el título de cada bloque y algo más de alto por fila. */
+	.services-editorial--blocks .services-editorial__title {
+		display: block;
+		margin-top: 12px;
+		font-family: 'Satoshi', sans-serif;
+		font-size: clamp(12px, 1vw, 15px);
+		font-weight: 500;
+		line-height: 1.3;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: rgba(17, 17, 17, 0.72);
+	}
+
+	@media (min-width: 901px) {
+		.services-editorial--blocks .services-editorial__item,
+		.services-editorial--blocks .services-editorial__item.is-active,
+		.services-editorial--blocks .services-editorial__item:not(.is-active) {
+			height: 230px;
+			min-height: 230px;
+			flex-basis: 230px;
+		}
+
+		/* El bloque 03 puede pasar a dos líneas si la pantalla es estrecha */
+		.services-editorial--blocks .services-editorial__name[data-service-name='visibilidad'] {
+			flex-wrap: wrap;
+			row-gap: 0;
+		}
+	}
+
+	@media (max-width: 900px) {
+		.services-editorial.services-editorial--blocks {
+			--services-row-height: clamp(220px, 52vw, 260px);
+		}
+
+		.services-editorial--blocks .services-editorial__title {
+			margin-top: 8px;
+		}
+	}
 </style>
 
 

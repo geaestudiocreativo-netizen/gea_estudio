@@ -35,6 +35,33 @@ export const servicesSectionContent = {
 	}
 } as const;
 
+// Home española: tres bloques que explican cómo trabaja GEA (sustituyen a los seis servicios).
+export const serviceBlocksContent = {
+	es: [
+		{
+			id: 'pensamos',
+			nameLines: ['PENSAMOS'],
+			title: 'Concepto y dirección creativa',
+			description:
+				'Encontramos la idea que define cada negocio y construimos una visión creativa que guía toda su transformación.'
+		},
+		{
+			id: 'construimos',
+			nameLines: ['CONSTRUIMOS'],
+			title: 'Identidad, producto, espacio y experiencia',
+			description:
+				'Damos forma a cada elemento del negocio para construir un universo propio, coherente y reconocible.'
+		},
+		{
+			id: 'visibilidad',
+			nameLines: ['DAMOS FORMA', 'Y VISIBILIDAD'],
+			title: 'Fotografía, contenido y presencia digital',
+			description:
+				'Hacemos visible ese universo a través de imágenes, narrativas visuales y experiencias digitales.'
+		}
+	]
+} as const;
+
 export const projectsSectionContent = {
 	es: {
 		title: 'PROYECTOS',
