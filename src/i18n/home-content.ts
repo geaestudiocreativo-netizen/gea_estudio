@@ -2,7 +2,7 @@ import type { Locale } from './site';
 
 export const heroContent = {
 	es: {
-		eyebrow: 'GEA ESTUDIO · DIRECCIÓN CREATIVA',
+		eyebrow: 'GEA ESTUDIO',
 		headingMain: 'Transformamos negocios en universos creativos.',
 		headingSecondary:
 			'Conectamos identidad, producto, espacio y experiencia para descubrir todo lo que un negocio puede llegar a ser y convertirlo en algo único.',
@@ -10,7 +10,7 @@ export const heroContent = {
 		secondaryImageAlt: 'Mujer con una orquídea moteada junto al rostro'
 	},
 	en: {
-		eyebrow: 'CREATIVE STUDIO',
+		eyebrow: 'GEA STUDIO',
 		headingMain: 'We create visual universes for brands',
 		headingSecondary:
 			'Everything visual for your brand in one studio: web design, photography, video, social media and branding.',
@@ -143,7 +143,7 @@ export const visualChapterContent = {
 		// Sin descriptor encima del titular
 		heading: '',
 		lines: ['Ni una agencia de marketing.', 'Ni un estudio de interiorismo.'],
-		support: 'Imaginamos lo que tu negocio puede llegar a ser y dirigimos cada detalle para hacerlo realidad'
+		support: 'Imaginamos lo que tu negocio puede llegar a ser y dirigimos cada detalle para hacerlo realidad.'
 	},
 	en: {
 		ariaLabel: 'Visual chapter',
