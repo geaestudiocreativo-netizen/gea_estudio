@@ -91,9 +91,9 @@ export const servicesPageContent: Record<Locale, ServicesPageCopy> = {
 				text: 'Creamos espacios y ambientes que transmiten la personalidad del negocio y hacen diferente la experiencia de quien lo visita.',
 				examples: ['Decoración y ambiente', 'Escaparates', 'Fotocall', 'Experiencias para tus clientes'],
 				note: 'No hacemos obra: cuando el proyecto la necesita, colaboramos con arquitectos, interioristas y técnicos.',
-				image: '/images/services/decoracion-service.jpg',
-				alt: 'Salón luminoso con estantería blanca y mesa de madera',
-				layout: 'wide'
+				image: '/images/services/espacio-escaparate.jpg',
+				alt: 'Escaparate en fachada de piedra con cortina terracota y una joya sobre un pedestal',
+				layout: 'right'
 			},
 			{
 				id: 'imagen',
@@ -103,7 +103,7 @@ export const servicesPageContent: Record<Locale, ServicesPageCopy> = {
 				image: '/images/projects/05-mercurio/fotografia/mercurio-ancho-museo-v3.jpg',
 				alt: 'Modelo con gargantilla de perlas de Mercurio sentada ante un cuadro',
 				caption: 'Campaña · Mercurio',
-				layout: 'right'
+				layout: 'wide'
 			},
 			{
 				id: 'digital',
@@ -193,9 +193,9 @@ export const servicesPageContent: Record<Locale, ServicesPageCopy> = {
 				text: 'We create spaces and atmospheres that convey the personality of the business and make the visit a different experience.',
 				examples: ['Decoration and atmosphere', 'Shop windows', 'Photocall', 'Experiences for your customers'],
 				note: 'We do not do building work: when a project needs it, we collaborate with architects, interior designers and technicians.',
-				image: '/images/services/decoracion-service.jpg',
-				alt: 'Bright living room with white shelving and a wooden table',
-				layout: 'wide'
+				image: '/images/services/espacio-escaparate.jpg',
+				alt: 'Shop window in a stone facade with a terracotta curtain and a jewel on a plinth',
+				layout: 'right'
 			},
 			{
 				id: 'imagen',
@@ -205,7 +205,7 @@ export const servicesPageContent: Record<Locale, ServicesPageCopy> = {
 				image: '/images/projects/05-mercurio/fotografia/mercurio-ancho-museo-v3.jpg',
 				alt: 'Model wearing the Mercurio pearl choker, seated before a painting',
 				caption: 'Campaign · Mercurio',
-				layout: 'right'
+				layout: 'wide'
 			},
 			{
 				id: 'digital',
