@@ -99,9 +99,9 @@ export const footerContent = {
 export const visualChapterContent = {
 	es: {
 		ariaLabel: 'Capítulo visual',
-		heading: 'Dirección creativa',
-		lines: ['Una sola idea.', 'Aplicada a todo tu negocio.'],
-		support: 'No diseño piezas sueltas: creo un universo y dirijo que se cumpla en cada una.'
+		heading: 'DIRECCIÓN CREATIVA',
+		lines: ['Ni una agencia de marketing.', 'Ni un estudio de interiorismo.'],
+		support: 'En GEA imaginamos cómo puede llegar a ser tu negocio y hacemos realidad esa visión. Creamos su identidad, definimos cómo presentar sus productos, diseñamos su universo visual y dirigimos cada detalle, desde la fotografía y el packaging hasta su espacio y comunicación.'
 	},
 	en: {
 		ariaLabel: 'Visual chapter',

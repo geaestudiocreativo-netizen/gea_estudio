@@ -196,6 +196,11 @@
 		margin-top: 18px;
 	}
 
+	/* En móvil las líneas destacadas largas pueden partirse para no salirse de la pantalla */
+	.mainLineBLine {
+		white-space: normal;
+	}
+
 	.mainLineB em {
 		letter-spacing: 0.038em;
 	}
