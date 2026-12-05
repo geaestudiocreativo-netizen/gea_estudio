@@ -29,6 +29,8 @@ const films = [
 				<p class="serviceMarquee__support">{content.support}</p>
 			</div>
 
+			{/* Home española: sección solo de texto, sin vídeos */}
+			{locale !== 'es' && (
 			<div class="serviceMarquee__grid">
 				{films.map((film, index) => (
 					<figure class:list={['serviceMarquee__film', film.wide && 'is-wide']}>
@@ -53,6 +55,7 @@ const films = [
 					</figure>
 				))}
 			</div>
+			)}
 		</div>
 	</div>
 </section>
@@ -108,7 +111,8 @@ const films = [
 				const vh = window.innerHeight;
 				const top = statement.getBoundingClientRect().top;
 				// 0 cuando la frase asoma por abajo, 1 tras ~1,2 pantallas de scroll
-				const progress = clamp01((vh * 0.95 - top) / (vh * 1.2));
+				// Sin vídeos (Home española) la sección es más corta: el texto termina de aparecer antes
+				const progress = clamp01((vh * 0.95 - top) / (vh * (films.length ? 1.2 : 0.75)));
 				// La frase se anima sola; los vídeos dependen solo de su propia posición en pantalla
 				const step = 1 / (lines.length + 1);
 				items.forEach((item, i) => {
@@ -388,13 +392,42 @@ const films = [
 		line-height: 1.4;
 	}
 
+	/* Sin vídeos: una sola columna de texto y más aire entre el titular y el párrafo */
+	.serviceMarquee--es .serviceMarquee__top {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.serviceMarquee--es .serviceMarquee__support {
+		margin-top: clamp(36px, 4.5vw, 64px);
+	}
+
 	@media (max-width: 767px) {
+		.serviceMarquee.serviceMarquee--es {
+			padding-block: clamp(96px, 26vw, 128px);
+		}
+
+		.serviceMarquee.serviceMarquee--es .serviceMarquee__statement {
+			width: 100%;
+		}
+
 		.serviceMarquee.serviceMarquee--es .serviceMarquee__statement h2 {
 			font-size: min(9vw, 10cqi);
+		}
+
+		.serviceMarquee.serviceMarquee--es .serviceMarquee__eyebrow {
+			margin-bottom: 20px;
+		}
+
+		.serviceMarquee.serviceMarquee--es .serviceMarquee__support {
+			margin-top: 32px;
 		}
 	}
 
 	@media (min-width: 768px) {
+		.serviceMarquee.serviceMarquee--es .serviceMarquee__top {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
 		.serviceMarquee--es .serviceMarquee__statement h2 {
 			font-size: clamp(32px, 4.2vw, 72px);
 		}
