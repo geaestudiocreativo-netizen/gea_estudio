@@ -140,10 +140,8 @@ const esForm = {
 
 			{isEs ? (
 			<div class="contact__actions contact__actions--es">
-				<p class="contact__error" role="alert" hidden data-contact-error>{esForm.error}</p>
-				<button type="submit" name="via" value="mail" class="contact__btn contact__btn--solid"><span>{esForm.send}</span><span class="contact__arrow" aria-hidden="true">→</span></button>
-				<p class="contact__hint">{esForm.hint} {esForm.hintFallback} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
-				<button type="submit" name="via" value="wa" class="contact__btn contact__btn--link"><span>{esForm.sendWa}</span><span class="contact__arrow" aria-hidden="true">→</span></button>
+				<!-- Un solo botón: abre WhatsApp con el mensaje ya escrito -->
+				<button type="submit" name="via" value="wa" class="contact__btn contact__btn--solid"><span>{esForm.send}</span><span class="contact__arrow" aria-hidden="true">→</span></button>
 			</div>
 			) : (
 			<div class="contact__actions">
