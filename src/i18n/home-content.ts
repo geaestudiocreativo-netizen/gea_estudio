@@ -2,10 +2,10 @@ import type { Locale } from './site';
 
 export const heroContent = {
 	es: {
-		eyebrow: 'CREO Y DIRIJO',
-		headingMain: 'Universos creativos para transformar negocios',
+		eyebrow: 'GEA ESTUDIO · DIRECCIÓN CREATIVA',
+		headingMain: 'Transformamos negocios en universos creativos.',
 		headingSecondary:
-			'Desarrollo el concepto de tu negocio y dirijo cómo se aplica en cada parte: identidad, producto, espacio, packaging, fotografía, web y experiencia.',
+			'Conectamos identidad, producto, espacio y experiencia para descubrir todo lo que un negocio puede llegar a ser y convertirlo en algo único.',
 		primaryImageAlt: 'Ángela Contreras, directora creativa de GEA, revisando un libro de diseño en el estudio',
 		secondaryImageAlt: 'Mujer con una orquídea moteada junto al rostro'
 	},
