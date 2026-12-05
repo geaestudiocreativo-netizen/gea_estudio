@@ -2,11 +2,11 @@ import type { Locale } from './site';
 
 export const heroContent = {
 	es: {
-		eyebrow: 'ESTUDIO CREATIVO',
-		headingMain: 'Creamos universos visuales para marcas',
+		eyebrow: 'CREO Y DIRIJO',
+		headingMain: 'Universos creativos para transformar negocios',
 		headingSecondary:
-			'Todo lo visual de tu marca en un solo estudio: diseño web, fotografía, vídeo, redes sociales y branding.',
-		primaryImageAlt: 'Ángela, fundadora de Gea, revisando un libro de diseño en el estudio',
+			'Desarrollo el concepto de tu negocio y dirijo cómo se aplica en cada parte: identidad, producto, espacio, packaging, fotografía, web y experiencia.',
+		primaryImageAlt: 'Ángela Contreras, directora creativa de GEA, revisando un libro de diseño en el estudio',
 		secondaryImageAlt: 'Mujer con una orquídea moteada junto al rostro'
 	},
 	en: {
@@ -38,7 +38,7 @@ export const servicesSectionContent = {
 export const projectsSectionContent = {
 	es: {
 		title: 'PROYECTOS',
-		carouselLabel: 'Project portfolio carousel',
+		carouselLabel: 'Carrusel de proyectos',
 		cta: 'Ver todos los proyectos',
 		ctaAria: 'Ver todos los proyectos'
 	},
@@ -53,15 +53,15 @@ export const projectsSectionContent = {
 export const aboutSectionContent = {
 	es: {
 		title: 'SOBRE GEA',
-		titleAria: 'Sobre Gea',
-		intro: 'Soy Ángela,',
-		introSecondLine: 'la persona detrás de Gea Estudio.',
+		titleAria: 'Sobre GEA',
+		intro: 'Soy Ángela Contreras,',
+		introSecondLine: 'fundadora y directora creativa de GEA.',
 		context:
 			'Vengo de la ingeniería y la tecnología, pero siempre he necesitado crear y dar forma a las ideas de una manera más libre.',
-		statement: 'Gea nace de esa mezcla entre lo técnico y lo creativo.',
+		statement: 'GEA nace de esa mezcla entre lo técnico y lo creativo.',
 		body:
-			'Por eso me ocupo de todo lo visual de tu marca:',
-		disciplines: 'branding, web, fotografía, filmmaking y dirección creativa.',
+			'Empecé con mi propia marca, Gea Artesanía, y ahí aprendí que un negocio se recuerda cuando todas sus partes cuentan lo mismo.',
+		disciplines: 'Hoy creo y dirijo universos creativos para que otros negocios lo consigan.',
 		contactTitle: '¿Hablamos sobre tu proyecto?',
 		contactButton: '¿HABLAMOS DE TU PROYECTO?',
 		contactButtonAria: '¿HABLAMOS DE TU PROYECTO?'
@@ -99,9 +99,9 @@ export const footerContent = {
 export const visualChapterContent = {
 	es: {
 		ariaLabel: 'Capítulo visual',
-		heading: 'Qué hacemos',
-		lines: ['Seis disciplinas.', 'Un mismo universo visual.'],
-		support: 'Todo lo visual de tu marca, en un solo estudio.'
+		heading: 'Dirección creativa',
+		lines: ['Una sola idea.', 'Aplicada a todo tu negocio.'],
+		support: 'No diseño piezas sueltas: creo un universo y dirijo que se cumpla en cada una.'
 	},
 	en: {
 		ariaLabel: 'Visual chapter',
@@ -113,11 +113,11 @@ export const visualChapterContent = {
 
 export const serviceMarqueeContent = {
 	es: {
-		eyebrow: 'UNA MARCA NO SOLO',
-		headline: ['SE DISEÑA.', 'SE CONSTRUYE.'],
-		support: 'A través de la dirección creativa y el branding damos forma al universo visual de tu marca.',
+		eyebrow: 'UN NEGOCIO NO SOLO',
+		headline: ['SE DISEÑA.', 'SE DIRIGE.'],
+		support: 'Cada foto, cada vídeo y cada pieza nacen de la misma idea. Dirigir es cuidar que esa idea llegue entera a todo lo que el cliente ve y toca.',
 		films: [
-			{ title: 'Campaña de marca', meta: '' },
+			{ title: 'Campaña de marca', meta: 'Mercurio, proyecto conceptual' },
 			{ title: 'Filmmaking', meta: '' },
 			{ title: 'Fotografía', meta: '' },
 			{ title: 'Redes sociales', meta: '' }

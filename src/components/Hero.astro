@@ -12,8 +12,8 @@ const { locale = 'es' } = Astro.props as Props;
 const content = heroContent[locale];
 
 const getHeadingLines = (heading: string) => {
-	if (heading === 'Creamos universos visuales para marcas') {
-		return ['Creamos universos', 'visuales para marcas'];
+	if (heading === 'Universos creativos para transformar negocios') {
+		return ['Universos creativos', 'para transformar negocios'];
 	}
 
 	if (heading === 'We create visual universes for brands') {
@@ -57,7 +57,7 @@ const [headingLineOne, headingLineTwo] = getHeadingLines(content.headingMain);
 					<span class={styles.headingMainLine} data-hero-headline-line="one">{headingLineOne}</span>
 					{headingLineTwo && <span class={styles.headingMainLine} data-hero-headline-line="two">{headingLineTwo}</span>}
 				</span>
-				<span class={styles.headingSecondary} data-hero-support>{content.headingSecondary}<a class={styles.heroCta} href={locale === 'en' ? '/en/#contact' : '/#contact'}>{locale === 'en' ? 'Tell me about your project →' : 'Cuéntame tu proyecto →'}</a></span>
+				<span class={styles.headingSecondary} data-hero-support>{content.headingSecondary}<a class={styles.heroCta} href={locale === 'en' ? '/en/#contact' : '/#contact'}>{locale === 'en' ? 'Tell me about your project →' : 'Cuéntame tu negocio →'}</a></span>
 			</h1>
 		</div>
 	</div>
