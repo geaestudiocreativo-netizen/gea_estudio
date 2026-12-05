@@ -16,7 +16,7 @@ const films = [
 ];
 ---
 
-<section class="serviceMarquee" aria-labelledby="brand-statement-title">
+<section class:list={['serviceMarquee', locale === 'es' && 'serviceMarquee--es']} aria-labelledby="brand-statement-title">
 	<div class="serviceMarquee__content">
 		<div class="serviceMarquee__top">
 			<div class="serviceMarquee__statement">
@@ -374,6 +374,30 @@ const films = [
 			font-size: clamp(15px, 1.3vw, 19px);
 		}
 
+	}
+
+	/* Home española: titular «No queremos que seas uno más.» en Panchang (el texto sigue en Satoshi).
+	   Panchang es más ancha que Satoshi, así que el tamaño baja un poco para que cada línea quepa. */
+	.serviceMarquee--es .serviceMarquee__statement h2 {
+		font-family: 'Panchang', 'Satoshi', sans-serif;
+		font-weight: 700;
+		line-height: 1.02;
+	}
+
+	.serviceMarquee--es .serviceMarquee__eyebrow {
+		line-height: 1.4;
+	}
+
+	@media (max-width: 767px) {
+		.serviceMarquee.serviceMarquee--es .serviceMarquee__statement h2 {
+			font-size: min(9vw, 10cqi);
+		}
+	}
+
+	@media (min-width: 768px) {
+		.serviceMarquee--es .serviceMarquee__statement h2 {
+			font-size: clamp(32px, 4.2vw, 72px);
+		}
 	}
 	/* ---------- Animación de entrada ---------- */
 	@media (prefers-reduced-motion: no-preference) {

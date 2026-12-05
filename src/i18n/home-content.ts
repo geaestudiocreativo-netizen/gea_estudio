@@ -154,9 +154,10 @@ export const visualChapterContent = {
 
 export const serviceMarqueeContent = {
 	es: {
-		eyebrow: 'UN NEGOCIO NO SOLO',
-		headline: ['SE DISEÑA.', 'SE DIRIGE.'],
-		support: 'Cada foto, cada vídeo y cada pieza nacen de la misma idea. Dirigir es cuidar que esa idea llegue entera a todo lo que el cliente ve y toca.',
+		eyebrow: 'DIFERENCIACIÓN · DIRECCIÓN CREATIVA',
+		// Titular «No queremos que seas uno más.» repartido en líneas (el espacio final evita que se junten las palabras al leerlo)
+		headline: ['No queremos ', 'que seas ', 'uno más.'],
+		support: 'Queremos que tu negocio tenga algo que los demás no tienen. Una idea propia, una personalidad reconocible y una forma diferente de hacer las cosas.',
 		films: [
 			{ title: 'Campaña de marca', meta: 'Mercurio, proyecto conceptual' },
 			{ title: 'Filmmaking', meta: '' },
