@@ -10,7 +10,7 @@ interface Props {
 const { locale = "es", pathname = "/" } = Astro.props as Props;
 const homeHref = locale === "en" ? "/en" : "/";
 const projectsHref = locale === "en" ? "/en/projects" : "/proyectos";
-const servicesHref = `${homeHref}#services`;
+const servicesHref = locale === "en" ? "/en/services" : "/servicios";
 const aboutHref = `${homeHref}#about`;
 const contactHref = `${homeHref}#contact`;
 const labels = navLabels[locale];

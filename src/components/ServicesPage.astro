@@ -1,0 +1,399 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
+import { servicesPageContent } from '../i18n/services-page';
+import type { Locale } from '../i18n/site';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props as Props;
+const c = servicesPageContent[locale];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<Layout title={c.seo.title} description={c.seo.description}>
+	<main class="sv">
+		<header class="sv__intro">
+			<p class="sv__kicker">{c.kicker}</p>
+			<h1 class="sv__title">{c.title}</h1>
+			<p class="sv__lead">{c.lead}</p>
+			<p class="sv__body">{c.body}</p>
+		</header>
+
+		<figure class="sv__hero">
+			<ResponsiveImage
+				src={c.introImage}
+				alt={c.introAlt}
+				loading="eager"
+				fetchpriority="high"
+				sizes="100vw"
+				widths={[640, 960, 1440, 2000]}
+			/>
+		</figure>
+
+		<section class="sv__disciplines" aria-labelledby="sv-disciplines">
+			<h2 id="sv-disciplines" class="sv__label">{c.disciplinesLabel}</h2>
+			{c.disciplines.map((d, i) => (
+				<article id={d.id} class:list={['sv__d', `sv__d--${d.layout}`]}>
+					<figure class="sv__d-media">
+						<ResponsiveImage
+							src={d.image}
+							alt={d.alt}
+							sizes={d.layout === 'wide' ? '100vw' : '(max-width: 767px) 100vw, 50vw'}
+							widths={[480, 720, 960, 1440, 2000]}
+						/>
+						{d.caption && <figcaption>{d.caption}</figcaption>}
+					</figure>
+					<div class="sv__d-text">
+						<span class="sv__d-index">[{pad(i + 1)}]</span>
+						<h3 class="sv__d-title">{d.title}</h3>
+						<p class="sv__d-copy">{d.text}</p>
+						<ul class="sv__d-examples" role="list">
+							{d.examples.map((e) => <li>{e}</li>)}
+						</ul>
+						{d.note && <p class="sv__d-note">{d.note}</p>}
+					</div>
+				</article>
+			))}
+		</section>
+
+		<section class="sv__process" aria-labelledby="sv-process">
+			<p class="sv__label sv__label--light">{c.processLabel}</p>
+			<h2 id="sv-process" class="sv__process-title">{c.processTitle}</h2>
+			<ol class="sv__steps" role="list">
+				{c.steps.map((s, i) => (
+					<li class="sv__step">
+						<span class="sv__step-n">{pad(i + 1)}</span>
+						<h3 class="sv__step-title">{s.title}</h3>
+						<p class="sv__step-text">{s.text}</p>
+					</li>
+				))}
+			</ol>
+		</section>
+
+		<section class="sv__audience" aria-labelledby="sv-audience">
+			<h2 id="sv-audience" class="sv__label">{c.audienceLabel}</h2>
+			<div class="sv__audience-grid">
+				{c.audiences.map((a) => (
+					<div class="sv__aud">
+						<h3 class="sv__aud-title">{a.title}</h3>
+						<p class="sv__aud-text">{a.text}</p>
+					</div>
+				))}
+			</div>
+			<p class="sv__sectors">{c.sectors}</p>
+		</section>
+
+		<section class="sv__cta">
+			<h2 class="sv__cta-title">{c.ctaTitle} <em>{c.ctaTitleAccent}</em></h2>
+			<p class="sv__cta-text">{c.ctaText}</p>
+			<a class="sv__cta-btn" href={c.ctaHref}>{c.ctaButton} <span aria-hidden="true">→</span></a>
+		</section>
+	</main>
+</Layout>
+
+<style>
+	.sv {
+		--ink: #1a1816;
+		--mute: rgba(26, 24, 22, 0.62);
+		--line: rgba(26, 24, 22, 0.14);
+		--olive: #787836;
+		--dark: #160c07;
+		--cream: #f5ecdf;
+		--accent: #ada175;
+		--gutter: clamp(16px, 4vw, 64px);
+		background: #f2efe9;
+		color: var(--ink);
+		font-family: 'Satoshi', sans-serif;
+	}
+
+	/* Presentación */
+	.sv__intro {
+		padding: clamp(132px, 16vw, 200px) var(--gutter) clamp(48px, 7vw, 96px);
+		max-width: 1100px;
+		margin: 0 auto;
+		text-align: center;
+	}
+	.sv__kicker,
+	.sv__label {
+		margin: 0 0 22px;
+		font-size: 10.5px;
+		font-weight: 500;
+		letter-spacing: 0.22em;
+		text-transform: uppercase;
+		color: var(--olive);
+	}
+	.sv__title {
+		margin: 0;
+		font-family: 'Panchang', sans-serif;
+		font-weight: 400;
+		font-size: clamp(26px, 5.4vw, 72px);
+		line-height: 1.02;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+	}
+	.sv__lead {
+		margin: clamp(24px, 3vw, 40px) auto 0;
+		max-width: 30ch;
+		font-size: clamp(19px, 2.3vw, 30px);
+		line-height: 1.25;
+	}
+	.sv__body {
+		margin: 20px auto 0;
+		max-width: 58ch;
+		font-size: clamp(13px, 1.1vw, 15px);
+		line-height: 1.55;
+		color: var(--mute);
+	}
+	.sv__hero {
+		margin: 0;
+	}
+	.sv__hero :global(img) {
+		display: block;
+		width: 100%;
+		height: clamp(260px, 52vw, 760px);
+		object-fit: cover;
+	}
+
+	/* Disciplinas */
+	.sv__disciplines {
+		padding: clamp(72px, 10vw, 150px) var(--gutter) clamp(40px, 6vw, 80px);
+	}
+	.sv__disciplines > .sv__label {
+		text-align: center;
+		margin-bottom: clamp(48px, 7vw, 110px);
+	}
+	.sv__d {
+		display: grid;
+		grid-template-columns: repeat(12, 1fr);
+		column-gap: clamp(16px, 2vw, 32px);
+		align-items: center;
+		margin-bottom: clamp(80px, 11vw, 170px);
+		scroll-margin-top: 90px;
+	}
+	.sv__d-media {
+		margin: 0;
+	}
+	.sv__d-media :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.sv__d-media figcaption {
+		margin-top: 10px;
+		font-size: 10px;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--mute);
+	}
+	.sv__d--left .sv__d-media { grid-column: 1 / 6; }
+	.sv__d--left .sv__d-text { grid-column: 7 / 12; }
+	.sv__d--right .sv__d-media { grid-column: 6 / 13; order: 2; }
+	.sv__d--right .sv__d-text { grid-column: 1 / 5; order: 1; }
+	.sv__d--wide .sv__d-media { grid-column: 1 / -1; }
+	.sv__d--wide .sv__d-media :global(img) { height: clamp(260px, 46vw, 720px); object-fit: cover; }
+	.sv__d--wide .sv__d-text {
+		grid-column: 3 / 11;
+		margin-top: clamp(32px, 4vw, 56px);
+		display: grid;
+		grid-template-columns: auto 1fr;
+		column-gap: clamp(20px, 3vw, 48px);
+	}
+	.sv__d--wide .sv__d-index { grid-row: 1 / span 4; padding-top: 4px; }
+	.sv__d-index {
+		display: block;
+		margin-bottom: 14px;
+		font-size: 12px;
+		letter-spacing: 0.08em;
+		color: var(--olive);
+	}
+	.sv__d-title {
+		margin: 0;
+		font-family: 'Panchang', sans-serif;
+		font-weight: 600;
+		font-size: clamp(18px, 2.1vw, 30px);
+		line-height: 1.08;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+	}
+	.sv__d-copy {
+		margin: 18px 0 0;
+		max-width: 40ch;
+		font-size: clamp(15px, 1.35vw, 19px);
+		line-height: 1.4;
+	}
+	.sv__d-examples {
+		margin: 22px 0 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid var(--line);
+		max-width: 44ch;
+	}
+	.sv__d-examples li {
+		padding: 9px 0;
+		border-bottom: 1px solid var(--line);
+		font-size: 11px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--mute);
+	}
+	.sv__d-note {
+		margin: 16px 0 0;
+		max-width: 44ch;
+		font-size: 13px;
+		line-height: 1.5;
+		font-style: italic;
+		color: var(--mute);
+	}
+
+	/* Cómo trabajamos */
+	.sv__process {
+		background: var(--dark);
+		color: var(--cream);
+		padding: clamp(80px, 11vw, 160px) var(--gutter);
+		text-align: center;
+	}
+	.sv__label--light { color: var(--accent); }
+	.sv__process-title {
+		margin: 0 0 clamp(48px, 7vw, 96px);
+		font-family: 'Panchang', sans-serif;
+		font-weight: 400;
+		font-size: clamp(24px, 4.2vw, 56px);
+		line-height: 1.05;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+	}
+	.sv__steps {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		gap: 1px;
+		margin: 0 auto;
+		padding: 0;
+		max-width: 1280px;
+		list-style: none;
+		text-align: left;
+		border-top: 1px solid rgba(245, 236, 223, 0.16);
+	}
+	.sv__step {
+		padding: 28px clamp(12px, 2vw, 28px) 0 0;
+	}
+	.sv__step-n {
+		font-size: 12px;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+	}
+	.sv__step-title {
+		margin: 14px 0 0;
+		font-size: clamp(15px, 1.4vw, 19px);
+		font-weight: 500;
+		line-height: 1.25;
+	}
+	.sv__step-text {
+		margin: 10px 0 0;
+		font-size: 13.5px;
+		line-height: 1.5;
+		color: rgba(245, 236, 223, 0.62);
+	}
+
+	/* Para quién */
+	.sv__audience {
+		padding: clamp(80px, 11vw, 160px) var(--gutter);
+		max-width: 1180px;
+		margin: 0 auto;
+		text-align: center;
+	}
+	.sv__audience-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: clamp(32px, 6vw, 96px);
+		margin-top: clamp(24px, 4vw, 56px);
+		text-align: left;
+	}
+	.sv__aud {
+		border-top: 1px solid var(--line);
+		padding-top: 24px;
+	}
+	.sv__aud-title {
+		margin: 0;
+		font-family: 'Panchang', sans-serif;
+		font-weight: 400;
+		font-size: clamp(18px, 2.2vw, 30px);
+		line-height: 1.1;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+	}
+	.sv__aud-text {
+		margin: 16px 0 0;
+		max-width: 42ch;
+		font-size: clamp(14px, 1.25vw, 17px);
+		line-height: 1.45;
+		color: var(--mute);
+	}
+	.sv__sectors {
+		margin: clamp(48px, 6vw, 80px) auto 0;
+		max-width: 60ch;
+		font-size: 11px;
+		line-height: 1.8;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--mute);
+	}
+
+	/* Contacto */
+	.sv__cta {
+		background: var(--dark);
+		color: var(--cream);
+		padding: clamp(96px, 13vw, 190px) var(--gutter);
+		text-align: center;
+	}
+	.sv__cta-title {
+		margin: 0;
+		font-family: 'Panchang', sans-serif;
+		font-weight: 400;
+		font-size: clamp(30px, 6.4vw, 88px);
+		line-height: 1;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+	}
+	.sv__cta-title em { font-style: normal; color: var(--accent); }
+	.sv__cta-text {
+		margin: 28px auto 0;
+		max-width: 44ch;
+		font-size: clamp(14px, 1.3vw, 18px);
+		line-height: 1.5;
+		color: rgba(245, 236, 223, 0.7);
+	}
+	.sv__cta-btn {
+		display: inline-flex;
+		gap: 14px;
+		margin-top: 40px;
+		padding: 18px 30px;
+		background: var(--cream);
+		color: var(--dark);
+		font-size: 11px;
+		font-weight: 500;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		text-decoration: none;
+		transition: background 0.2s ease;
+	}
+	.sv__cta-btn:hover { background: #fff; }
+
+	@media (max-width: 767px) {
+		.sv__d { row-gap: 28px; }
+		.sv__d .sv__d-media,
+		.sv__d .sv__d-text,
+		.sv__d--wide .sv__d-text { grid-column: 1 / -1; order: 0; }
+		.sv__d--left .sv__d-media,
+		.sv__d--right .sv__d-media { grid-column: 2 / 12; }
+		.sv__d--wide .sv__d-text { display: block; margin-top: 0; }
+		.sv__steps { grid-template-columns: 1fr; }
+		.sv__step { padding: 24px 0; border-bottom: 1px solid rgba(245, 236, 223, 0.16); }
+		.sv__audience-grid { grid-template-columns: 1fr; }
+	}
+	@media (min-width: 768px) and (max-width: 1023px) {
+		.sv__steps { grid-template-columns: 1fr 1fr; row-gap: 32px; }
+	}
+</style>

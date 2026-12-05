@@ -3,7 +3,7 @@ import ResponsiveImage from './ResponsiveImage.astro';
 import { services } from '../data/services';
 import { servicesEn } from '../data/services-en';
 import { serviceBlocksContent, servicesSectionContent } from '../i18n/home-content';
-import { getLocalizedPath, type Locale } from '../i18n/site';
+import type { Locale } from '../i18n/site';
 
 interface Props {
 	locale?: Locale;
@@ -14,7 +14,16 @@ const content = servicesSectionContent[locale];
 // La Home española muestra las seis áreas de dirección creativa; la inglesa mantiene los servicios anteriores.
 const blocks = locale === 'es' ? serviceBlocksContent.es : null;
 const list = locale === 'en' ? servicesEn : services;
-const serviceBasePath = getLocalizedPath(locale, '/services');
+const servicesPagePath = locale === 'en' ? '/en/services' : '/servicios';
+// Los servicios antiguos (Home inglesa) apuntan al apartado equivalente de la página global.
+const legacyAnchor: Record<string, string> = {
+	branding: 'identidad',
+	photography: 'imagen',
+	web: 'digital',
+	editorial: 'producto',
+	'interior-design': 'espacio',
+	'social-media': 'imagen'
+};
 
 const getServiceNameLines = (serviceTitle: string) => {
 	if (serviceTitle === 'Fotografía & Filmmaking') {
@@ -70,7 +79,7 @@ const getServiceName = (serviceTitle: string) => {
 			<ul class="services-editorial__list" role="list">
 				{blocks.map((block, index) => (
 					<li class="services-editorial__item" data-index={index}>
-						<div class="services-editorial__link">
+						<a class="services-editorial__link" href={`${servicesPagePath}#${block.id}`} aria-label={`${content.serviceAriaPrefix} ${block.nameLines.join(' ').toLowerCase()}`}>
 							<span class="services-editorial__index">[{String(index + 1).padStart(2, '0')}]</span>
 							<span class="services-editorial__content">
 								<span class="services-editorial__name" data-service-name={block.id}>
@@ -80,7 +89,7 @@ const getServiceName = (serviceTitle: string) => {
 								</span>
 								<span class="services-editorial__description">{block.description}</span>
 							</span>
-						</div>
+						</a>
 					</li>
 				))}
 			</ul>
@@ -88,7 +97,7 @@ const getServiceName = (serviceTitle: string) => {
 			<ul class="services-editorial__list" role="list">
 				{list.map((service, index) => (
 					<li class="services-editorial__item" data-index={index}>
-						<a class="services-editorial__link" href={`${serviceBasePath}/${service.slug}`} aria-label={`${content.serviceAriaPrefix} ${service.homeTitle}`}>
+						<a class="services-editorial__link" href={`${servicesPagePath}#${legacyAnchor[service.slug] ?? ''}`} aria-label={`${content.serviceAriaPrefix} ${service.homeTitle}`}>
 							<span class="services-editorial__index">[{String(index + 1).padStart(2, '0')}]</span>
 							<span class="services-editorial__content">
 								<span class="services-editorial__name" data-service-name={service.slug}>

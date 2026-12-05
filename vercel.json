@@ -1,0 +1,69 @@
+{
+  "redirects": [
+    {
+      "source": "/services/branding",
+      "destination": "/servicios#identidad",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/branding",
+      "destination": "/en/services#identidad",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/photography",
+      "destination": "/servicios#imagen",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/photography",
+      "destination": "/en/services#imagen",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/web",
+      "destination": "/servicios#digital",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/web",
+      "destination": "/en/services#digital",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/editorial",
+      "destination": "/servicios#producto",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/editorial",
+      "destination": "/en/services#producto",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/interior-design",
+      "destination": "/servicios#espacio",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/interior-design",
+      "destination": "/en/services#espacio",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/social-media",
+      "destination": "/servicios#imagen",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/social-media",
+      "destination": "/en/services#imagen",
+      "statusCode": 301
+    },
+    {
+      "source": "/services",
+      "destination": "/servicios",
+      "statusCode": 301
+    }
+  ]
+}
