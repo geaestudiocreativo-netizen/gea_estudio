@@ -6,6 +6,8 @@ import BrandIntro from '../../components/BrandIntro/BrandIntro.astro';
 import PinBoard from '../../components/PinBoard/PinBoard.astro';
 import { resolveGeaArtesaniaPhotoBlocks } from '../../data/gea-artesania-fotografia-blocks';
 import { resolveGPhotoBlocks } from '../../data/g-fotografia-blocks';
+import ProjectStory from '../../components/ProjectStory/ProjectStory.astro';
+import { projectStories, sectionArea } from '../../data/project-stories';
 import EditorialGallery from '../../components/EditorialGallery/EditorialGallery.astro';
 import ProjectSpecs from '../../components/ProjectSpecs/ProjectSpecs.astro';
 import ResponsiveImage from '../../components/ResponsiveImage.astro';
@@ -73,6 +75,7 @@ const sections = project.services.map((service) => ({
 	instagramUrl: service.type === 'Redes Sociales' ? service.url : undefined,
 	videos: (service.videos ?? []).map((filename) => toProjectImageUrl(project.assetsFolder, service.gallery, filename))
 }));
+const story = projectStories[project.slug]?.es;
 ---
 
 <Layout title={`${project.title} | Gea Estudio`} description={project.description}>
@@ -83,7 +86,7 @@ const sections = project.services.map((service) => ({
 
 		<div class={styles.projectContent}>
 		{
-			sections.length > 0 && (
+			!story && sections.length > 0 && (
 				<nav class={styles.sectionTabsWrap} aria-label={content.sectionsAria}>
 					<div class={styles.sectionTabs}>
 						<ProjectTabs
@@ -95,18 +98,19 @@ const sections = project.services.map((service) => ({
 			)
 		}
 
+		{story && <ProjectStory story={story} locale="es" part="intro" />}
 		{
 			sections.map((section, index) => (
 				<section
 					id={`panel-${section.id}`}
-					class={`${styles.section} ${section.isSocialMedia ? styles.socialMediaSection : ''}`}
-					role="tabpanel"
-					aria-labelledby={`tab-${section.id}`}
-					data-project-panel
+					class={`${styles.section} ${section.isSocialMedia ? styles.socialMediaSection : ''} ${story ? styles.storySection : ''}`}
+					role={story ? undefined : 'tabpanel'}
+					aria-labelledby={story ? undefined : `tab-${section.id}`}
+					data-project-panel={story ? undefined : ''}
 					data-panel-id={section.id}
-					hidden={index !== 0}
+					hidden={!story && index !== 0}
 				>
-					<h2 id={`section-${section.id}`} class={styles.sectionTitle}>{section.title}</h2>
+					{story ? <h2 id={`section-${section.id}`} class={styles.storyArea}>{sectionArea.es[section.id] ?? section.title}</h2> : <h2 id={`section-${section.id}`} class={styles.sectionTitle}>{section.title}</h2>}
 					{
 						(project.slug === 'g' || project.slug === 'glow') && section.isWeb ? (
 							<div class={styles.gWeb}>
@@ -276,7 +280,7 @@ const sections = project.services.map((service) => ({
 									cardImages={project.slug === 'glow' && section.id === 'branding' ? ['/images/projects/04-glow/branding/glow-tarjetas-verde.jpg'] : []}
 									bagImages={[]}
 									introLogo={project.slug === 'glow' && section.id === 'branding' ? '/images/projects/04-glow/branding/glow-logo-recorte.png' : undefined}
-									introText={project.slug === 'gea-artesania' && section.id === 'branding' ? 'El origen de Gea|Mi propia marca de pendientes de arcilla polimérica. Logotipo, fotografía de producto e Instagram: aquí aprendí a construir una marca desde cero.' : project.slug === 'mercurio' && section.id === 'branding' ? 'Una marca de joyería en plata fundida|Su logotipo nace del mercurio de la tabla periódica: Hg, número 80. Hg viene de hydrargyrum, plata líquida, y así son sus piezas: plata que parece recién fundida.' : project.slug === 'glow' && section.id === 'branding' ? getLocalizedProjectDescription(project, 'es') : undefined}
+									introText={project.slug === 'gea-artesania' && section.id === 'branding' ? 'El origen de Gea|Mi propia marca de pendientes de arcilla polimérica. Logotipo, fotografía de producto e Instagram: aquí aprendí a construir una marca desde cero.' : project.slug === 'mercurio' && section.id === 'branding' ? 'Una marca de joyería en plata fundida|Su logotipo nace del mercurio de la tabla periódica: Hg, número 80. Hg viene de hydrargyrum, plata líquida, y así son sus piezas: plata que parece recién fundida.' : project.slug === 'glow' && section.id === 'branding' && !story ? getLocalizedProjectDescription(project, 'es') : undefined}
 									insertBrandStatement={project.slug === 'g' && section.id === 'branding'}
 									containLastImage={project.slug === 'talleres-alonso' && section.id === 'branding'}
 								/>
@@ -295,6 +299,8 @@ const sections = project.services.map((service) => ({
 				</section>
 			))
 		}
+
+		{story && <ProjectStory story={story} locale="es" part="result" />}
 
 		<nav class={`${styles.projectNav} ${project.slug === 'talleres-alonso' ? styles.projectNavTalleres : ''}`} aria-label={content.navAria}>
 

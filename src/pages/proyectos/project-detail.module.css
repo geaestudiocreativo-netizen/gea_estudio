@@ -1175,3 +1175,25 @@
 		width: min(64vw, 260px);
 	}
 }
+
+/* Proyectos contados como historia: el nombre del área encabeza cada bloque de imágenes */
+.storyArea {
+	margin: 0 0 clamp(20px, 3vw, 40px);
+	text-align: center;
+	font-family: 'Satoshi', sans-serif;
+	font-size: 10.5px;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	color: #787836;
+}
+
+.storySection + .storySection {
+	margin-top: clamp(72px, 10vw, 150px);
+}
+
+/* En modo historia el botón de la web va dentro de su bloque, no flotando toda la página */
+.storySection .webVisitButton {
+	position: static;
+	margin: 28px auto 0;
+	width: fit-content;
+}

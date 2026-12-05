@@ -1,0 +1,110 @@
+---
+import type { ProjectStory } from '../../data/project-stories';
+import { storyLabels } from '../../data/project-stories';
+import type { Locale } from '../../i18n/site';
+
+interface Props {
+	story: ProjectStory;
+	locale: Locale;
+	part: 'intro' | 'result';
+}
+
+const { story, locale, part } = Astro.props as Props;
+const l = storyLabels[locale];
+---
+
+{part === 'intro' ? (
+	<div class="ps">
+		<ul class="ps__areas" role="list" aria-label={l.areas}>
+			{story.areas.map((a) => <li>{a}</li>)}
+		</ul>
+		<section class="ps__chapter">
+			<p class="ps__n">01 · {l.start}</p>
+			<p class="ps__body">{story.start}</p>
+		</section>
+		<section class="ps__chapter ps__chapter--idea">
+			<p class="ps__n">02 · {l.idea}</p>
+			<p class="ps__idea">{story.idea}</p>
+			<p class="ps__body">{story.ideaText}</p>
+		</section>
+		<p class="ps__n ps__n--making">03 · {l.making}</p>
+	</div>
+) : story.result ? (
+	<div class="ps ps--result">
+		<section class="ps__chapter">
+			<p class="ps__n">04 · {l.result}</p>
+			<p class="ps__body ps__body--big">{story.result}</p>
+		</section>
+	</div>
+) : null}
+
+<style>
+	.ps {
+		padding: 0 clamp(16px, 4vw, 64px);
+		text-align: center;
+		font-family: 'Satoshi', sans-serif;
+		color: #1a1816;
+	}
+	.ps__areas {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 6px 18px;
+		margin: clamp(28px, 4vw, 48px) auto clamp(56px, 8vw, 110px);
+		padding: 0;
+		list-style: none;
+		font-size: 10.5px;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: #787836;
+	}
+	.ps__areas li + li::before {
+		content: '·';
+		margin-right: 18px;
+		color: rgba(26, 24, 22, 0.35);
+	}
+	@media (max-width: 599px) {
+		.ps__areas { flex-direction: column; align-items: center; gap: 8px; }
+		.ps__areas li + li::before { content: none; }
+	}
+	.ps__chapter {
+		max-width: 64ch;
+		margin: 0 auto clamp(64px, 9vw, 130px);
+	}
+	.ps__n {
+		margin: 0 0 18px;
+		font-size: 10.5px;
+		font-weight: 500;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: rgba(26, 24, 22, 0.55);
+	}
+	.ps__n--making {
+		margin-bottom: clamp(40px, 6vw, 80px);
+	}
+	.ps__body {
+		margin: 0 auto;
+		max-width: 52ch;
+		font-size: clamp(15px, 1.35vw, 19px);
+		line-height: 1.5;
+	}
+	.ps__body--big {
+		font-size: clamp(17px, 1.7vw, 24px);
+		line-height: 1.4;
+	}
+	.ps__idea {
+		margin: 0 0 22px;
+		font-family: 'Panchang', sans-serif;
+		font-weight: 400;
+		font-size: clamp(28px, 5.6vw, 76px);
+		line-height: 1;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+	}
+	.ps--result {
+		padding-top: clamp(64px, 9vw, 130px);
+	}
+	.ps--result .ps__chapter {
+		margin-bottom: clamp(40px, 6vw, 90px);
+	}
+</style>
