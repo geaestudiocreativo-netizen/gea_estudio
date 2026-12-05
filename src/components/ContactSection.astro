@@ -20,15 +20,25 @@ const copy = {
 		namePh: 'tu nombre',
 		business: 'y mi negocio es',
 		businessPh: 'nombre o @instagram',
-		need: 'Me gustaría trabajar en',
-		services: ['Concepto e identidad', 'Fotografía y filmmaking', 'Web', 'Presentación y packaging', 'Espacio', 'Redes sociales', 'Todo el universo, me orientas'],
+		need: '¿Qué te gustaría hacer?',
+		services: [
+			'Lanzar un nuevo negocio',
+			'Transformar o renovar mi negocio',
+			'Desarrollar una identidad y personalidad propias',
+			'Mejorar la presentación de mis productos',
+			'Transformar mi espacio y la experiencia de mis clientes',
+			'Fotografía, vídeo y contenido',
+			'Web y presencia digital',
+			'No lo tengo claro, necesito orientación'
+		],
 		multi: 'una o varias',
-		budget: 'Presupuesto aproximado',
-		budgets: ['menos de 500 €', '500 – 1.000 €', '1.000 – 2.500 €', 'más de 2.500 €', 'Aún no lo sé'],
-		steps: ['Tú', 'Qué quieres transformar', 'Presupuesto', 'Tu negocio'],
+		// La Home española ya no pregunta presupuesto; estos campos solo los usa la versión inglesa
+		budget: '',
+		budgets: [] as string[],
+		steps: ['Tú', '¿Qué te gustaría hacer?', '', 'Tu proyecto'],
 		optional: 'opcional',
-		more: 'Te cuento un poco más:',
-		morePh: 'Cuéntame un poco de tu negocio: a qué te dedicas, qué te gustaría mejorar o conseguir y para cuándo lo necesitas…',
+		more: 'Tu proyecto',
+		morePh: 'Cuéntanos qué haces, qué te gustaría mejorar o qué tienes en mente. Nos encantará conocer tu proyecto',
 		sendWa: 'Enviar por WhatsApp',
 		sendMail: 'Enviar por email',
 		direct: 'O escríbeme directamente',
@@ -64,18 +74,43 @@ const copy = {
 		hint: 'WhatsApp or your email app will open with the message ready.'
 	}
 }[locale];
+
+// Solo Home española: datos de contacto para poder responder y envío principal por email
+const isEs = locale === 'es';
+const esForm = {
+	location: 'y está en',
+	locationPh: 'ciudad o localidad',
+	emailLine: 'Podéis escribirme a',
+	emailPh: 'tu email',
+	phoneLine: 'o llamarme al',
+	phonePh: 'tu teléfono',
+	send: 'Enviar consulta',
+	sendWa: 'O escríbenos por WhatsApp',
+	hint: 'Se abrirá tu programa de correo con la consulta ya escrita.',
+	hintFallback: 'Si no se abre, escríbenos a',
+	error: 'Escribe tu nombre y un email válido para que podamos responderte.',
+	emailKey: 'Email',
+	phoneKey: 'Teléfono'
+};
 ---
 
-<section id="contact" class="contact" aria-labelledby="contact-title" data-phone={PHONE_E164} data-email={EMAIL} data-subject={copy.subject}>
+<section id="contact" class:list={['contact', isEs && 'contact--es']} aria-labelledby="contact-title" data-phone={PHONE_E164} data-email={EMAIL} data-subject={copy.subject}>
 	<div class="contact__inner">
 		<h2 id="contact-title" class="contact__title">{copy.title}<br />{copy.titleRest} <em>{copy.titleItalic}</em></h2>
 
-		<form class="contact__form" novalidate>
+		<form class="contact__form" novalidate data-validate={isEs ? 'true' : undefined}>
 			<fieldset class="step">
 				<legend class="sr-only">{copy.steps[0]}</legend>
 				<div class="step__body contact__sentence">
 					<label class="contact__line"><span data-k="hello">{copy.hello}</span><input name="name" type="text" autocomplete="name" placeholder={copy.namePh} required /></label>
-					<label class="contact__line"><span data-k="business">{copy.business}</span><input name="business" type="text" placeholder={copy.businessPh} /></label>
+					<label class="contact__line"><span data-k="business">{copy.business}</span><input name="business" type="text" autocomplete="organization" placeholder={copy.businessPh} /></label>
+					{isEs && (
+						<>
+							<label class="contact__line"><span data-k="location">{esForm.location}</span><input name="location" type="text" autocomplete="address-level2" placeholder={esForm.locationPh} /></label>
+							<label class="contact__line contact__line--gap"><span>{esForm.emailLine}</span><input name="email" type="email" autocomplete="email" inputmode="email" placeholder={esForm.emailPh} required /></label>
+							<label class="contact__line"><span>{esForm.phoneLine}</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder={esForm.phonePh} /></label>
+						</>
+					)}
 				</div>
 			</fieldset>
 			<fieldset class="step">
@@ -86,6 +121,7 @@ const copy = {
 					))}
 				</div>
 			</fieldset>
+			{!isEs && (
 			<fieldset class="step">
 				<legend class="step__head"><span class="step__n">02</span><span class="step__t" data-k="budget">{copy.steps[2]}</span><span class="step__note">{copy.optional}</span></legend>
 				<div class="step__body contact__opts" role="radiogroup" aria-label={copy.budget}>
@@ -94,17 +130,27 @@ const copy = {
 					))}
 				</div>
 			</fieldset>
+			)}
 			<fieldset class="step">
-				<legend class="step__head"><span class="step__n">03</span><span class="step__t">{copy.steps[3]}</span><span class="step__note">{copy.optional}</span></legend>
+				<legend class="step__head"><span class="step__n">{isEs ? '02' : '03'}</span><span class="step__t">{copy.steps[3]}</span><span class="step__note">{copy.optional}</span></legend>
 				<div class="step__body contact__sentence">
-					<textarea name="message" rows="1" placeholder={copy.morePh} aria-label={copy.more}></textarea>
+					<textarea name="message" rows={isEs ? 2 : 1} placeholder={copy.morePh} aria-label={copy.more}></textarea>
 				</div>
 			</fieldset>
 
+			{isEs ? (
+			<div class="contact__actions contact__actions--es">
+				<p class="contact__error" role="alert" hidden data-contact-error>{esForm.error}</p>
+				<button type="submit" name="via" value="mail" class="contact__btn contact__btn--solid"><span>{esForm.send}</span><span class="contact__arrow" aria-hidden="true">→</span></button>
+				<p class="contact__hint">{esForm.hint} {esForm.hintFallback} <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
+				<button type="submit" name="via" value="wa" class="contact__btn contact__btn--link"><span>{esForm.sendWa}</span><span class="contact__arrow" aria-hidden="true">→</span></button>
+			</div>
+			) : (
 			<div class="contact__actions">
 				<button type="submit" name="via" value="wa" class="contact__btn contact__btn--solid"><span>{copy.sendWa}</span><span class="contact__arrow" aria-hidden="true">→</span></button>
 				<button type="submit" name="via" value="mail" class="contact__btn"><span>{copy.sendMail}</span><span class="contact__arrow" aria-hidden="true">→</span></button>
 			</div>
+			)}
 		</form>
 
 	</div>
@@ -120,19 +166,49 @@ const copy = {
 		const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 		const ta = form.querySelector('textarea');
 		ta?.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
+		const errorBox = section.querySelector<HTMLElement>('[data-contact-error]');
+		form.addEventListener('input', (event) => {
+			const target = event.target as HTMLElement | null;
+			if (target?.getAttribute('aria-invalid') === 'true') target.removeAttribute('aria-invalid');
+		});
 		form.addEventListener('submit', (event) => {
 			event.preventDefault();
 			const submitter = (event as SubmitEvent).submitter as HTMLButtonElement | null;
 			const data = new FormData(form);
 			const name = String(data.get('name') ?? '').trim();
 			const business = String(data.get('business') ?? '').trim();
+			const location = String(data.get('location') ?? '').trim();
+			const contactEmail = String(data.get('email') ?? '').trim();
+			const contactPhone = String(data.get('phone') ?? '').trim();
 			const services = data.getAll('services').map(String);
 			const budget = String(data.get('budget') ?? '');
 			const message = String(data.get('message') ?? '').trim();
 			const k = (key: string) => section.querySelector(`[data-k="${key}"]`)?.textContent?.trim() ?? '';
+
+			// Home española: por email hacen falta nombre y un email para poder responder
+			if (form.dataset.validate === 'true' && submitter?.value === 'mail') {
+				const nameInput = form.querySelector<HTMLInputElement>('input[name="name"]');
+				const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
+				const missing = !name ? nameInput : !contactEmail || !emailInput?.checkValidity() ? emailInput : null;
+				if (missing) {
+					if (errorBox) errorBox.hidden = false;
+					missing.setAttribute('aria-invalid', 'true');
+					missing.focus();
+					return;
+				}
+				if (errorBox) errorBox.hidden = true;
+				nameInput?.removeAttribute('aria-invalid');
+				emailInput?.removeAttribute('aria-invalid');
+			}
+
+			const contactLine = [contactEmail && `Email: ${contactEmail}`, contactPhone && `Teléfono: ${contactPhone}`].filter(Boolean).join(' · ');
+			const servicesLine = form.dataset.validate === 'true'
+				? `${k('need')} ${services.join(', ')}.`
+				: `${cap(k('need'))}: ${services.join(', ')}.`;
 			const lines = [
-				`${k('hello')} ${name || '…'}${business ? ` ${k('business')} ${business}` : ''}.`,
-				services.length ? `${cap(k('need'))}: ${services.join(', ')}.` : '',
+				`${k('hello')} ${name || '…'}${business ? ` ${k('business')} ${business}` : ''}${location ? `, ${k('location')} ${location}` : ''}.`,
+				contactLine,
+				services.length ? servicesLine : '',
 				budget ? `${k('budget')}: ${budget}.` : '',
 				message
 			].filter(Boolean);
@@ -176,7 +252,7 @@ const copy = {
 	.contact__line { display: flex; align-items: baseline; gap: 12px; font-size: clamp(14px, 1.15vw, 15px); font-weight: 300; }
 	.contact__line + .contact__line { margin-top: 10px; }
 	.contact__line span { white-space: nowrap; }
-	.contact__sentence input[type='text'], .contact__sentence textarea {
+	.contact__sentence input[type='text'], .contact__sentence input[type='email'], .contact__sentence input[type='tel'], .contact__sentence textarea {
 		flex: 1; min-width: 0; font: inherit; color: inherit; background: transparent;
 		border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 4px 0; outline: none;
 		background-image: linear-gradient(var(--accent), var(--accent)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0% 1px;
@@ -231,5 +307,40 @@ const copy = {
 	@media (min-width: 1280px) {
 		.contact__opts { flex-wrap: nowrap; }
 		.contact__opt span { padding-left: 10px; padding-right: 12px; white-space: nowrap; }
+	}
+
+	/* ---------- Home española: primera toma de contacto ---------- */
+	/* Más aire entre bloques y un pequeño respiro antes de los datos de contacto */
+	.contact--es .step { padding: 30px 0; }
+	.contact--es .step:first-of-type { padding-top: 0; }
+	.contact--es .contact__line { font-size: clamp(15px, 1.2vw, 16px); }
+	.contact--es .contact__line + .contact__line { margin-top: 14px; }
+	.contact--es .contact__line--gap { margin-top: 28px !important; }
+	.contact--es .contact__sentence input[aria-invalid='true'] { border-bottom-color: var(--accent); background-size: 100% 1px; }
+	/* Ocho opciones: siempre pueden pasar a la línea siguiente */
+	.contact--es .contact__opts { flex-wrap: wrap; gap: 10px 8px; }
+	.contact--es .contact__opt span { line-height: 1.25; }
+	/* Envío: botón principal a todo el ancho; WhatsApp como enlace secundario */
+	.contact--es .contact__actions--es { display: flex; flex-direction: column; align-items: stretch; gap: 0; margin-top: 16px; padding-top: 28px; }
+	.contact--es .contact__actions--es .contact__btn--solid { font-size: 12px; padding: 22px 24px; }
+	.contact__error { margin: 0 0 16px; font-family: 'Satoshi', sans-serif; font-size: 13px; color: var(--accent); }
+	.contact__hint { margin: 14px 0 0; font-family: 'Satoshi', sans-serif; font-size: 12px; line-height: 1.5; color: var(--mute); }
+	.contact__hint a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+	.contact__btn--link {
+		align-self: flex-start; justify-content: flex-start; gap: 10px;
+		margin: 28px 0 0 !important; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+		background: transparent; color: var(--mute);
+	}
+	.contact__btn--link:hover { background: transparent; color: var(--ink); border-bottom-color: var(--ink); }
+	@media (max-width: 700px) {
+		.contact--es .step { padding: 26px 0; }
+		.contact--es .contact__line + .contact__line { margin-top: 16px; }
+		.contact--es .contact__line--gap { margin-top: 30px !important; }
+		.contact--es .contact__sentence input[type='text'], .contact--es .contact__sentence input[type='email'], .contact--es .contact__sentence input[type='tel'] { padding: 8px 0; font-size: 16px; }
+		.contact--es .contact__sentence textarea { font-size: 16px; }
+		.contact--es .contact__opt span { padding: 11px 14px 11px 12px; }
+	}
+	@media (min-width: 1280px) {
+		.contact--es .contact__opts { flex-wrap: wrap; }
 	}
 </style>
