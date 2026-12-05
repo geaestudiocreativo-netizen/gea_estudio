@@ -729,7 +729,16 @@ const getServiceName = (serviceTitle: string) => {
 		color: #111111;
 	}
 
+	/* El encabezado sube casi hasta el borde superior de la sección (menos margen superior) */
+	.services-editorial.services-editorial--blocks {
+		padding-top: clamp(32px, 3vw, 44px);
+	}
+
 	@media (max-width: 900px) {
+		.services-editorial.services-editorial--blocks {
+			padding-top: 28px;
+		}
+
 		.services-editorial .services-editorial__heading--es {
 			margin-bottom: 12px;
 			font-size: 12px;
