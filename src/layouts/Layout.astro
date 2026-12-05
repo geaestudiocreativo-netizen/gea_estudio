@@ -2,20 +2,45 @@
 import '../styles/global.css';
 import SiteNav from '../components/SiteNav/SiteNav.astro';
 import Footer from '../components/Footer/Footer.astro';
-import { getLocaleFromPath } from '../i18n/site';
+import { getLanguageSwitchPath, getLocaleFromPath } from '../i18n/site';
+
+const SITE = 'https://geaestudiocreativo.com';
 
 interface Props {
 	title?: string;
 	description?: string;
+	image?: string;
 }
 
 const {
-	title = 'Gea Estudio | Diseño web, fotografía, redes sociales y branding',
-	description = 'Gea Estudio: todo lo visual de tu marca en un solo estudio. Diseño web, fotografía, vídeo, redes sociales y branding para negocios de toda España.'
+	title = 'Gea Estudio | Dirección creativa para negocios en Logroño, La Rioja',
+	description = 'Estudio de dirección creativa en Logroño. Transformamos negocios en universos creativos: concepto, identidad, producto, espacio, imagen y web.',
+	image = '/images/hero/hero_orquidea_v2.jpg'
 } = Astro.props as Props;
 
 const pathname = Astro.url.pathname;
 const locale = getLocaleFromPath(pathname);
+const cleanPath = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
+const esPath = getLanguageSwitchPath(cleanPath, 'es');
+const enPath = getLanguageSwitchPath(cleanPath, 'en');
+const canonical = `${SITE}${cleanPath}`;
+const abs = (path: string) => `${SITE}${path}`;
+const isHome = cleanPath === '/' || cleanPath === '/en';
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfessionalService',
+	name: 'Gea Estudio',
+	url: SITE,
+	image: `${SITE}${image}`,
+	description,
+	founder: { '@type': 'Person', name: 'Ángela Contreras', jobTitle: 'Directora creativa' },
+	address: { '@type': 'PostalAddress', addressLocality: 'Logroño', addressRegion: 'La Rioja', addressCountry: 'ES' },
+	areaServed: [
+		{ '@type': 'City', name: 'Logroño' },
+		{ '@type': 'AdministrativeArea', name: 'La Rioja' }
+	],
+	sameAs: ['https://www.instagram.com/gea.estudio__']
+};
 ---
 
 <!doctype html>
@@ -28,6 +53,20 @@ const locale = getLocaleFromPath(pathname);
 	 		content={description}
 		/>
 		<meta name="theme-color" content="#F2EFE9" />
+		<link rel="canonical" href={canonical} />
+		<link rel="alternate" hreflang="es" href={abs(esPath)} />
+		<link rel="alternate" hreflang="en" href={abs(enPath)} />
+		<link rel="alternate" hreflang="x-default" href={abs(esPath)} />
+		<link rel="sitemap" href="/sitemap.xml" />
+		<meta property="og:type" content="website" />
+		<meta property="og:site_name" content="Gea Estudio" />
+		<meta property="og:locale" content={locale === 'en' ? 'en_GB' : 'es_ES'} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:image" content={`${SITE}${image}`} />
+		<meta name="twitter:card" content="summary_large_image" />
+		{isHome && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon_io/favicon-32x32.png" />
 		<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon_io/favicon-16x16.png" />

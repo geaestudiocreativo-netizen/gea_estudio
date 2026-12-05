@@ -55,12 +55,12 @@ export const navLabels = {
 
 export const menuFooterCopy = {
 	es: {
-		statement: 'Creamos universos visuales para marcas.',
+		statement: 'Transformamos negocios en universos creativos.',
 		es: 'ES',
 		en: 'EN'
 	},
 	en: {
-		statement: 'Creating visual universes for brands.',
+		statement: 'We turn businesses into creative universes.',
 		es: 'ES',
 		en: 'EN'
 	}
