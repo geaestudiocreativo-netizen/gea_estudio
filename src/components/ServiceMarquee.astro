@@ -111,8 +111,9 @@ const films = [
 				const vh = window.innerHeight;
 				const top = statement.getBoundingClientRect().top;
 				// 0 cuando la frase asoma por abajo, 1 tras ~1,2 pantallas de scroll
-				// Sin vídeos (Home española) la sección es más corta: el texto termina de aparecer antes
-				const progress = clamp01((vh * 0.95 - top) / (vh * (films.length ? 1.2 : 0.75)));
+				// Sin vídeos (Home española) la sección ocupa una pantalla con el texto centrado:
+				// el texto termina de aparecer cuando la sección llena la pantalla
+				const progress = clamp01((vh * 0.95 - top) / (vh * (films.length ? 1.2 : 0.6)));
 				// La frase se anima sola; los vídeos dependen solo de su propia posición en pantalla
 				const step = 1 / (lines.length + 1);
 				items.forEach((item, i) => {
@@ -401,9 +402,21 @@ const films = [
 		margin-top: clamp(36px, 4.5vw, 64px);
 	}
 
+	/* Pantalla completa: al menos el alto visible del dispositivo, con el texto centrado en vertical.
+	   Si el contenido no cabe (pantallas muy bajas), la sección crece. */
+	.serviceMarquee.serviceMarquee--es {
+		/* De menos a más moderno: cada navegador usa la última unidad que entiende.
+		   100svh no cambia al ocultarse la barra del navegador al hacer scroll, así la sección no «salta». */
+		min-height: 100vh;
+		min-height: 100dvh;
+		min-height: 100svh;
+		align-items: center;
+		padding-block: clamp(72px, 12vh, 140px);
+	}
+
 	@media (max-width: 767px) {
 		.serviceMarquee.serviceMarquee--es {
-			padding-block: clamp(96px, 26vw, 128px);
+			padding-block: clamp(64px, 10svh, 112px);
 		}
 
 		.serviceMarquee.serviceMarquee--es .serviceMarquee__statement {
