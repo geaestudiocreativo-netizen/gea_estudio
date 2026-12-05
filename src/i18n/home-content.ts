@@ -99,7 +99,7 @@ export const aboutSectionContent = {
 		introSecondLine: 'fundadora y directora creativa de GEA.',
 		context:
 			'Vengo de la ingeniería y la tecnología, pero siempre he necesitado crear y dar forma a las ideas de una manera más libre.',
-		statement: 'GEA nace de esa mezcla entre lo técnico y lo creativo.',
+		statement: 'Gea nace de esa mezcla entre lo técnico y lo creativo.',
 		body:
 			'Empecé con mi propia marca, Gea Artesanía, y ahí aprendí que un negocio se recuerda cuando todas sus partes cuentan lo mismo.',
 		disciplines: 'Hoy creo y dirijo universos creativos para que otros negocios lo consigan.',
