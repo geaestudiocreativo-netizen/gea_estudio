@@ -166,6 +166,21 @@ const esForm = {
 		const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 		const ta = form.querySelector('textarea');
 		ta?.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
+		// Home española: el campo vacío se ajusta al alto del texto de ayuda para que no quede cortado
+		if (ta && form.dataset.validate === 'true') {
+			const fitToPlaceholder = () => {
+				if (ta.value) return;
+				ta.style.height = 'auto';
+				ta.value = ta.placeholder;
+				const height = ta.scrollHeight;
+				ta.value = '';
+				ta.style.height = height + 'px';
+			};
+			fitToPlaceholder();
+			ta.addEventListener('input', fitToPlaceholder);
+			window.addEventListener('resize', fitToPlaceholder);
+			if (document.fonts) document.fonts.ready.then(fitToPlaceholder);
+		}
 		const errorBox = section.querySelector<HTMLElement>('[data-contact-error]');
 		form.addEventListener('input', (event) => {
 			const target = event.target as HTMLElement | null;
