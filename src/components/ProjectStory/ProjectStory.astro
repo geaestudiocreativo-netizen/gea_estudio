@@ -15,30 +15,27 @@ const l = storyLabels[locale];
 
 {part === 'intro' ? (
 	<div class="ps">
-		<ul class="ps__areas" role="list" aria-label={l.areas}>
-			{story.areas.map((a) => <li>{a}</li>)}
-		</ul>
 		<section class="ps__ch">
-			<h2 class="ps__head"><span class="ps__n">01</span>{l.start}</h2>
+			<h2 class="ps__head"><span class="ps__n">[01]</span>{l.start}</h2>
 			<div class="ps__content">
 				<p class="ps__body">{story.start}</p>
 			</div>
 		</section>
 		<section class="ps__ch">
-			<h2 class="ps__head"><span class="ps__n">02</span>{l.idea}</h2>
+			<h2 class="ps__head"><span class="ps__n">[02]</span>{l.idea}</h2>
 			<div class="ps__content">
 				<p class="ps__idea">{story.idea}</p>
 				<p class="ps__body">{story.ideaText}</p>
 			</div>
 		</section>
 		<section class="ps__ch ps__ch--making">
-			<h2 class="ps__head"><span class="ps__n">03</span>{l.making}</h2>
+			<h2 class="ps__head"><span class="ps__n">[03]</span>{l.making}</h2>
 		</section>
 	</div>
 ) : story.result ? (
 	<div class="ps ps--result">
 		<section class="ps__ch">
-			<h2 class="ps__head"><span class="ps__n">04</span>{l.result}</h2>
+			<h2 class="ps__head"><span class="ps__n">[04]</span>{l.result}</h2>
 			<div class="ps__content">
 				<p class="ps__body ps__body--big">{story.result}</p>
 			</div>
@@ -49,6 +46,7 @@ const l = storyLabels[locale];
 <style>
 	.ps {
 		--gutter: clamp(16px, 4vw, 64px);
+		padding-top: clamp(56px, 8vw, 110px);
 		width: min(1180px, 100% - 2 * var(--gutter));
 		margin: 0 auto;
 		font-family: 'Satoshi', sans-serif;
@@ -71,7 +69,7 @@ const l = storyLabels[locale];
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 		gap: clamp(16px, 3vw, 48px);
-		padding-top: 14px;
+		padding-top: 20px;
 		margin-bottom: clamp(64px, 9vw, 120px);
 		border-top: 1px solid rgba(26, 24, 22, 0.14);
 	}
@@ -80,14 +78,21 @@ const l = storyLabels[locale];
 		border-top-color: #1a1816;
 	}
 	.ps__head {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
 		margin: 0;
-		font-size: 10.5px;
-		font-weight: 500;
-		letter-spacing: 0.2em;
+		font-family: 'Panchang', sans-serif;
+		font-size: clamp(18px, 1.9vw, 28px);
+		font-weight: 400;
+		line-height: 1.08;
+		letter-spacing: 0.03em;
 		text-transform: uppercase;
 	}
 	.ps__n {
-		margin-right: 14px;
+		font-family: 'Satoshi', sans-serif;
+		font-size: 12px;
+		letter-spacing: 0.08em;
 		color: #787836;
 	}
 	.ps__content {
@@ -111,7 +116,7 @@ const l = storyLabels[locale];
 		letter-spacing: 0.03em;
 		text-transform: uppercase;
 	}
-	.ps--result {
+	.ps.ps--result {
 		padding-top: clamp(64px, 9vw, 130px);
 	}
 	.ps--result .ps__ch {

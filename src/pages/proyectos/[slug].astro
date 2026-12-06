@@ -110,7 +110,7 @@ const story = projectStories[project.slug]?.es;
 					data-panel-id={section.id}
 					hidden={!story && index !== 0}
 				>
-					{story ? <h2 id={`section-${section.id}`} class={styles.storyArea}><span class={styles.storyAreaN}>3.{index + 1}</span><span>{sectionArea.es[section.id] ?? section.title}</span></h2> : <h2 id={`section-${section.id}`} class={styles.sectionTitle}>{section.title}</h2>}
+					{story ? <h2 id={`section-${section.id}`} class={styles.storyArea}><span class={styles.storyAreaN}>[3.{index + 1}]</span><span>{sectionArea.es[section.id] ?? section.title}</span></h2> : <h2 id={`section-${section.id}`} class={styles.sectionTitle}>{section.title}</h2>}
 					{
 						(project.slug === 'g' || project.slug === 'glow') && section.isWeb ? (
 							<div class={styles.gWeb}>
