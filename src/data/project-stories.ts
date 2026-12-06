@@ -86,18 +86,19 @@ export const projectStories: Record<string, StoryCopy> = {
 	glow: {
 		es: {
 			areas: ['Identidad y personalidad', 'Imagen y contenido', 'Presencia digital'],
-			start: 'Una tienda de peluquería y cosmética profesional que aún no existía: sin nombre visual, sin imagen y sin web.',
-			idea: 'Brilla, sin miedo.',
+			start: 'Una tienda de productos profesionales de peluquería y cosmética a punto de abrir en Collado Villalba. Tenía nombre, pero ni imagen ni encargo: nadie sabía todavía cómo quería verse.',
+			idea: 'Dos 2, una W.',
 			ideaLines: 'Brilla,\nsin\n*miedo*.',
 			color: '#A9B5B0',
+			result: 'GLOW22 abrió a finales de noviembre de 2026 con su marca en las tarjetas y en glow22.es.',
 			display: 'GLOW22',
 			meta: '(2026) Tienda de peluquería y cosmética',
-			bigWords: ['brilla,', 'sin miedo.'],
+			bigWords: ['dos 2,', 'una w.'],
 			chapters: [
 				{
 					word: 'identidad',
 					side: 'left',
-					note: 'Logotipo, tarjetas y versiones de color.',
+					note: 'Logotipo con versiones para fondo claro y oscuro, y tarjetas de visita.',
 					items: [
 						{ src: '/images/projects/04-glow/branding/glow-logo-recorte.png', kind: 'logo', col: '3 / 11', row: 1, alt: 'Logotipo de GLOW22' },
 						{ src: '/images/projects/04-glow/branding/glow-tarjetas-verde.jpg', col: '1 / 9', row: 2, alt: 'Tarjetas de visita de GLOW22 sobre fondo verde' },
@@ -139,22 +140,23 @@ export const projectStories: Record<string, StoryCopy> = {
 			smallCaption: 'La W nace de dos 2',
 			webUrl: 'https://www.glow22.es',
 			ideaText:
-				'Una firma geométrica en la que la W nace de dos 2, el 22 de su nombre. A partir de ella, una imagen luminosa y cercana que se repite en cada pieza, de la tarjeta a la web.'
+				'Sin briefing, buscamos algo propio en lo que ya había. El 22 era el número favorito del dueño: en vez de esconderlo, lo convertimos en la firma. La W se construye con dos 2, y un detalle personal hace la marca reconocible.'
 		},
 		en: {
 			areas: ['Identity and personality', 'Imagery and content', 'Digital presence'],
-			start: 'A professional hair and beauty shop that did not exist yet: no visual identity, no imagery and no website.',
-			idea: 'Shine, fearlessly.',
+			start: 'A shop for professional hair and beauty products about to open in Collado Villalba, near Madrid. It had a name, but no image and no brief: nobody knew yet how it wanted to look.',
+			idea: 'Two 2s, one W.',
 			ideaLines: 'Shine,\nwithout\n*fear*.',
 			color: '#A9B5B0',
+			result: 'GLOW22 opened at the end of November 2026 with its brand on its business cards and at glow22.es.',
 			display: 'GLOW22',
 			meta: '(2026) Hair and beauty shop',
-			bigWords: ['shine,', 'fearlessly.'],
+			bigWords: ['two 2s,', 'one w.'],
 			chapters: [
 				{
 					word: 'identity',
 					side: 'left',
-					note: 'Logo, business cards and colour versions.',
+					note: 'Logo with versions for light and dark backgrounds, and business cards.',
 					items: [
 						{ src: '/images/projects/04-glow/branding/glow-logo-recorte.png', kind: 'logo', col: '3 / 11', row: 1, alt: 'Logotipo de GLOW22' },
 						{ src: '/images/projects/04-glow/branding/glow-tarjetas-verde.jpg', col: '1 / 9', row: 2, alt: 'GLOW22 business cards on a green background' },
@@ -196,7 +198,7 @@ export const projectStories: Record<string, StoryCopy> = {
 			smallCaption: 'The W is born from two 2s',
 			webUrl: 'https://www.glow22.es',
 			ideaText:
-				'A geometric signature in which the W is born from two 2s, the 22 in its name. From there, a bright, approachable look carried through every piece, from the business card to the website.'
+				'With no brief, we looked for something of its own in what was already there. 22 was the owner\'s favourite number: instead of hiding it, we made it the signature. The W is built from two 2s, and a personal detail makes the brand recognisable.'
 		}
 	}
 };
