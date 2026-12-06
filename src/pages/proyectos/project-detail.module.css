@@ -1176,14 +1176,26 @@
 	}
 }
 
-/* Proyectos contados como historia: el nombre del área encabeza cada bloque de imágenes */
+/* Proyectos contados como historia: cada bloque de imágenes abre con su número y su área */
 .storyArea {
-	margin: 0 0 clamp(20px, 3vw, 40px);
-	text-align: center;
+	display: flex;
+	gap: 14px;
+	width: min(1180px, 100vw - 2 * clamp(16px, 4vw, 64px));
+	position: relative;
+	left: 50%;
+	transform: translateX(-50%);
+	margin: 0 0 clamp(32px, 4vw, 56px);
+	padding-top: 14px;
+	border-top: 1px solid rgba(26, 24, 22, 0.14);
 	font-family: 'Satoshi', sans-serif;
 	font-size: 10.5px;
+	font-weight: 500;
 	letter-spacing: 0.2em;
 	text-transform: uppercase;
+	color: #1a1816;
+}
+
+.storyAreaN {
 	color: #787836;
 }
 

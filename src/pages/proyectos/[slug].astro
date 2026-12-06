@@ -110,7 +110,7 @@ const story = projectStories[project.slug]?.es;
 					data-panel-id={section.id}
 					hidden={!story && index !== 0}
 				>
-					{story ? <h2 id={`section-${section.id}`} class={styles.storyArea}>{sectionArea.es[section.id] ?? section.title}</h2> : <h2 id={`section-${section.id}`} class={styles.sectionTitle}>{section.title}</h2>}
+					{story ? <h2 id={`section-${section.id}`} class={styles.storyArea}><span class={styles.storyAreaN}>3.{index + 1}</span><span>{sectionArea.es[section.id] ?? section.title}</span></h2> : <h2 id={`section-${section.id}`} class={styles.sectionTitle}>{section.title}</h2>}
 					{
 						(project.slug === 'g' || project.slug === 'glow') && section.isWeb ? (
 							<div class={styles.gWeb}>
@@ -281,6 +281,7 @@ const story = projectStories[project.slug]?.es;
 									bagImages={[]}
 									introLogo={project.slug === 'glow' && section.id === 'branding' ? '/images/projects/04-glow/branding/glow-logo-recorte.png' : undefined}
 									introText={project.slug === 'gea-artesania' && section.id === 'branding' ? 'El origen de Gea|Mi propia marca de pendientes de arcilla polimérica. Logotipo, fotografía de producto e Instagram: aquí aprendí a construir una marca desde cero.' : project.slug === 'mercurio' && section.id === 'branding' ? 'Una marca de joyería en plata fundida|Su logotipo nace del mercurio de la tabla periódica: Hg, número 80. Hg viene de hydrargyrum, plata líquida, y así son sus piezas: plata que parece recién fundida.' : project.slug === 'glow' && section.id === 'branding' && !story ? getLocalizedProjectDescription(project, 'es') : undefined}
+									hideStatement={!!story}
 									insertBrandStatement={project.slug === 'g' && section.id === 'branding'}
 									containLastImage={project.slug === 'talleres-alonso' && section.id === 'branding'}
 								/>

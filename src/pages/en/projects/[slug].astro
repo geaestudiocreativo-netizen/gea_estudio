@@ -111,7 +111,7 @@ const story = projectStories[project.slug]?.en;
 					data-panel-id={section.id}
 					hidden={!story && index !== 0}
 				>
-					{story ? <h2 id={`section-${section.id}`} class={styles.storyArea}>{sectionArea.en[section.id] ?? section.title}</h2> : <h2 id={`section-${section.id}`} class={styles.sectionTitle}>{section.title}</h2>}
+					{story ? <h2 id={`section-${section.id}`} class={styles.storyArea}><span class={styles.storyAreaN}>3.{index + 1}</span><span>{sectionArea.en[section.id] ?? section.title}</span></h2> : <h2 id={`section-${section.id}`} class={styles.sectionTitle}>{section.title}</h2>}
 					{
 						(project.slug === 'g' || project.slug === 'glow') && section.isWeb ? (
 							<div class={styles.gWeb}>
@@ -272,7 +272,8 @@ const story = projectStories[project.slug]?.en;
 									bagImages={[]}
 									introLogo={project.slug === 'glow' && section.id === 'branding' ? '/images/projects/04-glow/branding/glow-logo-recorte.png' : undefined}
 									introText={project.slug === 'gea-artesania' && section.id === 'branding' ? 'Where Gea began|My own polymer-clay earring brand. Logo, product photography and Instagram: this is where I learned to build a brand from scratch.' : project.slug === 'mercurio' && section.id === 'branding' ? 'A molten-silver jewellery brand|Its logo comes from mercury in the periodic table: Hg, number 80. Hg stands for hydrargyrum, liquid silver, and so are its pieces: silver that looks freshly melted.' : project.slug === 'glow' && section.id === 'branding' && !story ? getLocalizedProjectDescription(project, 'en') : undefined}
-											insertBrandStatement={project.slug === 'g' && section.id === 'branding'}
+											hideStatement={!!story}
+									insertBrandStatement={project.slug === 'g' && section.id === 'branding'}
 											containLastImage={project.slug === 'talleres-alonso' && section.id === 'branding'}
 											singleColumn={section.isSocialMedia}
 											stackMobile={project.slug === 'gea-artesania' && section.id === 'branding'}

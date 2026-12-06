@@ -18,30 +18,39 @@ const l = storyLabels[locale];
 		<ul class="ps__areas" role="list" aria-label={l.areas}>
 			{story.areas.map((a) => <li>{a}</li>)}
 		</ul>
-		<section class="ps__chapter">
-			<p class="ps__n">01 · {l.start}</p>
-			<p class="ps__body">{story.start}</p>
+		<section class="ps__ch">
+			<h2 class="ps__head"><span class="ps__n">01</span>{l.start}</h2>
+			<div class="ps__content">
+				<p class="ps__body">{story.start}</p>
+			</div>
 		</section>
-		<section class="ps__chapter ps__chapter--idea">
-			<p class="ps__n">02 · {l.idea}</p>
-			<p class="ps__idea">{story.idea}</p>
-			<p class="ps__body">{story.ideaText}</p>
+		<section class="ps__ch">
+			<h2 class="ps__head"><span class="ps__n">02</span>{l.idea}</h2>
+			<div class="ps__content">
+				<p class="ps__idea">{story.idea}</p>
+				<p class="ps__body">{story.ideaText}</p>
+			</div>
 		</section>
-		<p class="ps__n ps__n--making">03 · {l.making}</p>
+		<section class="ps__ch ps__ch--making">
+			<h2 class="ps__head"><span class="ps__n">03</span>{l.making}</h2>
+		</section>
 	</div>
 ) : story.result ? (
 	<div class="ps ps--result">
-		<section class="ps__chapter">
-			<p class="ps__n">04 · {l.result}</p>
-			<p class="ps__body ps__body--big">{story.result}</p>
+		<section class="ps__ch">
+			<h2 class="ps__head"><span class="ps__n">04</span>{l.result}</h2>
+			<div class="ps__content">
+				<p class="ps__body ps__body--big">{story.result}</p>
+			</div>
 		</section>
 	</div>
 ) : null}
 
 <style>
 	.ps {
-		padding: 0 clamp(16px, 4vw, 64px);
-		text-align: center;
+		--gutter: clamp(16px, 4vw, 64px);
+		width: min(1180px, 100% - 2 * var(--gutter));
+		margin: 0 auto;
 		font-family: 'Satoshi', sans-serif;
 		color: #1a1816;
 	}
@@ -49,8 +58,8 @@ const l = storyLabels[locale];
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 6px 18px;
-		margin: clamp(28px, 4vw, 48px) auto clamp(56px, 8vw, 110px);
+		gap: 8px 22px;
+		margin: clamp(28px, 4vw, 48px) 0 clamp(56px, 8vw, 110px);
 		padding: 0;
 		list-style: none;
 		font-size: 10.5px;
@@ -58,45 +67,46 @@ const l = storyLabels[locale];
 		text-transform: uppercase;
 		color: #787836;
 	}
-	.ps__areas li + li::before {
-		content: '·';
-		margin-right: 18px;
-		color: rgba(26, 24, 22, 0.35);
+	.ps__ch {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		gap: clamp(16px, 3vw, 48px);
+		padding-top: 14px;
+		margin-bottom: clamp(64px, 9vw, 120px);
+		border-top: 1px solid rgba(26, 24, 22, 0.14);
 	}
-	@media (max-width: 599px) {
-		.ps__areas { flex-direction: column; align-items: center; gap: 8px; }
-		.ps__areas li + li::before { content: none; }
+	.ps__ch--making {
+		margin-bottom: clamp(20px, 3vw, 36px);
+		border-top-color: #1a1816;
 	}
-	.ps__chapter {
-		max-width: 64ch;
-		margin: 0 auto clamp(64px, 9vw, 130px);
-	}
-	.ps__n {
-		margin: 0 0 18px;
+	.ps__head {
+		margin: 0;
 		font-size: 10.5px;
 		font-weight: 500;
 		letter-spacing: 0.2em;
 		text-transform: uppercase;
-		color: rgba(26, 24, 22, 0.55);
 	}
-	.ps__n--making {
-		margin-bottom: clamp(40px, 6vw, 80px);
+	.ps__n {
+		margin-right: 14px;
+		color: #787836;
+	}
+	.ps__content {
+		max-width: 56ch;
 	}
 	.ps__body {
-		margin: 0 auto;
-		max-width: 52ch;
-		font-size: clamp(15px, 1.35vw, 19px);
-		line-height: 1.5;
+		margin: 0;
+		font-size: clamp(16px, 1.45vw, 21px);
+		line-height: 1.45;
 	}
 	.ps__body--big {
-		font-size: clamp(17px, 1.7vw, 24px);
-		line-height: 1.4;
+		font-size: clamp(18px, 1.8vw, 26px);
+		line-height: 1.35;
 	}
 	.ps__idea {
 		margin: 0 0 22px;
 		font-family: 'Panchang', sans-serif;
 		font-weight: 400;
-		font-size: clamp(28px, 5.6vw, 76px);
+		font-size: clamp(28px, 4.6vw, 64px);
 		line-height: 1;
 		letter-spacing: 0.03em;
 		text-transform: uppercase;
@@ -104,7 +114,11 @@ const l = storyLabels[locale];
 	.ps--result {
 		padding-top: clamp(64px, 9vw, 130px);
 	}
-	.ps--result .ps__chapter {
+	.ps--result .ps__ch {
 		margin-bottom: clamp(40px, 6vw, 90px);
+	}
+	@media (max-width: 767px) {
+		.ps__ch { grid-template-columns: 1fr; gap: 18px; }
+		.ps__areas { flex-direction: column; align-items: center; }
 	}
 </style>

@@ -15,6 +15,7 @@ interface Props {
 	naturalTail?: boolean;
 	leadRow?: boolean;
 	insertBrandStatement?: boolean;
+	hideStatement?: boolean;
 	containLastImage?: boolean;
 	singleColumn?: boolean;
 	stackMobile?: boolean;
@@ -42,6 +43,7 @@ const {
 	naturalTail = false,
 	leadRow = false,
 	insertBrandStatement = false,
+	hideStatement = false,
 	containLastImage = false,
 	singleColumn = false,
 	stackMobile = false,
@@ -91,7 +93,7 @@ const caption = (src: string | undefined, _position?: number) => {
 	const number = captionNumbers.get(src);
 	return text && number ? `${String(number).padStart(2, '0')} — ${text}` : undefined;
 };
-const statement = layout === 'editorial' ? getGalleryStatement(images[0], locale) ?? (insertBrandStatement ? content.brandStatement : undefined) : undefined;
+const statement = hideStatement ? undefined : layout === 'editorial' ? getGalleryStatement(images[0], locale) ?? (insertBrandStatement ? content.brandStatement : undefined) : undefined;
 // Fotografía tipo Pinterest: cada foto con un formato distinto según un patrón fijo
 // Frase: "\n" = salto de línea, *palabra* = cursiva
 const statementHtml = statement
