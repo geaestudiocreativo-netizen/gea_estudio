@@ -2,6 +2,7 @@
 import type { ProjectStory } from '../../data/project-stories';
 import { storyLabels } from '../../data/project-stories';
 import type { Locale } from '../../i18n/site';
+import ResponsiveImage from '../ResponsiveImage.astro';
 
 interface Props {
 	story: ProjectStory;
@@ -12,135 +13,309 @@ interface Props {
 const { story, locale, part } = Astro.props as Props;
 const l = storyLabels[locale];
 const escape = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const ideaHtml = (story.ideaLines ?? story.idea)
-	.split('\n')
-	.map((line) => `<span>${escape(line).replace(/\*(.+?)\*/g, '<em>$1</em>')}</span>`)
-	.join('');
+const toLines = (text: string) =>
+	text
+		.split('\n')
+		.map((line) => `<span>${escape(line).replace(/\*(.+?)\*/g, '<em>$1</em>')}</span>`)
+		.join('');
+const wordsHtml = story.words ? toLines(story.words) : '';
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
 {part === 'intro' ? (
 	<div class="ps">
-		<section class="ps__start">
-			<h2 class="ps__head"><span class="ps__n">[01]</span>{l.start}</h2>
-			<p class="ps__body">{story.start}</p>
+		{/* Pantalla 1: foto grande que cambia sola + título, foto pequeña y explicación */}
+		<section class="ps__split">
+			<div class="ps__slides" data-ps-slides>
+				{(story.slides ?? []).map((src, i) => (
+					<figure class:list={['ps__slide', i === 0 && 'is-active']} data-ps-slide>
+						<ResponsiveImage src={src} alt="" loading={i === 0 ? 'eager' : 'lazy'} sizes="(max-width: 767px) 100vw, 50vw" widths={[640, 960, 1280, 1600]} />
+					</figure>
+				))}
+				<div class="ps__dots">
+					{(story.slides ?? []).map((src, i) => (
+						<button type="button" class:list={['ps__dot', i === 0 && 'is-active']} data-ps-dot={i} aria-label={`${i + 1}`}>
+							<ResponsiveImage src={src} alt="" sizes="60px" widths={[120]} />
+						</button>
+					))}
+				</div>
+			</div>
+			<div class="ps__side">
+				<h2 class="ps__title">{story.idea}</h2>
+				{story.smallImage && (
+					<figure class="ps__small">
+						<ResponsiveImage src={story.smallImage} alt={story.smallAlt ?? ''} sizes="(max-width: 767px) 40vw, 14vw" widths={[240, 360, 520]} />
+						{story.smallCaption && <figcaption>{story.smallCaption}</figcaption>}
+					</figure>
+				)}
+				<p class="ps__side-text">{story.ideaText}</p>
+			</div>
 		</section>
 
-		<section class="ps__idea" style={`--ps-color: ${story.color ?? '#1a1816'}`}>
-			<h2 class="ps__head ps__head--light"><span class="ps__n">[02]</span>{l.idea}</h2>
-			<p class="ps__idea-lines" set:html={ideaHtml} aria-label={story.idea} />
-			<p class="ps__idea-text">{story.ideaText}</p>
+		{/* Pantalla 2: miniaturas numeradas, palabras escalonadas, punto de partida y el nombre enorme abajo */}
+		<section class="ps__open">
+			{story.thumbs && (
+				<div class="ps__thumbs">
+					{story.thumbs.map((src, i) => (
+						<figure class={`ps__thumb ps__thumb--${i + 1}`}>
+							<ResponsiveImage src={src} alt="" sizes="(max-width: 767px) 33vw, 16vw" widths={[240, 360, 520]} />
+							<figcaption>{pad(i + 1)}</figcaption>
+						</figure>
+					))}
+				</div>
+			)}
+
+			<div class="ps__middle">
+				{wordsHtml && <p class="ps__words" set:html={wordsHtml} />}
+				<div class="ps__start">
+					<p class="ps__label">[01] {l.start}</p>
+					<p class="ps__text">{story.start}</p>
+				</div>
+			</div>
+
+			<div class="ps__bottom">
+				<div class="ps__meta">
+					<span>{story.meta}</span>
+					{story.webUrl && <a href={story.webUrl} target="_blank" rel="noreferrer">{l.web}</a>}
+				</div>
+				<h1 class="ps__display">{story.display}</h1>
+			</div>
 		</section>
 
-		<h2 class="ps__head ps__head--making"><span class="ps__n">[03]</span>{l.making}</h2>
+		<p class="ps__label ps__making">[03] {l.making}</p>
+
+		<script>
+			document.querySelectorAll<HTMLElement>('[data-ps-slides]').forEach((root) => {
+				const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-ps-slide]'));
+				const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ps-dot]'));
+				if (slides.length < 2) return;
+				let current = 0;
+				let timer: number | undefined;
+				const show = (n: number) => {
+					current = (n + slides.length) % slides.length;
+					slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
+					dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+				};
+				const start = () => {
+					window.clearInterval(timer);
+					if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+					timer = window.setInterval(() => show(current + 1), 4000);
+				};
+				dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
+				start();
+			});
+
+			// El nombre grande ocupa siempre todo el ancho, cargue la fuente que cargue.
+			const fitDisplay = () => {
+				document.querySelectorAll<HTMLElement>('.ps__display').forEach((el) => {
+					const box = el.parentElement;
+					if (!box) return;
+					el.style.fontSize = '100px';
+					const ratio = box.clientWidth / el.scrollWidth;
+					el.style.fontSize = `${Math.floor(100 * ratio * 0.995)}px`;
+				});
+			};
+			fitDisplay();
+			document.fonts?.ready.then(fitDisplay);
+			window.addEventListener('resize', fitDisplay);
+		</script>
 	</div>
 ) : story.result ? (
 	<div class="ps ps--result">
-		<section class="ps__start">
-			<h2 class="ps__head"><span class="ps__n">[04]</span>{l.result}</h2>
-			<p class="ps__body">{story.result}</p>
-		</section>
+		<div class="ps__start ps__start--result">
+			<p class="ps__label">[04] {l.result}</p>
+			<p class="ps__text">{story.result}</p>
+		</div>
 	</div>
 ) : null}
 
 <style>
 	.ps {
-		--gutter: clamp(16px, 4vw, 64px);
+		--gutter: clamp(16px, 2.4vw, 40px);
+		--ink: #1a1816;
+		--mute: #6b655e;
 		font-family: 'Satoshi', sans-serif;
-		color: #1a1816;
+		color: var(--ink);
 	}
 
-	/* [01] y [04]: título a la izquierda, texto corto a la derecha, sin líneas */
-	.ps__start {
-		display: grid;
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-		column-gap: clamp(16px, 2vw, 32px);
-		align-items: start;
-		width: min(1280px, 100% - 2 * var(--gutter));
-		margin: 0 auto;
-		padding: clamp(72px, 11vw, 170px) 0;
-	}
-	.ps__start .ps__head { grid-column: 2 / 6; }
-	.ps__start .ps__body { grid-column: 7 / 12; }
-
-	.ps__head {
-		display: flex;
-		flex-direction: column;
-		gap: 12px;
+	.ps__label,
+	.ps__meta,
+	.ps__caption,
+	.ps__thumb figcaption,
+	.ps__small figcaption {
 		margin: 0;
-		font-family: 'Panchang', sans-serif;
-		font-size: clamp(17px, 1.6vw, 24px);
-		font-weight: 400;
-		line-height: 1.1;
-		letter-spacing: 0.04em;
+		font-size: 11px;
+		font-weight: 500;
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
 	}
-	.ps__n {
-		font-family: 'Satoshi', sans-serif;
-		font-size: 11.5px;
-		letter-spacing: 0.1em;
-		color: #787836;
-	}
-	.ps__body {
-		margin: 0;
-		max-width: 42ch;
-		font-size: clamp(15px, 1.3vw, 19px);
-		line-height: 1.55;
-		color: #6b655e;
+
+	.ps__text {
+		margin: 12px 0 0;
+		max-width: 36ch;
+		font-size: clamp(14px, 1.15vw, 17px);
+		line-height: 1.5;
+		color: var(--mute);
 	}
 
-	/* [02] La idea: panel a todo el ancho con el color de la marca y la frase en Bodoni escalonada */
-	.ps__idea {
+	/* Pantalla 1 */
+	.ps__open {
+		margin-top: clamp(96px, 12vw, 180px);
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto 1fr auto;
+		min-height: calc(100svh - 70px);
+		padding: clamp(20px, 3vw, 40px) var(--gutter) 0;
+		box-sizing: border-box;
+	}
+	.ps__thumbs {
+		display: flex;
+		align-items: flex-start;
+		gap: 6px;
+	}
+	.ps__thumb { margin: 0; }
+	.ps__thumb :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+	.ps__thumb--1 { width: clamp(84px, 9vw, 150px); aspect-ratio: 3 / 4; }
+	.ps__thumb--2 { width: clamp(120px, 13vw, 220px); aspect-ratio: 4 / 3.4; }
+	.ps__thumb--3 { width: clamp(70px, 7vw, 120px); aspect-ratio: 2 / 3; }
+	.ps__thumb figcaption { margin-top: 6px; color: var(--mute); }
+
+	.ps__middle {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: 16px;
+		align-items: center;
+		padding: clamp(48px, 7vw, 100px) 0;
+	}
+	.ps__words {
+		grid-column: 1 / 7;
+		display: grid;
+		margin: 0;
+		font-family: 'Bodoni Moda', serif;
+		font-size: clamp(34px, 4.2vw, 64px);
+		line-height: 1.02;
+		letter-spacing: -0.01em;
+	}
+	.ps__words :global(span:nth-child(even)) { padding-left: 1.1em; }
+	.ps__words :global(em) { font-style: italic; }
+	.ps__start { grid-column: 8 / 12; }
+
+	.ps__bottom { min-width: 0; overflow: hidden; padding-bottom: clamp(8px, 1vw, 16px); }
+	.ps__meta {
+		display: flex;
+		justify-content: space-between;
+		gap: 16px;
+		padding-bottom: 6px;
+	}
+	.ps__meta a { color: inherit; text-underline-offset: 3px; }
+	.ps__display {
+		margin: 0;
+		font-family: 'Panchang', sans-serif;
+		font-weight: 800;
+		font-size: 15.4vw;
+		line-height: 0.82;
+		letter-spacing: -0.02em;
+		white-space: nowrap;
+		width: fit-content;
+	}
+
+	/* Pantalla 1: pantalla partida */
+	.ps__split {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		min-height: calc(100svh - 70px);
+	}
+	.ps__slides {
 		position: relative;
+		overflow: hidden;
+		background: #e8e3db;
+	}
+	.ps__slide {
+		position: absolute;
+		inset: 0;
+		margin: 0;
+		opacity: 0;
+		transition: opacity 0.9s ease;
+	}
+	.ps__slide.is-active { opacity: 1; }
+	.ps__slide :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+	.ps__dots {
+		position: absolute;
+		left: 50%;
+		bottom: clamp(16px, 2.4vw, 32px);
+		transform: translateX(-50%);
+		display: flex;
+		gap: 8px;
+		z-index: 2;
+	}
+	.ps__dot {
+		width: clamp(38px, 3.4vw, 52px);
+		aspect-ratio: 4 / 5;
+		padding: 3px;
+		border: 0;
+		background: rgba(251, 248, 242, 0.55);
+		cursor: pointer;
+		transition: background 0.3s ease, transform 0.3s ease;
+	}
+	.ps__dot.is-active { background: #fbf8f2; transform: translateY(-4px); }
+	.ps__dot :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+	.ps__side {
 		display: grid;
 		grid-template-rows: auto 1fr auto;
-		min-height: min(100svh, 980px);
-		padding: clamp(28px, 4vw, 56px) var(--gutter);
-		box-sizing: border-box;
-		background: var(--ps-color);
-		color: #fbf8f2;
+		justify-items: center;
+		align-items: center;
+		gap: clamp(28px, 4vw, 56px);
+		padding: clamp(48px, 6vw, 96px) clamp(24px, 4vw, 72px) clamp(40px, 5vw, 72px);
+		background: #fbf8f2;
+		text-align: center;
 	}
-	.ps__head--light .ps__n { color: rgba(251, 248, 242, 0.85); }
-	.ps__head--light { color: #fbf8f2; font-size: clamp(13px, 1.1vw, 16px); }
-	.ps__idea-lines {
-		display: grid;
-		align-self: center;
-		justify-self: center;
-		width: fit-content;
-		margin: clamp(40px, 6vw, 80px) 0;
+	.ps__title {
+		margin: 0;
 		font-family: 'Bodoni Moda', serif;
 		font-weight: 400;
-		font-size: clamp(84px, 13vw, 200px);
-		line-height: 0.92;
-		letter-spacing: -0.03em;
-		white-space: nowrap;
+		font-size: clamp(40px, 4.6vw, 72px);
+		line-height: 1;
+		letter-spacing: -0.01em;
 	}
-	.ps__idea-lines :global(span:nth-child(2)) { padding-left: 1.4em; }
-	.ps__idea-lines :global(span:nth-child(3)) { justify-self: end; }
-	.ps__idea-lines :global(em) { font-style: italic; }
-	.ps__idea-text {
-		justify-self: end;
-		max-width: 38ch;
+	.ps__small {
+		position: relative;
 		margin: 0;
-		font-size: clamp(13px, 1.1vw, 16px);
-		line-height: 1.55;
-		color: rgba(26, 24, 22, 0.78);
+		width: clamp(130px, 13vw, 210px);
+	}
+	.ps__small :global(img) { display: block; width: 100%; height: auto; }
+	.ps__small figcaption {
+		position: absolute;
+		left: -10px;
+		bottom: 0;
+		transform: rotate(-90deg) translateX(0);
+		transform-origin: left bottom;
+		white-space: nowrap;
+		font-size: 9.5px;
+	}
+	.ps__side-text {
+		margin: 0;
+		max-width: 34ch;
+		font-size: 13px;
+		line-height: 1.5;
 	}
 
-	/* [03]: solo el título, las imágenes cuentan el resto */
-	.ps__head--making {
-		width: min(1280px, 100% - 2 * var(--gutter));
-		margin: clamp(80px, 12vw, 180px) auto clamp(40px, 6vw, 80px);
-		align-items: center;
+	.ps__making {
+		margin: clamp(120px, 16vw, 240px) 0 clamp(40px, 6vw, 80px);
 		text-align: center;
 	}
 
-	.ps--result .ps__start { padding-bottom: clamp(56px, 8vw, 120px); }
+	.ps--result { padding: clamp(80px, 11vw, 160px) var(--gutter) clamp(40px, 6vw, 80px); }
+	.ps__start--result { max-width: 520px; margin-left: auto; margin-right: 8%; }
 
 	@media (max-width: 767px) {
-		.ps__start .ps__head,
-		.ps__start .ps__body { grid-column: 1 / -1; }
-		.ps__start .ps__head { margin-bottom: 20px; }
-		.ps__idea { min-height: 80svh; }
-		.ps__idea-text { justify-self: start; }
+		.ps__open { min-height: calc(100svh - 110px); }
+		.ps__middle { row-gap: 40px; }
+		.ps__words { grid-column: 1 / -1; font-size: 44px; }
+		.ps__start { grid-column: 1 / -1; }
+		.ps__display { font-size: 15.6vw; }
+		.ps__split { grid-template-columns: 1fr; min-height: 0; }
+		.ps__meta { flex-wrap: wrap; }
+		.ps__slides { aspect-ratio: 4 / 5; }
+		.ps__start--result { margin-right: 0; }
 	}
 </style>

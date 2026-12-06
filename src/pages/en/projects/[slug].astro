@@ -81,9 +81,11 @@ const story = projectStories[project.slug]?.en;
 
 <Layout title={`${project.title} | Gea Studio`} description={projectDescription}>
 	<main class={styles.page}>
+		{!story && (
 		<header class={styles.projectHeader}>
 			<ProjectSpecs project={project} locale={'en'} hideCase={project.slug === 'g' || project.slug === 'glow' || project.slug === 'mercurio' || project.slug === 'gea-artesania'} />
 		</header>
+		)}
 
 		<div class={styles.projectContent}>
 		{
