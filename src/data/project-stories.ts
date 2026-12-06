@@ -18,6 +18,11 @@ export type ProjectStory = {
 	words?: string;
 	thumbs?: string[];
 	slides?: string[];
+	// Palabras gigantes en minúscula que parten la frase de la idea.
+	bigWords?: string[];
+	year?: string;
+	place?: string;
+	triple?: string[];
 	bigImage?: string;
 	bigAlt?: string;
 	smallImage?: string;
@@ -64,6 +69,10 @@ export const projectStories: Record<string, StoryCopy> = {
 			color: '#A9B5B0',
 			display: 'GLOW22',
 			meta: '(2026) Tienda de peluquería y cosmética',
+			bigWords: ['brilla,', 'sin miedo.'],
+			year: '2026',
+			place: 'Tienda de peluquería y cosmética\nCollado Villalba, Madrid',
+			triple: ['identidad', 'imagen', 'web'],
 			words: 'Identidad\n*Imagen*\nProducto\n*Web*',
 			thumbs: ['/images/projects/04-glow/branding/06-glow-frasco.jpg', '/images/projects/04-glow/branding/glow-pelo.jpg', '/images/projects/04-glow/fotografia/glow-foto-colorete.jpg'],
 			slides: ['/images/projects/04-glow/hero.jpg', '/images/projects/04-glow/branding/glow-pelo.jpg', '/images/projects/04-glow/fotografia/glow-foto-perfect-repair.jpg', '/images/projects/04-glow/fotografia/glow-foto-colorete.jpg'],
@@ -84,6 +93,10 @@ export const projectStories: Record<string, StoryCopy> = {
 			color: '#A9B5B0',
 			display: 'GLOW22',
 			meta: '(2026) Hair and beauty shop',
+			bigWords: ['shine,', 'fearlessly.'],
+			year: '2026',
+			place: 'Hair and beauty shop\nCollado Villalba, Madrid',
+			triple: ['identity', 'imagery', 'web'],
 			words: 'Identity\n*Imagery*\nProduct\n*Web*',
 			thumbs: ['/images/projects/04-glow/branding/06-glow-frasco.jpg', '/images/projects/04-glow/branding/glow-pelo.jpg', '/images/projects/04-glow/fotografia/glow-foto-colorete.jpg'],
 			slides: ['/images/projects/04-glow/hero.jpg', '/images/projects/04-glow/branding/glow-pelo.jpg', '/images/projects/04-glow/fotografia/glow-foto-perfect-repair.jpg', '/images/projects/04-glow/fotografia/glow-foto-colorete.jpg'],

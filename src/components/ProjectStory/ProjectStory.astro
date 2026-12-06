@@ -10,312 +10,265 @@ interface Props {
 	part: 'intro' | 'result';
 }
 
+// Apertura editorial: palabras gigantes en minúscula, fechas y números pequeños,
+// fotos de tamaños muy distintos y mucho blanco (referencia «art. / her / various»).
 const { story, locale, part } = Astro.props as Props;
 const l = storyLabels[locale];
-const escape = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const toLines = (text: string) =>
-	text
-		.split('\n')
-		.map((line) => `<span>${escape(line).replace(/\*(.+?)\*/g, '<em>$1</em>')}</span>`)
-		.join('');
-const wordsHtml = story.words ? toLines(story.words) : '';
-const pad = (n: number) => String(n).padStart(2, '0');
+const [imgA, imgB, imgFull, imgEnd] = story.slides ?? [];
+const [wordOne, wordTwo] = story.bigWords ?? [story.idea, ''];
 ---
 
 {part === 'intro' ? (
-	<div class="ps">
-		{/* Pantalla 1: foto grande que cambia sola + título, foto pequeña y explicación */}
-		<section class="ps__split">
-			<div class="ps__slides" data-ps-slides>
-				{(story.slides ?? []).map((src, i) => (
-					<figure class:list={['ps__slide', i === 0 && 'is-active']} data-ps-slide>
-						<ResponsiveImage src={src} alt="" loading={i === 0 ? 'eager' : 'lazy'} sizes="(max-width: 767px) 100vw, 50vw" widths={[640, 960, 1280, 1600]} />
-					</figure>
-				))}
-				<div class="ps__dots">
-					{(story.slides ?? []).map((src, i) => (
-						<button type="button" class:list={['ps__dot', i === 0 && 'is-active']} data-ps-dot={i} aria-label={`${i + 1}`}>
-							<ResponsiveImage src={src} alt="" sizes="60px" widths={[120]} />
-						</button>
-					))}
-				</div>
-			</div>
-			<div class="ps__side">
-				<h2 class="ps__title">{story.idea}</h2>
-				{story.smallImage && (
-					<figure class="ps__small">
-						<ResponsiveImage src={story.smallImage} alt={story.smallAlt ?? ''} sizes="(max-width: 767px) 40vw, 14vw" widths={[240, 360, 520]} />
-						{story.smallCaption && <figcaption>{story.smallCaption}</figcaption>}
-					</figure>
-				)}
-				<p class="ps__side-text">{story.ideaText}</p>
-			</div>
-		</section>
+	<div class="ed">
+		{/* 1. Nombre enorme + ficha pequeña */}
+		<header class="ed__top">
+			<h1 class="ed__name" data-ed-fit>{story.display}</h1>
+			<p class="ed__place">{story.place}</p>
+		</header>
 
-		{/* Pantalla 2: miniaturas numeradas, palabras escalonadas, punto de partida y el nombre enorme abajo */}
-		<section class="ps__open">
-			{story.thumbs && (
-				<div class="ps__thumbs">
-					{story.thumbs.map((src, i) => (
-						<figure class={`ps__thumb ps__thumb--${i + 1}`}>
-							<ResponsiveImage src={src} alt="" sizes="(max-width: 767px) 33vw, 16vw" widths={[240, 360, 520]} />
-							<figcaption>{pad(i + 1)}</figcaption>
-						</figure>
-					))}
-				</div>
+		{/* 2. Fecha + foto mediana; foto pequeña con 01 y el punto de partida */}
+		<section class="ed__start">
+			<span class="ed__date">{story.year}</span>
+			{imgA && (
+				<figure class="ed__a">
+					<ResponsiveImage src={imgA} alt={story.bigAlt ?? ''} loading="eager" sizes="(max-width: 767px) 70vw, 34vw" widths={[480, 720, 1048]} />
+				</figure>
 			)}
-
-			<div class="ps__middle">
-				{wordsHtml && <p class="ps__words" set:html={wordsHtml} />}
-				<div class="ps__start">
-					<p class="ps__label">[01] {l.start}</p>
-					<p class="ps__text">{story.start}</p>
-				</div>
-			</div>
-
-			<div class="ps__bottom">
-				<div class="ps__meta">
-					<span>{story.meta}</span>
-					{story.webUrl && <a href={story.webUrl} target="_blank" rel="noreferrer">{l.web}</a>}
-				</div>
-				<h1 class="ps__display">{story.display}</h1>
+			{imgB && (
+				<figure class="ed__b">
+					<ResponsiveImage src={imgB} alt="" sizes="(max-width: 767px) 50vw, 22vw" widths={[360, 520, 760]} />
+				</figure>
+			)}
+			<div class="ed__start-text">
+				<p class="ed__num">01</p>
+				<h2 class="ed__kicker">{l.start}</h2>
+				<p class="ed__small">{story.start}</p>
 			</div>
 		</section>
 
-		<p class="ps__label ps__making">[03] {l.making}</p>
+		{/* 3. Fecha a la izquierda, primera palabra gigante a la derecha, tres palabras repartidas */}
+		<section class="ed__word-row">
+			<span class="ed__date">{story.year}</span>
+			<p class="ed__big ed__big--right" data-ed-fit-max>{wordOne}</p>
+		</section>
+		{story.triple && (
+			<p class="ed__triple">{story.triple.map((w) => <span>{w}</span>)}</p>
+		)}
+
+		{/* 4. Foto grande */}
+		{imgFull && (
+			<figure class="ed__full">
+				<ResponsiveImage src={imgFull} alt="" sizes="(max-width: 767px) 100vw, 70vw" widths={[640, 960, 1280, 1600]} />
+			</figure>
+		)}
+
+		{/* 5. La idea: texto pequeño a la izquierda, número y enlace a la derecha */}
+		<section class="ed__idea">
+			<p class="ed__small ed__idea-text">{story.ideaText}</p>
+			<div class="ed__idea-side">
+				<p class="ed__num">02</p>
+				<h2 class="ed__kicker">{l.idea}</h2>
+				{story.webUrl && <a class="ed__link" href={story.webUrl} target="_blank" rel="noreferrer">{l.web} →</a>}
+			</div>
+		</section>
+
+		{/* 6. Segunda palabra gigante + foto pequeña al final */}
+		<section class="ed__end">
+			<p class="ed__big" data-ed-fit-max>{wordTwo}</p>
+			{imgEnd && (
+				<figure class="ed__end-img">
+					<ResponsiveImage src={imgEnd} alt="" sizes="(max-width: 767px) 50vw, 20vw" widths={[360, 520, 760]} />
+				</figure>
+			)}
+		</section>
+
+		<p class="ed__making"><span>03</span> {l.making}</p>
 
 		<script>
-			document.querySelectorAll<HTMLElement>('[data-ps-slides]').forEach((root) => {
-				const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-ps-slide]'));
-				const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-ps-dot]'));
-				if (slides.length < 2) return;
-				let current = 0;
-				let timer: number | undefined;
-				const show = (n: number) => {
-					current = (n + slides.length) % slides.length;
-					slides.forEach((s, i) => s.classList.toggle('is-active', i === current));
-					dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
-				};
-				const start = () => {
-					window.clearInterval(timer);
-					if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-					timer = window.setInterval(() => show(current + 1), 4000);
-				};
-				dots.forEach((d, i) => d.addEventListener('click', () => { show(i); start(); }));
-				start();
-			});
-
-			// El nombre grande ocupa siempre todo el ancho, cargue la fuente que cargue.
-			const fitDisplay = () => {
-				document.querySelectorAll<HTMLElement>('.ps__display').forEach((el) => {
+			// El nombre ocupa todo el ancho; las palabras gigantes, como mucho el ancho disponible.
+			const fit = () => {
+				document.querySelectorAll<HTMLElement>('[data-ed-fit], [data-ed-fit-max]').forEach((el) => {
 					const box = el.parentElement;
 					if (!box) return;
-					el.style.fontSize = '100px';
-					const ratio = box.clientWidth / el.scrollWidth;
-					el.style.fontSize = `${Math.floor(100 * ratio * 0.995)}px`;
+					el.style.fontSize = '';
+					if (el.hasAttribute('data-ed-fit')) {
+						el.style.fontSize = '100px';
+						const target = box.clientWidth * 0.995;
+						el.style.fontSize = `${Math.floor((100 * target) / el.scrollWidth)}px`;
+					} else {
+						const avail = el.hasAttribute('data-ed-fit-max') && el.classList.contains('ed__big--right')
+							? box.clientWidth - 80
+							: box.clientWidth;
+						if (el.scrollWidth > avail) {
+							const size = parseFloat(getComputedStyle(el).fontSize);
+							el.style.fontSize = `${Math.floor((size * avail * 0.98) / el.scrollWidth)}px`;
+						}
+					}
 				});
 			};
-			fitDisplay();
-			document.fonts?.ready.then(fitDisplay);
-			window.addEventListener('resize', fitDisplay);
+			fit();
+			document.fonts?.ready.then(fit);
+			window.addEventListener('resize', fit);
 		</script>
 	</div>
 ) : story.result ? (
-	<div class="ps ps--result">
-		<div class="ps__start ps__start--result">
-			<p class="ps__label">[04] {l.result}</p>
-			<p class="ps__text">{story.result}</p>
-		</div>
+	<div class="ed ed--result">
+		<p class="ed__num">04</p>
+		<h2 class="ed__kicker">{l.result}</h2>
+		<p class="ed__small">{story.result}</p>
 	</div>
 ) : null}
 
 <style>
-	.ps {
+	.ed {
 		--gutter: clamp(16px, 2.4vw, 40px);
-		--ink: #1a1816;
+		--ink: #141210;
 		--mute: #6b655e;
+		padding: 0 var(--gutter);
 		font-family: 'Satoshi', sans-serif;
 		color: var(--ink);
+		overflow: hidden;
 	}
 
-	.ps__label,
-	.ps__meta,
-	.ps__caption,
-	.ps__thumb figcaption,
-	.ps__small figcaption {
-		margin: 0;
+	.ed__date,
+	.ed__num,
+	.ed__place,
+	.ed__link,
+	.ed__making {
 		font-size: 11px;
 		font-weight: 500;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
+		letter-spacing: 0.06em;
 	}
-
-	.ps__text {
-		margin: 12px 0 0;
-		max-width: 36ch;
-		font-size: clamp(14px, 1.15vw, 17px);
+	.ed__num { margin: 0; }
+	.ed__kicker {
+		margin: 2px 0 0;
+		font-family: 'Panchang', sans-serif;
+		font-weight: 600;
+		font-size: clamp(13px, 1.1vw, 16px);
+		letter-spacing: 0.02em;
+		text-transform: lowercase;
+	}
+	.ed__small {
+		margin: 10px 0 0;
+		max-width: 30ch;
+		font-size: 12px;
 		line-height: 1.5;
 		color: var(--mute);
 	}
 
-	/* Pantalla 1 */
-	.ps__open {
-		margin-top: clamp(96px, 12vw, 180px);
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-rows: auto 1fr auto;
-		min-height: calc(100svh - 70px);
-		padding: clamp(20px, 3vw, 40px) var(--gutter) 0;
-		box-sizing: border-box;
-	}
-	.ps__thumbs {
-		display: flex;
-		align-items: flex-start;
-		gap: 6px;
-	}
-	.ps__thumb { margin: 0; }
-	.ps__thumb :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
-	.ps__thumb--1 { width: clamp(84px, 9vw, 150px); aspect-ratio: 3 / 4; }
-	.ps__thumb--2 { width: clamp(120px, 13vw, 220px); aspect-ratio: 4 / 3.4; }
-	.ps__thumb--3 { width: clamp(70px, 7vw, 120px); aspect-ratio: 2 / 3; }
-	.ps__thumb figcaption { margin-top: 6px; color: var(--mute); }
-
-	.ps__middle {
-		display: grid;
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-		column-gap: 16px;
-		align-items: center;
-		padding: clamp(48px, 7vw, 100px) 0;
-	}
-	.ps__words {
-		grid-column: 1 / 7;
-		display: grid;
-		margin: 0;
-		font-family: 'Bodoni Moda', serif;
-		font-size: clamp(34px, 4.2vw, 64px);
-		line-height: 1.02;
-		letter-spacing: -0.01em;
-	}
-	.ps__words :global(span:nth-child(even)) { padding-left: 1.1em; }
-	.ps__words :global(em) { font-style: italic; }
-	.ps__start { grid-column: 8 / 12; }
-
-	.ps__bottom { min-width: 0; overflow: hidden; padding-bottom: clamp(8px, 1vw, 16px); }
-	.ps__meta {
-		display: flex;
-		justify-content: space-between;
-		gap: 16px;
-		padding-bottom: 6px;
-	}
-	.ps__meta a { color: inherit; text-underline-offset: 3px; }
-	.ps__display {
+	.ed__big,
+	.ed__name {
 		margin: 0;
 		font-family: 'Panchang', sans-serif;
 		font-weight: 800;
-		font-size: 15.4vw;
-		line-height: 0.82;
-		letter-spacing: -0.02em;
+		line-height: 0.86;
+		letter-spacing: -0.03em;
 		white-space: nowrap;
-		width: fit-content;
+	}
+	.ed__name { width: fit-content; font-size: 15vw; }
+	.ed__big { font-size: clamp(56px, 11vw, 190px); text-transform: lowercase; }
+
+	/* 1 */
+	.ed__top {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		padding-top: clamp(24px, 3vw, 48px);
+	}
+	.ed__place {
+		justify-self: end;
+		margin: 14px 0 0;
+		white-space: pre-line;
+		text-align: right;
+		color: var(--mute);
 	}
 
-	/* Pantalla 1: pantalla partida */
-	.ps__split {
+	/* 2 */
+	.ed__start {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
-		min-height: calc(100svh - 70px);
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: 16px;
+		row-gap: clamp(24px, 3vw, 40px);
+		margin-top: clamp(64px, 9vw, 140px);
 	}
-	.ps__slides {
-		position: relative;
-		overflow: hidden;
-		background: #e8e3db;
+	.ed__start > .ed__date { grid-column: 1 / 3; grid-row: 1; }
+	.ed__a { grid-column: 6 / 11; grid-row: 1; margin: 0; }
+	.ed__b { grid-column: 2 / 5; grid-row: 2; margin: 0; }
+	.ed__start-text { grid-column: 6 / 10; grid-row: 2; align-self: center; }
+	.ed__a :global(img),
+	.ed__b :global(img),
+	.ed__end-img :global(img),
+	.ed__full :global(img) { display: block; width: 100%; height: auto; }
+	.ed__b :global(img) { aspect-ratio: 4 / 3; object-fit: cover; }
+
+	/* 3 */
+	.ed__word-row {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: end;
+		gap: 16px;
+		margin-top: clamp(96px, 13vw, 200px);
 	}
-	.ps__slide {
-		position: absolute;
-		inset: 0;
-		margin: 0;
-		opacity: 0;
-		transition: opacity 0.9s ease;
-	}
-	.ps__slide.is-active { opacity: 1; }
-	.ps__slide :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
-	.ps__dots {
-		position: absolute;
-		left: 50%;
-		bottom: clamp(16px, 2.4vw, 32px);
-		transform: translateX(-50%);
+	.ed__word-row .ed__date { padding-bottom: 1.2em; }
+	.ed__big--right { justify-self: end; }
+	.ed__triple {
 		display: flex;
-		gap: 8px;
-		z-index: 2;
+		justify-content: space-between;
+		margin: clamp(16px, 2vw, 28px) 0 0;
+		font-size: 12px;
+		letter-spacing: 0.04em;
 	}
-	.ps__dot {
-		width: clamp(38px, 3.4vw, 52px);
-		aspect-ratio: 4 / 5;
-		padding: 3px;
-		border: 0;
-		background: rgba(251, 248, 242, 0.55);
-		cursor: pointer;
-		transition: background 0.3s ease, transform 0.3s ease;
+
+	/* 4 */
+	.ed__full {
+		margin: clamp(40px, 6vw, 96px) auto 0;
+		width: min(100%, 760px);
 	}
-	.ps__dot.is-active { background: #fbf8f2; transform: translateY(-4px); }
-	.ps__dot :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
-	.ps__side {
+
+	/* 5 */
+	.ed__idea {
 		display: grid;
-		grid-template-rows: auto 1fr auto;
-		justify-items: center;
-		align-items: center;
-		gap: clamp(28px, 4vw, 56px);
-		padding: clamp(48px, 6vw, 96px) clamp(24px, 4vw, 72px) clamp(40px, 5vw, 72px);
-		background: #fbf8f2;
-		text-align: center;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: 16px;
+		margin-top: clamp(40px, 6vw, 80px);
 	}
-	.ps__title {
-		margin: 0;
-		font-family: 'Bodoni Moda', serif;
-		font-weight: 400;
-		font-size: clamp(40px, 4.6vw, 72px);
-		line-height: 1;
-		letter-spacing: -0.01em;
-	}
-	.ps__small {
-		position: relative;
-		margin: 0;
-		width: clamp(130px, 13vw, 210px);
-	}
-	.ps__small :global(img) { display: block; width: 100%; height: auto; }
-	.ps__small figcaption {
-		position: absolute;
-		left: -10px;
-		bottom: 0;
-		transform: rotate(-90deg) translateX(0);
-		transform-origin: left bottom;
-		white-space: nowrap;
-		font-size: 9.5px;
-	}
-	.ps__side-text {
-		margin: 0;
-		max-width: 34ch;
-		font-size: 13px;
-		line-height: 1.5;
+	.ed__idea-text { grid-column: 1 / 5; margin: 0; }
+	.ed__idea-side { grid-column: 9 / 13; }
+	.ed__link {
+		display: inline-block;
+		margin-top: 12px;
+		color: inherit;
+		text-underline-offset: 3px;
 	}
 
-	.ps__making {
+	/* 6 */
+	.ed__end {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+		gap: 16px;
+		margin-top: clamp(96px, 13vw, 200px);
+	}
+	.ed__end-img { width: clamp(120px, 16vw, 260px); margin: 0; }
+
+	.ed__making {
+		display: flex;
+		gap: 10px;
+		justify-content: center;
 		margin: clamp(120px, 16vw, 240px) 0 clamp(40px, 6vw, 80px);
-		text-align: center;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
 	}
 
-	.ps--result { padding: clamp(80px, 11vw, 160px) var(--gutter) clamp(40px, 6vw, 80px); }
-	.ps__start--result { max-width: 520px; margin-left: auto; margin-right: 8%; }
+	.ed--result { padding-top: clamp(80px, 11vw, 160px); padding-bottom: clamp(40px, 6vw, 80px); text-align: center; }
+	.ed--result .ed__small { margin-left: auto; margin-right: auto; max-width: 44ch; font-size: 14px; }
 
 	@media (max-width: 767px) {
-		.ps__open { min-height: calc(100svh - 110px); }
-		.ps__middle { row-gap: 40px; }
-		.ps__words { grid-column: 1 / -1; font-size: 44px; }
-		.ps__start { grid-column: 1 / -1; }
-		.ps__display { font-size: 15.6vw; }
-		.ps__split { grid-template-columns: 1fr; min-height: 0; }
-		.ps__meta { flex-wrap: wrap; }
-		.ps__slides { aspect-ratio: 4 / 5; }
-		.ps__start--result { margin-right: 0; }
+		.ed__a { grid-column: 4 / 13; }
+		.ed__b { grid-column: 1 / 7; }
+		.ed__start-text { grid-column: 7 / 13; }
+		.ed__idea-text { grid-column: 1 / 8; }
+		.ed__idea-side { grid-column: 9 / 13; }
+		.ed__end { grid-template-columns: 1fr; }
+		.ed__end-img { justify-self: end; width: 44%; }
 	}
 </style>
