@@ -11,34 +11,33 @@ interface Props {
 
 const { story, locale, part } = Astro.props as Props;
 const l = storyLabels[locale];
+const escape = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const ideaHtml = (story.ideaLines ?? story.idea)
+	.split('\n')
+	.map((line) => `<span>${escape(line).replace(/\*(.+?)\*/g, '<em>$1</em>')}</span>`)
+	.join('');
 ---
 
 {part === 'intro' ? (
 	<div class="ps">
-		<section class="ps__ch">
+		<section class="ps__start">
 			<h2 class="ps__head"><span class="ps__n">[01]</span>{l.start}</h2>
-			<div class="ps__content">
-				<p class="ps__body">{story.start}</p>
-			</div>
+			<p class="ps__body">{story.start}</p>
 		</section>
-		<section class="ps__ch">
-			<h2 class="ps__head"><span class="ps__n">[02]</span>{l.idea}</h2>
-			<div class="ps__content">
-				<p class="ps__idea">{story.idea}</p>
-				<p class="ps__body">{story.ideaText}</p>
-			</div>
+
+		<section class="ps__idea" style={`--ps-color: ${story.color ?? '#1a1816'}`}>
+			<h2 class="ps__head ps__head--light"><span class="ps__n">[02]</span>{l.idea}</h2>
+			<p class="ps__idea-lines" set:html={ideaHtml} aria-label={story.idea} />
+			<p class="ps__idea-text">{story.ideaText}</p>
 		</section>
-		<section class="ps__ch ps__ch--making">
-			<h2 class="ps__head"><span class="ps__n">[03]</span>{l.making}</h2>
-		</section>
+
+		<h2 class="ps__head ps__head--making"><span class="ps__n">[03]</span>{l.making}</h2>
 	</div>
 ) : story.result ? (
 	<div class="ps ps--result">
-		<section class="ps__ch">
+		<section class="ps__start">
 			<h2 class="ps__head"><span class="ps__n">[04]</span>{l.result}</h2>
-			<div class="ps__content">
-				<p class="ps__body ps__body--big">{story.result}</p>
-			</div>
+			<p class="ps__body">{story.result}</p>
 		</section>
 	</div>
 ) : null}
@@ -46,84 +45,102 @@ const l = storyLabels[locale];
 <style>
 	.ps {
 		--gutter: clamp(16px, 4vw, 64px);
-		padding-top: clamp(56px, 8vw, 110px);
-		width: min(1180px, 100% - 2 * var(--gutter));
-		margin: 0 auto;
 		font-family: 'Satoshi', sans-serif;
 		color: #1a1816;
 	}
-	.ps__areas {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 8px 22px;
-		margin: clamp(28px, 4vw, 48px) 0 clamp(56px, 8vw, 110px);
-		padding: 0;
-		list-style: none;
-		font-size: 10.5px;
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
-		color: #787836;
-	}
-	.ps__ch {
+
+	/* [01] y [04]: título a la izquierda, texto corto a la derecha, sin líneas */
+	.ps__start {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-		gap: clamp(16px, 3vw, 48px);
-		padding-top: 20px;
-		margin-bottom: clamp(64px, 9vw, 120px);
-		border-top: 1px solid rgba(26, 24, 22, 0.14);
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: clamp(16px, 2vw, 32px);
+		align-items: start;
+		width: min(1280px, 100% - 2 * var(--gutter));
+		margin: 0 auto;
+		padding: clamp(72px, 11vw, 170px) 0;
 	}
-	.ps__ch--making {
-		margin-bottom: clamp(20px, 3vw, 36px);
-		border-top-color: #1a1816;
-	}
+	.ps__start .ps__head { grid-column: 2 / 6; }
+	.ps__start .ps__body { grid-column: 7 / 12; }
+
 	.ps__head {
 		display: flex;
 		flex-direction: column;
-		gap: 10px;
+		gap: 12px;
 		margin: 0;
 		font-family: 'Panchang', sans-serif;
-		font-size: clamp(18px, 1.9vw, 28px);
+		font-size: clamp(17px, 1.6vw, 24px);
 		font-weight: 400;
-		line-height: 1.08;
-		letter-spacing: 0.03em;
+		line-height: 1.1;
+		letter-spacing: 0.04em;
 		text-transform: uppercase;
 	}
 	.ps__n {
 		font-family: 'Satoshi', sans-serif;
-		font-size: 12px;
-		letter-spacing: 0.08em;
+		font-size: 11.5px;
+		letter-spacing: 0.1em;
 		color: #787836;
-	}
-	.ps__content {
-		max-width: 56ch;
 	}
 	.ps__body {
 		margin: 0;
-		font-size: clamp(16px, 1.45vw, 21px);
-		line-height: 1.45;
+		max-width: 42ch;
+		font-size: clamp(15px, 1.3vw, 19px);
+		line-height: 1.55;
+		color: #6b655e;
 	}
-	.ps__body--big {
-		font-size: clamp(18px, 1.8vw, 26px);
-		line-height: 1.35;
-	}
+
+	/* [02] La idea: panel a todo el ancho con el color de la marca y la frase en Bodoni escalonada */
 	.ps__idea {
-		margin: 0 0 22px;
-		font-family: 'Panchang', sans-serif;
+		position: relative;
+		display: grid;
+		grid-template-rows: auto 1fr auto;
+		min-height: min(100svh, 980px);
+		padding: clamp(28px, 4vw, 56px) var(--gutter);
+		box-sizing: border-box;
+		background: var(--ps-color);
+		color: #fbf8f2;
+	}
+	.ps__head--light .ps__n { color: rgba(251, 248, 242, 0.85); }
+	.ps__head--light { color: #fbf8f2; font-size: clamp(13px, 1.1vw, 16px); }
+	.ps__idea-lines {
+		display: grid;
+		align-self: center;
+		justify-self: center;
+		width: fit-content;
+		margin: clamp(40px, 6vw, 80px) 0;
+		font-family: 'Bodoni Moda', serif;
 		font-weight: 400;
-		font-size: clamp(28px, 4.6vw, 64px);
-		line-height: 1;
-		letter-spacing: 0.03em;
-		text-transform: uppercase;
+		font-size: clamp(84px, 13vw, 200px);
+		line-height: 0.92;
+		letter-spacing: -0.03em;
+		white-space: nowrap;
 	}
-	.ps.ps--result {
-		padding-top: clamp(64px, 9vw, 130px);
+	.ps__idea-lines :global(span:nth-child(2)) { padding-left: 1.4em; }
+	.ps__idea-lines :global(span:nth-child(3)) { justify-self: end; }
+	.ps__idea-lines :global(em) { font-style: italic; }
+	.ps__idea-text {
+		justify-self: end;
+		max-width: 38ch;
+		margin: 0;
+		font-size: clamp(13px, 1.1vw, 16px);
+		line-height: 1.55;
+		color: rgba(26, 24, 22, 0.78);
 	}
-	.ps--result .ps__ch {
-		margin-bottom: clamp(40px, 6vw, 90px);
+
+	/* [03]: solo el título, las imágenes cuentan el resto */
+	.ps__head--making {
+		width: min(1280px, 100% - 2 * var(--gutter));
+		margin: clamp(80px, 12vw, 180px) auto clamp(40px, 6vw, 80px);
+		align-items: center;
+		text-align: center;
 	}
+
+	.ps--result .ps__start { padding-bottom: clamp(56px, 8vw, 120px); }
+
 	@media (max-width: 767px) {
-		.ps__ch { grid-template-columns: 1fr; gap: 18px; }
-		.ps__areas { flex-direction: column; align-items: center; }
+		.ps__start .ps__head,
+		.ps__start .ps__body { grid-column: 1 / -1; }
+		.ps__start .ps__head { margin-bottom: 20px; }
+		.ps__idea { min-height: 80svh; }
+		.ps__idea-text { justify-self: start; }
 	}
 </style>

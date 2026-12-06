@@ -7,7 +7,11 @@ export type ProjectStory = {
 	areas: string[];
 	start: string;
 	idea: string;
+	// Frase de la idea en líneas escalonadas (\n) con *cursiva*, para el panel de color.
+	ideaLines?: string;
 	ideaText: string;
+	// Color del panel de la idea (sacado de la propia marca).
+	color?: string;
 	result?: string;
 };
 
@@ -44,6 +48,8 @@ export const projectStories: Record<string, StoryCopy> = {
 			areas: ['Identidad y personalidad', 'Imagen y contenido', 'Presencia digital'],
 			start: 'Una tienda de peluquería y cosmética profesional que aún no existía: sin nombre visual, sin imagen y sin web.',
 			idea: 'Brilla, sin miedo.',
+			ideaLines: 'Brilla,\nsin\n*miedo*.',
+			color: '#A9B5B0',
 			ideaText:
 				'Una firma geométrica en la que la W nace de dos 2, el 22 de su nombre. A partir de ella, una imagen luminosa y cercana que se repite en cada pieza, de la tarjeta a la web.'
 		},
@@ -51,6 +57,8 @@ export const projectStories: Record<string, StoryCopy> = {
 			areas: ['Identity and personality', 'Imagery and content', 'Digital presence'],
 			start: 'A professional hair and beauty shop that did not exist yet: no visual identity, no imagery and no website.',
 			idea: 'Shine, fearlessly.',
+			ideaLines: 'Shine,\nwithout\n*fear*.',
+			color: '#A9B5B0',
 			ideaText:
 				'A geometric signature in which the W is born from two 2s, the 22 in its name. From there, a bright, approachable look carried through every piece, from the business card to the website.'
 		}
