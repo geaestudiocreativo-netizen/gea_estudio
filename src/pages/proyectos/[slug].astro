@@ -6,6 +6,7 @@ import BrandIntro from '../../components/BrandIntro/BrandIntro.astro';
 import PinBoard from '../../components/PinBoard/PinBoard.astro';
 import { resolveGeaArtesaniaPhotoBlocks } from '../../data/gea-artesania-fotografia-blocks';
 import { resolveGPhotoBlocks } from '../../data/g-fotografia-blocks';
+import ProjectStoryMaking from '../../components/ProjectStory/ProjectStoryMaking.astro';
 import ProjectStory from '../../components/ProjectStory/ProjectStory.astro';
 import { projectStories, sectionArea } from '../../data/project-stories';
 import EditorialGallery from '../../components/EditorialGallery/EditorialGallery.astro';
@@ -101,8 +102,9 @@ const story = projectStories[project.slug]?.es;
 		}
 
 		{story && <ProjectStory story={story} locale="es" part="intro" />}
+		{story?.chapters && <ProjectStoryMaking chapters={story.chapters} />}
 		{
-			sections.map((section, index) => (
+			!story?.chapters && sections.map((section, index) => (
 				<section
 					id={`panel-${section.id}`}
 					class={`${styles.section} ${section.isSocialMedia ? styles.socialMediaSection : ''} ${story ? styles.storySection : ''}`}

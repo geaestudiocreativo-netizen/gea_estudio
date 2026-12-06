@@ -1,0 +1,153 @@
+---
+import type { StoryChapter } from '../../data/project-stories';
+import ResponsiveImage from '../ResponsiveImage.astro';
+
+interface Props {
+	chapters: StoryChapter[];
+}
+
+// «Cómo se hizo realidad» en lenguaje editorial: una palabra gigante por apartado,
+// fotos de tamaños distintos y desplazadas, números y pies pequeños.
+const { chapters } = Astro.props as Props;
+---
+
+<div class="mk">
+	{chapters.map((ch, ci) => (
+		<section class:list={['mk__ch', `mk__ch--${ch.side}`]}>
+			<header class="mk__head">
+				<span class="mk__num">3.{ci + 1}</span>
+				<h2 class="mk__word" data-mk-fit>{ch.word}</h2>
+				{(ch.note || ch.link) && (
+					<p class="mk__note">
+						{ch.note}
+						{ch.link && <a href={ch.link.href} target="_blank" rel="noreferrer">{ch.link.label}</a>}
+					</p>
+				)}
+			</header>
+			<div class="mk__grid">
+				{ch.items.map((it) => (
+					<figure
+						class:list={['mk__item', it.kind && `mk__item--${it.kind}`]}
+						style={`grid-column: ${it.col}; grid-row: ${it.row}; align-self: ${it.align ?? 'start'}; margin-top: ${it.shift ?? '0'};${it.bg ? ` --mk-bg: url('${it.bg}');` : ''}`}
+					>
+						{it.kind === 'video' ? (
+							<video data-video-src={it.src} autoplay loop muted playsinline preload="none" style={it.ratio ? `aspect-ratio: ${it.ratio}` : undefined} aria-label={it.caption ?? ''} />
+						) : it.kind === 'logo' ? (
+							<img src={it.src} alt={it.alt ?? ''} loading="lazy" decoding="async" />
+						) : it.kind === 'web' ? (
+							<div class="mk__web">
+								<ResponsiveImage src={it.src} alt={it.alt ?? ''} sizes="(max-width: 767px) 70vw, 30vw" widths={[480, 720, 1000]} />
+							</div>
+						) : (
+							<ResponsiveImage src={it.src} alt={it.alt ?? ''} sizes="(max-width: 767px) 90vw, 50vw" widths={[480, 720, 1048, 1600]} style={it.ratio ? `aspect-ratio: ${it.ratio}; object-fit: cover` : undefined} />
+						)}
+						{it.caption && <figcaption>{it.caption}</figcaption>}
+					</figure>
+				))}
+			</div>
+		</section>
+	))}
+</div>
+
+<script>
+	const fitWords = () => {
+		document.querySelectorAll<HTMLElement>('[data-mk-fit]').forEach((el) => {
+			const box = el.parentElement;
+			if (!box) return;
+			el.style.fontSize = '';
+			if (el.scrollWidth > box.clientWidth) {
+				const size = parseFloat(getComputedStyle(el).fontSize);
+				el.style.fontSize = `${Math.floor((size * box.clientWidth * 0.98) / el.scrollWidth)}px`;
+			}
+		});
+	};
+	fitWords();
+	document.fonts?.ready.then(fitWords);
+	window.addEventListener('resize', fitWords);
+</script>
+
+<style>
+	.mk {
+		--gutter: clamp(16px, 2.4vw, 40px);
+		padding: 0 var(--gutter);
+		font-family: 'Satoshi', sans-serif;
+		color: #141210;
+		overflow: hidden;
+	}
+	.mk__ch + .mk__ch { margin-top: clamp(140px, 18vw, 280px); }
+
+	.mk__head {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		margin-bottom: clamp(40px, 6vw, 96px);
+	}
+	.mk__num {
+		font-size: 11px;
+		font-weight: 500;
+		letter-spacing: 0.06em;
+	}
+	.mk__word {
+		margin: 4px 0 0;
+		font-family: 'Panchang', sans-serif;
+		font-weight: 800;
+		font-size: clamp(64px, 13vw, 220px);
+		line-height: 0.86;
+		letter-spacing: -0.03em;
+		text-transform: lowercase;
+		white-space: nowrap;
+	}
+	.mk__note {
+		margin: 16px 0 0;
+		max-width: 30ch;
+		font-size: 12px;
+		line-height: 1.5;
+		color: #6b655e;
+	}
+	.mk__note a { display: block; margin-top: 6px; color: #141210; text-underline-offset: 3px; }
+	.mk__ch--right .mk__head { justify-items: end; text-align: right; }
+
+	.mk__grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: 16px;
+		row-gap: clamp(24px, 3vw, 48px);
+	}
+	.mk__item { margin: 0; min-width: 0; }
+	.mk__item :global(img),
+	.mk__item video { display: block; width: 100%; height: auto; }
+	.mk__item video { object-fit: cover; background: #e8e3db; }
+	.mk__item figcaption {
+		margin-top: 8px;
+		font-size: 11px;
+		letter-spacing: 0.06em;
+		color: #6b655e;
+	}
+	.mk__item--logo { padding: clamp(24px, 6vw, 96px) 0; }
+	.mk__item--logo img { width: 100%; }
+
+	/* La web: captura en vertical sobre la foto en blanco y negro */
+	.mk__item--web {
+		display: grid;
+		place-items: center;
+		padding: clamp(48px, 7vw, 120px) var(--gutter);
+		margin-left: calc(-1 * var(--gutter)) !important;
+		margin-right: calc(-1 * var(--gutter));
+		background: var(--mk-bg) center / cover no-repeat;
+	}
+	.mk__web {
+		width: min(420px, 70%);
+		max-height: 82svh;
+		overflow-y: auto;
+		box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
+		scrollbar-width: none;
+	}
+	.mk__web::-webkit-scrollbar { display: none; }
+
+	@media (max-width: 767px) {
+		.mk__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+		.mk__item { grid-column: 1 / -1 !important; grid-row: auto !important; margin-top: 0 !important; }
+		.mk__item:nth-child(even):not(.mk__item--web):not(.mk__item--logo) { grid-column: 2 / -1 !important; }
+		.mk__item:nth-child(3n):not(.mk__item--web) { grid-column: 1 / 5 !important; }
+		.mk__item--video { grid-column: 3 / -1 !important; }
+	}
+</style>

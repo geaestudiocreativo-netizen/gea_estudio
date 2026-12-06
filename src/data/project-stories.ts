@@ -3,7 +3,30 @@ import type { Locale } from '../i18n/site';
 // Proyectos contados como historia (de arriba abajo) en lugar de pestañas por servicio.
 // Solo los textos que Ángela ha dado o aprobado; si falta uno, ese capítulo no se muestra.
 
+export type StoryItem = {
+	src: string;
+	kind?: 'img' | 'video' | 'logo' | 'web';
+	// Columnas en una rejilla de 12 (p. ej. '1 / 7') y fila; mismo número de fila = lado a lado.
+	col: string;
+	row: number;
+	alt?: string;
+	caption?: string;
+	ratio?: string;
+	shift?: string;
+	align?: 'start' | 'center' | 'end';
+	bg?: string;
+};
+
+export type StoryChapter = {
+	word: string;
+	side: 'left' | 'right';
+	note?: string;
+	link?: { href: string; label: string };
+	items: StoryItem[];
+};
+
 export type ProjectStory = {
+	chapters?: StoryChapter[];
 	areas: string[];
 	start: string;
 	idea: string;
@@ -70,6 +93,39 @@ export const projectStories: Record<string, StoryCopy> = {
 			display: 'GLOW22',
 			meta: '(2026) Tienda de peluquería y cosmética',
 			bigWords: ['brilla,', 'sin miedo.'],
+			chapters: [
+				{
+					word: 'identidad',
+					side: 'left',
+					note: 'Logotipo, tarjetas y versiones de color.',
+					items: [
+						{ src: '/images/projects/04-glow/branding/glow-logo-recorte.png', kind: 'logo', col: '3 / 11', row: 1, alt: 'Logotipo de GLOW22' },
+						{ src: '/images/projects/04-glow/branding/glow-tarjetas-verde.jpg', col: '1 / 9', row: 2, alt: 'Tarjetas de visita de GLOW22 sobre fondo verde' },
+						{ src: '/images/projects/04-glow/branding/glow-logo-presentacion.mp4', kind: 'video', col: '10 / 13', row: 2, ratio: '9 / 16', align: 'end', caption: 'Presentación del logotipo' },
+						{ src: '/images/projects/04-glow/branding/glow-w22-champu.jpg', col: '4 / 13', row: 3, shift: 'clamp(48px, 8vw, 140px)', caption: 'Construcción del logotipo', alt: 'La W de GLOW22 construida a partir de dos 2' },
+						{ src: '/images/projects/04-glow/branding/glow-versiones.jpg', col: '1 / 7', row: 4, shift: 'clamp(48px, 8vw, 140px)', caption: 'Versiones de color', alt: 'Versiones de color del logotipo' },
+						{ src: '/images/projects/04-glow/branding/glow-silla-zoom.jpg', col: '9 / 12', row: 4, align: 'end' }
+					]
+				},
+				{
+					word: 'imagen',
+					side: 'right',
+					note: 'Fotografía de producto en la propia tienda.',
+					items: [
+						{ src: '/images/projects/04-glow/fotografia/glow-foto-estanteria.jpg', col: '1 / 6', row: 1 },
+						{ src: '/images/projects/04-glow/fotografia/glow-foto-laca.jpg', col: '8 / 12', row: 1, shift: 'clamp(80px, 14vw, 240px)' },
+						{ src: '/images/projects/04-glow/fotografia/glow-foto-champus.jpg', col: '4 / 9', row: 2, shift: 'clamp(48px, 8vw, 140px)' }
+					]
+				},
+				{
+					word: 'web',
+					side: 'left',
+					link: { href: 'https://www.glow22.es', label: 'glow22.es →' },
+					items: [
+						{ src: '/images/projects/04-glow/web/web-pagina-captura.jpg', kind: 'web', bg: '/images/projects/04-glow/web/web-fondo-bn.jpg', col: '1 / -1', row: 1, alt: 'Web de GLOW22' }
+					]
+				}
+			],
 			year: '2026',
 			place: 'Tienda de peluquería y cosmética\nCollado Villalba, Madrid',
 			triple: ['identidad', 'imagen', 'web'],
@@ -94,6 +150,39 @@ export const projectStories: Record<string, StoryCopy> = {
 			display: 'GLOW22',
 			meta: '(2026) Hair and beauty shop',
 			bigWords: ['shine,', 'fearlessly.'],
+			chapters: [
+				{
+					word: 'identity',
+					side: 'left',
+					note: 'Logo, business cards and colour versions.',
+					items: [
+						{ src: '/images/projects/04-glow/branding/glow-logo-recorte.png', kind: 'logo', col: '3 / 11', row: 1, alt: 'Logotipo de GLOW22' },
+						{ src: '/images/projects/04-glow/branding/glow-tarjetas-verde.jpg', col: '1 / 9', row: 2, alt: 'GLOW22 business cards on a green background' },
+						{ src: '/images/projects/04-glow/branding/glow-logo-presentacion.mp4', kind: 'video', col: '10 / 13', row: 2, ratio: '9 / 16', align: 'end', caption: 'Logo presentation' },
+						{ src: '/images/projects/04-glow/branding/glow-w22-champu.jpg', col: '4 / 13', row: 3, shift: 'clamp(48px, 8vw, 140px)', caption: 'Logo construction', alt: 'The GLOW22 W built from two 2s' },
+						{ src: '/images/projects/04-glow/branding/glow-versiones.jpg', col: '1 / 7', row: 4, shift: 'clamp(48px, 8vw, 140px)', caption: 'Colour versions', alt: 'Logo colour versions' },
+						{ src: '/images/projects/04-glow/branding/glow-silla-zoom.jpg', col: '9 / 12', row: 4, align: 'end' }
+					]
+				},
+				{
+					word: 'imagery',
+					side: 'right',
+					note: 'Product photography in the shop itself.',
+					items: [
+						{ src: '/images/projects/04-glow/fotografia/glow-foto-estanteria.jpg', col: '1 / 6', row: 1 },
+						{ src: '/images/projects/04-glow/fotografia/glow-foto-laca.jpg', col: '8 / 12', row: 1, shift: 'clamp(80px, 14vw, 240px)' },
+						{ src: '/images/projects/04-glow/fotografia/glow-foto-champus.jpg', col: '4 / 9', row: 2, shift: 'clamp(48px, 8vw, 140px)' }
+					]
+				},
+				{
+					word: 'web',
+					side: 'left',
+					link: { href: 'https://www.glow22.es', label: 'glow22.es →' },
+					items: [
+						{ src: '/images/projects/04-glow/web/web-pagina-captura.jpg', kind: 'web', bg: '/images/projects/04-glow/web/web-fondo-bn.jpg', col: '1 / -1', row: 1, alt: 'GLOW22 website' }
+					]
+				}
+			],
 			year: '2026',
 			place: 'Hair and beauty shop\nCollado Villalba, Madrid',
 			triple: ['identity', 'imagery', 'web'],
