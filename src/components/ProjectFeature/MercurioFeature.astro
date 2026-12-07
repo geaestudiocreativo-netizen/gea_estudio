@@ -22,6 +22,7 @@ const t = {
 		id: 'El nombre lleva a la tabla periódica: Hg, número 80, el mercurio, el único metal líquido. El logotipo es esa casilla, con letras que gotean como la plata al fundirse.',
 		versions: 'Versiones de color: negro, rojo tomate y crema.',
 		campLabel: '03 — Campaña',
+		campPhrase: ['del taller', 'al museo.'],
 		camp: 'La pintora: una mujer que pasa del taller al museo llevando las joyas como parte de su obra. Fotografía y vídeo con la misma luz y el mismo personaje.',
 		spaceLabel: '04 — Espacio',
 		space: 'Una tienda en el casco antiguo, medio taller de pintora, medio pequeño museo: piedra, una cortina rojo tomate y una estantería de nichos que recuerda a la tabla periódica.',
@@ -37,6 +38,7 @@ const t = {
 		id: 'The name leads to the periodic table: Hg, number 80, mercury, the only liquid metal. The logo is that tile, with letters that drip like melting silver.',
 		versions: 'Colour versions: black, tomato red and cream.',
 		campLabel: '03 — Campaign',
+		campPhrase: ['from the studio', 'to the museum.'],
 		camp: 'The painter: a woman moving from the studio to the museum, wearing the jewellery as part of her work. Photography and film with the same light and the same character.',
 		spaceLabel: '04 — Space',
 		space: 'A shop in the old town, half painter\'s studio, half small museum: stone, a tomato-red curtain and a shelf of niches that recalls the periodic table.',
@@ -126,6 +128,7 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 			<figure class="mf-camp-video">
 				<video src="/images/projects/05-mercurio/stack/mercurio-campana-v2.mp4" poster="/images/projects/05-mercurio/stack/mercurio-campana-v2.jpg" muted loop playsinline autoplay preload="none"></video>
 			</figure>
+			<p class="mf-camp-phrase">{t.campPhrase[0]}<br />{t.campPhrase[1]}</p>
 			<figure class="mf-camp-b"><img src={f('mercurio-05.jpg')} alt="" loading="lazy" /></figure>
 			<figure class="mf-camp-c"><img src={f('mercurio-01.jpg')} alt="" loading="lazy" /></figure>
 			<figure class="mf-camp-d"><img src={f('mercurio-gargantilla.jpg')} alt="" loading="lazy" /></figure>
@@ -406,12 +409,22 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 	}
 	.mf-camp-a { grid-column: 1 / 6; }
 	.mf-camp-video { grid-column: 7 / 12; margin-top: clamp(80px, 14vw, 220px) !important; }
-	.mf-camp-b { grid-column: 3 / 9; margin-top: clamp(40px, 6vw, 100px) !important; grid-row: 2; }
-	.mf-camp-c { grid-column: 1 / 5; grid-row: 3; align-self: end; margin-top: clamp(60px, 10vw, 160px) !important; }
-	.mf-camp-d { grid-column: 6 / 13; grid-row: 3; margin-top: clamp(60px, 10vw, 160px) !important; }
+	.mf-camp-phrase {
+		grid-column: 1 / -1;
+		grid-row: 2;
+		font-family: 'Panchang', sans-serif;
+		font-weight: 500;
+		font-size: clamp(32px, 7.4vw, 132px);
+		line-height: 1;
+		margin: clamp(80px, 10vw, 160px) var(--pad) 0;
+	}
+	.mf-camp-b { grid-column: 3 / 9; margin-top: clamp(40px, 6vw, 100px) !important; grid-row: 3; }
+	.mf-camp-c { grid-column: 1 / 5; grid-row: 4; align-self: end; margin-top: clamp(60px, 10vw, 160px) !important; }
+	.mf-camp-d { grid-column: 6 / 13; grid-row: 4; margin-top: clamp(60px, 10vw, 160px) !important; }
 	@media (min-width: 900px) {
-		.mf-camp-c { grid-column: 2 / 5; grid-row: 2; }
-		.mf-camp-d { grid-column: 6 / 11; grid-row: 2; }
+		.mf-camp-c { grid-column: 2 / 5; grid-row: 3; }
+		.mf-camp-d { grid-column: 6 / 11; grid-row: 3; }
+		.mf-camp-phrase { text-align: right; }
 	}
 	@media (min-width: 900px) {
 		.mf-camp-copy { padding-left: calc(var(--pad) + 8.33vw); }
