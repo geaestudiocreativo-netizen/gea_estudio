@@ -10,52 +10,48 @@ const img = (name: string) => `/images/projects/04-glow/historia/${name}`;
 const t = {
 	es: {
 		intro: 'Una tienda de productos profesionales de peluquería y cosmética a punto de abrir en Collado Villalba. Tenía nombre, pero ni imagen ni encargo: nadie sabía todavía cómo quería verse.',
-		ideaLabel: '01 — Idea',
-		idea: 'Sin briefing, la marca tenía que salir de algo que ya existiera: el 22, el número favorito del dueño.',
-		logoLabel: '02 — Logotipo',
-		logo: 'En vez de esconder el número, lo convertimos en la firma: la W se dibuja con dos 2. Versiones para fondo claro y oscuro, y tarjetas de visita.',
+		logoLabel: '01 — Identidad visual',
+		logo: 'Sin briefing, la marca tenía que salir de algo que ya existiera. El 22 era el número favorito del dueño, y en vez de esconderlo lo convertimos en la firma: la W se dibuja con dos 2. Un detalle personal que hace la marca reconocible.',
+		productsWord: 'Productos',
+		imageSmall: 'Logotipo con versiones para fondo claro y oscuro, tarjetas de visita y una línea de imagen para la web: espuma, pelo mojado y luz natural.',
+		imageSerif: 'Dos 2 forman la W. El número del dueño, convertido en firma.',
 		facts: ['2026', 'Collado Villalba', 'Identidad, web y fotografía'],
 		imageWord: 'imagen',
-		webLabel: '03 — Web',
+		webLabel: '02 — Web',
 		web: 'La web llegó antes que la tienda: anunciaba la apertura y enseñaba qué se iba a encontrar dentro.',
 		bigPhrase: ['la tienda,', 'tal cual.'],
-		photoLabel: '04 — Fotografía',
+		photoLabel: '03 — Fotografía',
 		photo: 'Fotografía de producto en la propia tienda, con su luz y sus estanterías: lo que el cliente ve al entrar.',
 		visit: 'Ver web'
 	},
 	en: {
 		intro: 'A shop for professional hair and beauty products about to open in Collado Villalba, near Madrid. It had a name, but no image and no brief: nobody knew yet how it wanted to look.',
-		ideaLabel: '01 — Idea',
-		idea: 'With no brief, the brand had to come from something that already existed: 22, the owner\'s favourite number.',
-		logoLabel: '02 — Logo',
-		logo: 'Instead of hiding the number, we made it the signature: the W is drawn with two 2s. Versions for light and dark backgrounds, and business cards.',
+		logoLabel: '01 — Visual identity',
+		logo: 'With no brief, the brand had to come from something that already existed. 22 was the owner\'s favourite number, and instead of hiding it we made it the signature: the W is drawn with two 2s. A personal detail that makes the brand recognisable.',
+		productsWord: 'Products',
+		imageSmall: 'Logo with versions for light and dark backgrounds, business cards and an image line for the website: foam, wet hair and natural light.',
+		imageSerif: 'Two 2s make the W. The owner\'s number, turned into a signature.',
 		facts: ['2026', 'Collado Villalba', 'Identity, web and photography'],
 		imageWord: 'imagery',
-		webLabel: '03 — Web',
+		webLabel: '02 — Web',
 		web: 'The website came before the shop: it announced the opening and showed what you would find inside.',
 		bigPhrase: ['the shop,', 'as it is.'],
-		photoLabel: '04 — Photography',
+		photoLabel: '03 — Photography',
 		photo: 'Product photography in the shop itself, with its own light and shelves: what customers see when they walk in.',
 		visit: 'View website'
 	}
 }[locale];
 ---
 
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@500,800&f[]=satoshi@400,500,700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" />
+
 <div class="gf">
 	<section class="gf-hero">
-		<img src="/images/projects/04-glow/hero.jpg" alt="" class="gf-hero-img" fetchpriority="high" />
+		<img src={img('melena.jpg')} alt="Melena pelirroja ondulada de espaldas" class="gf-hero-img" fetchpriority="high" />
 		<div class="gf-hero-text">
 			<h1 class="gf-display" data-gf-fit>GLOW22</h1>
 			<p class="gf-hero-intro">{t.intro}</p>
-		</div>
-	</section>
-
-	<section class="gf-idea">
-		<figure class="gf-idea-small"><img src={img('perfect-repair.jpg')} alt="" loading="lazy" /></figure>
-		<div class="gf-idea-main">
-			<p class="gf-label">{t.ideaLabel}</p>
-			<figure><img src={img('estanteria.jpg')} alt="" loading="lazy" /></figure>
-			<p class="gf-text">{t.idea}</p>
 		</div>
 	</section>
 
@@ -72,13 +68,27 @@ const t = {
 		<img src={img('tarjeta-w.jpg')} alt="Tarjeta de visita de GLOW22, cara W" loading="lazy" />
 	</section>
 
+	<section class="gf-products">
+		<figure>
+			<img src="/images/projects/04-glow/branding/06-glow-frasco.jpg" alt="" loading="lazy" />
+			<figcaption>{t.productsWord}</figcaption>
+		</figure>
+	</section>
+
 	<ul class="gf-facts">
 		{t.facts.map((fact) => <li>{fact}</li>)}
 	</ul>
 
 	<section class="gf-imagen">
 		<p class="gf-word">{t.imageWord}</p>
-		<figure><img src={img('espuma.jpg')} alt="" loading="lazy" /></figure>
+		<div class="gf-imagen-grid">
+			<figure><img src={img('espuma.jpg')} alt="" loading="lazy" /></figure>
+			<div class="gf-imagen-copy">
+				<p class="gf-small">{t.imageSmall}</p>
+				<p class="gf-num">22</p>
+				<p class="gf-serif">{t.imageSerif}</p>
+			</div>
+		</div>
 	</section>
 
 	<section class="gf-web">
@@ -109,10 +119,14 @@ const t = {
 	<section class="gf-gallery">
 		<div class="gf-gallery-col">
 			<figure><img src={img('laca.jpg')} alt="" loading="lazy" /></figure>
-			<figure><img src={img('champus.jpg')} alt="" loading="lazy" /></figure>
+			<figure><img src={img('iluminadores.jpg')} alt="" loading="lazy" /></figure>
+			<figure><img src={img('aceite.jpg')} alt="" loading="lazy" /></figure>
 			<figure><img src={img('perfect-repair.jpg')} alt="" loading="lazy" /></figure>
 		</div>
-		<figure class="gf-gallery-big"><img src={img('estanteria.jpg')} alt="" loading="lazy" /></figure>
+		<div class="gf-gallery-big">
+			<figure><img src={img('estanteria.jpg')} alt="" loading="lazy" /></figure>
+			<figure><img src={img('champus.jpg')} alt="" loading="lazy" /></figure>
+		</div>
 	</section>
 </div>
 
@@ -293,6 +307,28 @@ const t = {
 	}
 	.gf-facts li:last-child { text-align: right; }
 
+	/* Productos */
+	.gf-products {
+		padding: clamp(80px, 10vw, 160px) var(--pad) 0;
+	}
+	.gf-products figure {
+		position: relative;
+		max-width: 760px;
+		margin: 0 auto !important;
+	}
+	.gf-products figcaption {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 50%;
+		transform: translateY(-50%);
+		text-align: center;
+		font-family: 'Panchang', sans-serif;
+		font-weight: 500;
+		font-size: clamp(30px, 6vw, 80px);
+		color: #1a1816;
+	}
+
 	/* imagen */
 	.gf-imagen {
 		padding: clamp(80px, 12vw, 160px) var(--pad) 0;
@@ -304,8 +340,32 @@ const t = {
 		line-height: 1;
 		margin: 0 0 16px;
 	}
-	.gf-imagen figure {
-		width: min(36%, 420px);
+	.gf-imagen-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+		gap: clamp(20px, 4vw, 64px);
+		max-width: 900px;
+	}
+	.gf-small {
+		font-family: 'Satoshi', sans-serif;
+		font-size: clamp(10px, 0.9vw, 12px);
+		line-height: 1.4;
+		max-width: 34ch;
+		margin: 0 0 clamp(32px, 6vw, 72px);
+	}
+	.gf-num {
+		font-family: 'Panchang', sans-serif;
+		font-weight: 800;
+		font-size: clamp(22px, 3vw, 40px);
+		line-height: 1;
+		margin: 0 0 10px 1.2em;
+	}
+	.gf-serif {
+		font-family: 'Bodoni Moda', serif;
+		font-size: clamp(14px, 1.3vw, 18px);
+		line-height: 1.4;
+		max-width: 24ch;
+		margin: 0;
 	}
 
 	/* Web */
@@ -398,9 +458,11 @@ const t = {
 	}
 	.gf-gallery-big {
 		grid-column: 5 / 13;
-		margin-top: clamp(60px, 14vw, 200px) !important;
+		margin-top: clamp(40px, 8vw, 140px);
 		align-self: start;
-		padding-right: 0;
+		display: flex;
+		flex-direction: column;
+		gap: clamp(16px, 2.4vw, 32px);
 	}
 	@media (min-width: 900px) {
 		.gf-gallery-col { grid-column: 1 / 4; }
