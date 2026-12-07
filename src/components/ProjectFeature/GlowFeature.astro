@@ -56,7 +56,7 @@ const t = {
 	</section>
 
 	<section class="gf-logo">
-		<figure class="gf-logo-img"><img src="/images/projects/04-glow/branding/glow-pelo.jpg" alt="" loading="lazy" /></figure>
+		<figure class="gf-logo-img"><img src="/images/projects/04-glow/branding/glow-pelo.jpg" alt="" loading="lazy" /><img class="gf-logo-mark" src={img('logo-blanco.svg')} alt="Logotipo de GLOW22" loading="lazy" /></figure>
 		<div class="gf-logo-copy">
 			<p class="gf-label">{t.logoLabel}</p>
 			<p class="gf-text">{t.logo}</p>
@@ -274,6 +274,14 @@ const t = {
 	}
 	.gf-logo-img {
 		grid-column: 1 / 8;
+		position: relative;
+	}
+	.gf .gf-logo-mark {
+		position: absolute;
+		left: 12%;
+		width: 76%;
+		bottom: 14%;
+		filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.18));
 	}
 	.gf-logo-copy {
 		grid-column: 1 / -1;
