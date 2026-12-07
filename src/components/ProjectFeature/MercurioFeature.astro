@@ -23,6 +23,7 @@ const t = {
 		versions: 'Versiones de color: negro, rojo tomate y crema.',
 		campLabel: '03 — Campaña',
 		campPhrase: ['del taller', 'al museo.'],
+		campTitle: 'la pintora',
 		camp: 'La pintora: una mujer que pasa del taller al museo llevando las joyas como parte de su obra. Fotografía y vídeo con la misma luz y el mismo personaje.',
 		spaceLabel: '04 — Espacio',
 		space: 'Una tienda en el casco antiguo, medio taller de pintora, medio pequeño museo: piedra, una cortina rojo tomate y las piezas expuestas como obras.',
@@ -39,6 +40,7 @@ const t = {
 		versions: 'Colour versions: black, tomato red and cream.',
 		campLabel: '03 — Campaign',
 		campPhrase: ['from the studio', 'to the museum.'],
+		campTitle: 'the painter',
 		camp: 'The painter: a woman moving from the studio to the museum, wearing the jewellery as part of her work. Photography and film with the same light and the same character.',
 		spaceLabel: '04 — Space',
 		space: 'A shop in the old town, half painter\'s studio, half small museum: stone, a tomato-red curtain and the pieces displayed like artworks.',
@@ -58,7 +60,7 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 ---
 
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@500,800&f[]=satoshi@400,500,700&display=swap" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Courier+Prime&display=swap" />
 
 <div class="mf">
 	<section class="mf-hero">
@@ -118,21 +120,34 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 	</section>
 
 	<section class="mf-camp">
+		<div class="mf-camp-head">
+			<p class="mf-label">{t.campLabel}</p>
+			<p class="mf-camp-title" data-mf-fit>{t.campTitle}</p>
+		</div>
 		<figure class="mf-museum"><img src={f('mercurio-ancho-museo-v3.jpg')} alt="" loading="lazy" /></figure>
 		<div class="mf-camp-copy">
-			<p class="mf-label">{t.campLabel}</p>
 			<p class="mf-text">{t.camp}</p>
 		</div>
-		<div class="mf-camp-grid">
-			<figure class="mf-camp-a"><img src={f('mercurio-04.jpg')} alt="" loading="lazy" /></figure>
-			<figure class="mf-camp-video">
+
+		<div class="mf-film">
+			<span class="mf-tiny mf-tiny-a">fig. 01 — el taller</span>
+			<figure class="mf-film-video">
 				<video src="/images/projects/05-mercurio/stack/mercurio-campana-v2.mp4" poster="/images/projects/05-mercurio/stack/mercurio-campana-v2.jpg" muted loop playsinline autoplay preload="none"></video>
 			</figure>
-			<p class="mf-camp-phrase">{t.campPhrase[0]}<br />{t.campPhrase[1]}</p>
-			<figure class="mf-camp-b"><img src={f('mercurio-05.jpg')} alt="" loading="lazy" /></figure>
-			<figure class="mf-camp-c"><img src={f('mercurio-01.jpg')} alt="" loading="lazy" /></figure>
-			<figure class="mf-camp-d"><img src={f('mercurio-gargantilla.jpg')} alt="" loading="lazy" /></figure>
+			<span class="mf-tiny mf-tiny-b">fig. 02 — el museo</span>
+			<figure class="mf-film-field"><img src={f('mercurio-04.jpg')} alt="" loading="lazy" /></figure>
 		</div>
+
+		<div class="mf-collage">
+			<figure class="mf-col-big"><img src={f('mercurio-gargantilla.jpg')} alt="" loading="lazy" /></figure>
+			<figure class="mf-col-over"><img src={f('mercurio-05.jpg')} alt="" loading="lazy" /></figure>
+			<span class="mf-tiny mf-col-note">{locale === 'es' ? 'la obra también se lleva puesta' : 'art you can wear'}</span>
+		</div>
+
+		<figure class="mf-crop">
+			<img src={f('mercurio-01.jpg')} alt="" loading="lazy" />
+			<p class="mf-crop-phrase">{t.campPhrase[0]}<br />{t.campPhrase[1]}</p>
+		</figure>
 	</section>
 
 	<section class="mf-space">
@@ -397,44 +412,127 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 	.mf-camp {
 		padding-top: clamp(140px, 18vw, 280px);
 	}
-	.mf-camp-copy {
-		padding: 28px var(--pad) 0;
-	}
-	.mf-camp-grid {
-		display: grid;
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-		column-gap: clamp(12px, 2vw, 32px);
-		padding-top: clamp(100px, 12vw, 200px);
-	}
-	.mf-camp-a { grid-column: 1 / 6; grid-row: 1; }
-	.mf-camp-video { grid-column: 7 / 12; grid-row: 1; margin-top: clamp(80px, 14vw, 220px) !important; }
-	.mf-camp-phrase {
-		grid-column: 1 / -1;
-		grid-row: 1;
-		align-self: center;
+	.mf-camp-head {
+		padding: 0 var(--pad);
 		position: relative;
 		z-index: 2;
+		margin-bottom: -0.32em;
+		font-size: 1px;
+	}
+	.mf-camp-head .mf-label {
+		font-size: 12px;
+	}
+	.mf-camp-title {
+		font-family: 'Panchang', sans-serif;
+		font-weight: 800;
+		line-height: 0.82;
+		margin: 0;
+		white-space: nowrap;
+		color: #1a1816;
+	}
+	.mf-camp-copy {
+		padding: 28px var(--pad) 0;
+		display: flex;
+		justify-content: flex-end;
+	}
+	.mf-tiny {
+		font-family: 'Courier Prime', 'Courier New', monospace;
+		font-size: 11px;
+		letter-spacing: 0.02em;
+		text-transform: lowercase;
+	}
+
+	/* Película: banda negra con el vídeo */
+	.mf-film {
+		position: relative;
+		margin-top: clamp(100px, 12vw, 200px);
+		background: #141210;
+		color: #ece8e1;
+		padding: clamp(64px, 9vw, 140px) var(--pad);
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: 16px;
+		align-items: end;
+	}
+	.mf-film-video {
+		grid-column: 1 / 9;
+		grid-row: 2;
+	}
+	.mf-film-video video {
+		max-height: 82svh;
+		width: auto !important;
+		max-width: 100%;
+		margin: 0 auto;
+	}
+	.mf-tiny-a { grid-column: 1 / 13; grid-row: 1; margin-bottom: 14px; }
+	.mf-tiny-b { grid-column: 6 / 13; grid-row: 3; text-align: right; margin-top: 16px; }
+	.mf-film-field {
+		grid-column: 7 / 13;
+		grid-row: 2;
+		align-self: end;
+		margin-bottom: clamp(-160px, -14vw, -60px) !important;
+		position: relative;
+		z-index: 1;
+	}
+	@media (min-width: 900px) {
+		.mf-film-video { grid-column: 4 / 8; }
+		.mf-film-field { grid-column: 9 / 12; }
+		.mf-tiny-a { grid-column: 4 / 8; }
+	}
+
+	/* Collage */
+	.mf-collage {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		padding-top: clamp(160px, 20vw, 300px);
+	}
+	.mf-col-big { grid-column: 1 / 10; grid-row: 1; }
+	.mf-col-over {
+		grid-column: 7 / 13;
+		grid-row: 1;
+		align-self: end;
+		margin-bottom: -22% !important;
+		position: relative;
+		z-index: 1;
+		border: clamp(6px, 0.8vw, 12px) solid #f2efe9;
+	}
+	.mf-col-note {
+		grid-column: 1 / 7;
+		grid-row: 2;
+		padding: 18px var(--pad) 0;
+	}
+	@media (min-width: 900px) {
+		.mf-col-big { grid-column: 2 / 8; }
+		.mf-col-over { grid-column: 7 / 10; margin-bottom: -10% !important; }
+	}
+
+	/* Recorte final con la frase */
+	.mf-crop {
+		position: relative;
+		margin-top: clamp(160px, 20vw, 300px) !important;
+		height: clamp(420px, 80svh, 900px);
+		overflow: hidden;
+	}
+	.mf-crop img {
+		position: absolute;
+		inset: 0;
+		height: 100% !important;
+		object-fit: cover;
+		object-position: 60% 62%;
+		transform: scale(1.35);
+		transform-origin: 62% 62%;
+	}
+	.mf-crop-phrase {
+		position: absolute;
+		left: var(--pad);
+		bottom: clamp(24px, 5vw, 64px);
+		margin: 0;
 		font-family: 'Panchang', sans-serif;
 		font-weight: 500;
 		font-size: clamp(36px, 8.4vw, 150px);
 		line-height: 1;
-		margin: 0 var(--pad);
-		color: #1a1816;
-		pointer-events: none;
-	}
-	.mf-camp-b { grid-column: 3 / 9; margin-top: clamp(40px, 6vw, 100px) !important; grid-row: 2; }
-	.mf-camp-c { grid-column: 1 / 5; grid-row: 3; align-self: end; margin-top: clamp(60px, 10vw, 160px) !important; }
-	.mf-camp-d { grid-column: 6 / 13; grid-row: 3; margin-top: clamp(60px, 10vw, 160px) !important; }
-	@media (min-width: 900px) {
-		.mf-camp-c { grid-column: 2 / 5; grid-row: 2; }
-		.mf-camp-d { grid-column: 6 / 11; grid-row: 2; }
-		.mf-camp-phrase { text-align: center; }
-	}
-	@media (min-width: 900px) {
-		.mf-camp-copy { padding-left: calc(var(--pad) + 8.33vw); }
-		.mf-camp-a { grid-column: 2 / 5; }
-		.mf-camp-video { grid-column: 6 / 9; }
-		.mf-camp-b { grid-column: 10 / 13; grid-row: 1; margin-top: clamp(200px, 22vw, 360px) !important; }
+		color: #f2efe9;
 	}
 
 	/* 04 Espacio */
