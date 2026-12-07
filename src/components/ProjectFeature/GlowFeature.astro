@@ -1,0 +1,514 @@
+---
+// Página de proyecto de GLOW22 contada como historia (composición de Ángela en Figma, dic. 2026).
+interface Props {
+	locale: 'es' | 'en';
+}
+
+const { locale } = Astro.props;
+const img = (name: string) => `/images/projects/04-glow/historia/${name}`;
+
+const t = {
+	es: {
+		intro: 'Una tienda de productos profesionales de peluquería y cosmética a punto de abrir en Collado Villalba. Tenía nombre, pero ni imagen ni encargo: nadie sabía todavía cómo quería verse.',
+		logoLabel: '01 — Identidad visual',
+		logo: 'Sin briefing, la marca tenía que salir de lo que ya había: un nombre con dos dueños. Elena quería brillo, glow; Rubén, su número, el 22. En vez de esconder el número, lo convertimos en la firma: la W se dibuja con dos 2. Un detalle personal que hace la marca reconocible.',
+		productsWord: 'brillo de salón, para casa',
+		imageSmall: 'Nada de fondos blancos de catálogo. La imagen de GLOW22 sale del lavacabezas: espuma, pelo mojado y luz de ventana.',
+		imageSerif: 'Dos 2 forman la W. El número de Rubén, convertido en firma.',
+		facts: ['2026', 'Collado Villalba', 'Identidad, web y fotografía'],
+		imageWord: 'imagen',
+		webLabel: '02 — Web',
+		web: 'La web llegó antes que la tienda: anunciaba la apertura y enseñaba qué se iba a encontrar dentro.',
+		bigPhrase: ['la tienda,', 'tal cual.'],
+		photoLabel: '03 — Fotografía',
+		photo: 'Fotografía de producto en la propia tienda, con su luz y sus estanterías: lo que el cliente ve al entrar.',
+		visit: 'Ver web'
+	},
+	en: {
+		intro: 'A shop for professional hair and beauty products about to open in Collado Villalba, near Madrid. It had a name, but no image and no brief: nobody knew yet how it wanted to look.',
+		logoLabel: '01 — Visual identity',
+		logo: 'With no brief, the brand had to come from what was already there: a name with two owners. Elena wanted shine, glow; Rubén, his number, 22. Instead of hiding the number, we made it the signature: the W is drawn with two 2s. A personal detail that makes the brand recognisable.',
+		productsWord: 'salon glow, at home',
+		imageSmall: 'No white catalogue backgrounds. GLOW22\'s imagery comes from the backwash basin: foam, wet hair and window light.',
+		imageSerif: 'Two 2s make the W. Rubén\'s number, turned into a signature.',
+		facts: ['2026', 'Collado Villalba', 'Identity, web and photography'],
+		imageWord: 'imagery',
+		webLabel: '02 — Web',
+		web: 'The website came before the shop: it announced the opening and showed what you would find inside.',
+		bigPhrase: ['the shop,', 'as it is.'],
+		photoLabel: '03 — Photography',
+		photo: 'Product photography in the shop itself, with its own light and shelves: what customers see when they walk in.',
+		visit: 'View website'
+	}
+}[locale];
+---
+
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@500,800&f[]=satoshi@400,500,700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&display=swap" />
+
+<div class="gf">
+	<section class="gf-hero">
+		<img src={img('melena.jpg')} alt="Melena pelirroja ondulada de espaldas" class="gf-hero-img" fetchpriority="high" />
+		<div class="gf-hero-text">
+			<div class="gf-display-box"><h1 class="gf-display" data-gf-fit>GLOW22</h1></div>
+			<p class="gf-hero-intro">{t.intro}</p>
+		</div>
+	</section>
+
+	<section class="gf-logo">
+		<figure class="gf-logo-img">
+			<img src="/images/projects/04-glow/branding/glow-pelo.jpg" alt="" loading="lazy" />
+			<svg class="gf-logo-mark" viewBox="0 0 614 200" role="img" aria-label="Logotipo de GLOW22">
+				<defs>
+					<clipPath id="gf-in"><rect x="0" y="0" width="406" height="200" /></clipPath>
+					<clipPath id="gf-out"><rect x="406" y="0" width="208" height="200" /></clipPath>
+				</defs>
+				<image href={img('logo-blanco.svg')} x="100" y="0" width="511" height="152" clip-path="url(#gf-in)" />
+				<image href={img('logo-blanco.svg')} x="100" y="0" width="511" height="152" clip-path="url(#gf-out)" style="filter: brightness(0)" />
+				<text x="0" y="190" textLength="614" lengthAdjust="spacing" class="gf-logo-tag">PRODUCTOS DE PELUQUERÍA Y ESTÉTICA</text>
+			</svg>
+		</figure>
+		<div class="gf-logo-copy">
+			<p class="gf-label">{t.logoLabel}</p>
+			<p class="gf-text">{t.logo}</p>
+		</div>
+	</section>
+
+	<section class="gf-cards">
+		<img src={img('tarjeta-glo.png')} alt="Tarjeta de visita de GLOW22, cara GLO" loading="lazy" />
+		<img src={img('tarjeta-w.png')} alt="Tarjeta de visita de GLOW22, cara W" loading="lazy" />
+	</section>
+
+	<section class="gf-products">
+		<figure>
+			<img src="/images/projects/04-glow/branding/06-glow-frasco.jpg" alt="" loading="lazy" />
+			<figcaption>{t.productsWord}</figcaption>
+		</figure>
+	</section>
+
+	<ul class="gf-facts">
+		{t.facts.map((fact) => <li>{fact}</li>)}
+	</ul>
+
+	<section class="gf-imagen">
+		<p class="gf-word">{t.imageWord}</p>
+		<div class="gf-imagen-grid">
+			<figure><img src={img('espuma.jpg')} alt="" loading="lazy" /></figure>
+			<div class="gf-imagen-copy">
+				<p class="gf-small">{t.imageSmall}</p>
+				<p class="gf-num">22</p>
+				<p class="gf-serif">{t.imageSerif}</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="gf-web">
+		<a class="gf-domain" href="https://www.glow22.es" target="_blank" rel="noopener" data-gf-fit>www.glow22.es</a>
+		<div class="gf-web-stage">
+			<img class="gf-web-capture" src="/images/projects/04-glow/web/web-pagina-captura.jpg" alt="Web de GLOW22" loading="lazy" />
+		</div>
+		<div class="gf-web-copy">
+			<p class="gf-label">{t.webLabel}</p>
+			<p class="gf-text">{t.web}</p>
+		</div>
+	</section>
+
+	<section class="gf-phrase">
+		<p class="gf-big">{t.bigPhrase[0]}<br />{t.bigPhrase[1]}</p>
+	</section>
+
+	<section class="gf-still">
+		<figure class="gf-still-big"><img src={img('colorete.jpg')} alt="" loading="lazy" /></figure>
+		<figure class="gf-still-cut"><img src={img('golden-rose.webp')} alt="Expositor de maquillaje Golden Rose" loading="lazy" /></figure>
+	</section>
+
+	<section class="gf-photo-copy">
+		<p class="gf-label">{t.photoLabel}</p>
+		<p class="gf-text">{t.photo}</p>
+	</section>
+
+	<section class="gf-gallery">
+		<div class="gf-gallery-col">
+			<figure><img src={img('laca.jpg')} alt="" loading="lazy" /></figure>
+			<figure><img src={img('iluminadores.jpg')} alt="" loading="lazy" /></figure>
+			<figure><img src={img('aceite.jpg')} alt="" loading="lazy" /></figure>
+			<figure><img src={img('perfect-repair.jpg')} alt="" loading="lazy" /></figure>
+		</div>
+		<div class="gf-gallery-big">
+			<figure><img src={img('estanteria.jpg')} alt="" loading="lazy" /></figure>
+			<figure><img src={img('champus.jpg')} alt="" loading="lazy" /></figure>
+		</div>
+	</section>
+</div>
+
+<script>
+	const fit = () => {
+		document.querySelectorAll<HTMLElement>('[data-gf-fit]').forEach((el) => {
+			const box = el.parentElement;
+			if (!box) return;
+			el.style.fontSize = '100px';
+			el.style.display = 'inline-block';
+			const w = el.scrollWidth;
+			const target = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight);
+			el.style.fontSize = `${Math.floor((100 * target) / w * 0.995)}px`;
+			el.style.display = 'block';
+		});
+	};
+	fit();
+	document.fonts?.ready.then(fit);
+	window.addEventListener('resize', fit);
+</script>
+
+<style>
+	.gf {
+		--pad: clamp(16px, 3vw, 42px);
+		--cream: #f2efe9;
+		width: 100vw;
+		margin-left: calc(50% - 50vw);
+		background: var(--cream);
+		color: #1a1816;
+		overflow-x: clip;
+	}
+	.gf img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.gf figure {
+		margin: 0;
+	}
+	.gf-label {
+		font-family: 'Satoshi', sans-serif;
+		font-weight: 700;
+		font-size: 12px;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		margin: 0 0 12px;
+	}
+	.gf-text {
+		font-family: 'Satoshi', sans-serif;
+		font-size: clamp(13px, 1.1vw, 15px);
+		line-height: 1.45;
+		letter-spacing: 0.04em;
+		max-width: 56ch;
+		margin: 0;
+	}
+
+	/* Portada */
+	.gf-hero {
+		position: relative;
+		margin-top: 58px;
+		height: calc(100svh - 58px);
+		min-height: 560px;
+		overflow: hidden;
+	}
+	.gf-hero-img {
+		position: absolute;
+		inset: 0;
+		height: 100% !important;
+		object-fit: cover;
+		object-position: 50% 0;
+	}
+	.gf-hero::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to top, rgba(40, 18, 8, 0.5), rgba(40, 18, 8, 0) 50%);
+		pointer-events: none;
+	}
+	.gf-hero-text {
+		z-index: 1;
+		position: absolute;
+		left: var(--pad);
+		right: var(--pad);
+		bottom: clamp(32px, 6vw, 72px);
+		color: #fff;
+	}
+	.gf-display {
+		font-family: 'Panchang', sans-serif;
+		font-weight: 800;
+		line-height: 0.9;
+		margin: 0 0 14px;
+		white-space: nowrap;
+		max-width: 100%;
+	}
+	.gf-display-box {
+		width: 70%;
+	}
+	@media (min-width: 900px) {
+		.gf-display-box { width: min(34vw, 560px); }
+	}
+	.gf-hero-intro {
+		font-family: 'Satoshi', sans-serif;
+		font-size: clamp(14px, 1.2vw, 17px);
+		line-height: 1.4;
+		max-width: 46ch;
+		margin: 0;
+	}
+	@media (min-width: 900px) {
+		.gf-hero-text {
+			right: auto;
+			width: 62vw;
+		}
+	}
+
+	/* 01 Idea */
+	.gf-idea {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: 16px;
+		padding: clamp(120px, 16vw, 240px) 0 0;
+	}
+	.gf-idea-small {
+		grid-column: 1 / 5;
+		margin-top: clamp(40px, 7vw, 120px) !important;
+		align-self: start;
+	}
+	.gf-idea-main {
+		grid-column: 6 / 13;
+	}
+	.gf-idea-main .gf-text {
+		margin-top: 24px;
+		max-width: 30ch;
+	}
+	@media (min-width: 900px) {
+		.gf-idea-small { grid-column: 2 / 5; }
+		.gf-idea-main { grid-column: 6 / 12; }
+	}
+
+	/* 02 Logotipo */
+	.gf-logo {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: 16px;
+		padding: clamp(120px, 16vw, 240px) 0 clamp(80px, 10vw, 160px);
+	}
+	.gf-logo-img {
+		grid-column: 1 / 8;
+		position: relative;
+	}
+	.gf-logo-mark {
+		position: absolute;
+		left: 30%;
+		width: 105.9%;
+		top: 42%;
+		overflow: visible;
+	}
+	.gf-logo-tag {
+		font-family: 'Bodoni Moda', serif;
+		font-size: 17px;
+		fill: #1a1816;
+	}
+	.gf-logo-copy {
+		grid-column: 1 / -1;
+		padding: 28px var(--pad) 0;
+	}
+	@media (min-width: 900px) {
+		.gf-logo-img { grid-column: 1 / 6; }
+		.gf-logo-copy {
+			grid-column: 7 / 12;
+			align-self: end;
+			padding: 0;
+		}
+	}
+
+	/* Tarjetas */
+	.gf-cards {
+		background: #140c07;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: clamp(28px, 4vw, 48px);
+		padding: clamp(56px, 9vw, 120px) var(--pad);
+	}
+	.gf-cards img {
+		width: min(60%, 520px);
+	}
+	@media (min-width: 900px) {
+		.gf-cards {
+			flex-direction: row;
+			justify-content: center;
+		}
+		.gf-cards img { width: min(34%, 520px); }
+	}
+
+	/* Ficha */
+	.gf-facts {
+		list-style: none;
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		margin: clamp(160px, 22vw, 320px) var(--pad) 0;
+		padding: 0 0 10px;
+		border-bottom: 1px solid #a8a39b;
+		font-family: 'Satoshi', sans-serif;
+		font-size: clamp(11px, 1vw, 14px);
+		letter-spacing: 0.08em;
+	}
+	.gf-facts li:last-child { text-align: right; }
+
+	/* Productos */
+	.gf-products {
+		padding: clamp(80px, 10vw, 160px) var(--pad) 0;
+	}
+	.gf-products figure {
+		position: relative;
+		max-width: 760px;
+		margin: 0 auto !important;
+	}
+	.gf-products figcaption {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 74%;
+		transform: translateY(-50%);
+		text-align: center;
+		font-family: 'Bodoni Moda', serif;
+		font-weight: 400;
+		font-size: clamp(30px, 6vw, 80px);
+		line-height: 1.05;
+		color: #1a1816;
+		padding: 0 8%;
+		text-wrap: balance;
+	}
+
+	/* imagen */
+	.gf-imagen {
+		padding: clamp(80px, 12vw, 160px) var(--pad) 0;
+	}
+	.gf-word {
+		font-family: 'Panchang', sans-serif;
+		font-weight: 800;
+		font-size: clamp(30px, 6vw, 96px);
+		line-height: 1;
+		margin: 0 0 16px;
+	}
+	.gf-imagen-grid {
+		display: grid;
+		grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+		gap: clamp(20px, 4vw, 64px);
+		max-width: 900px;
+	}
+	.gf-small {
+		font-family: 'Satoshi', sans-serif;
+		font-size: clamp(10px, 0.9vw, 12px);
+		line-height: 1.4;
+		max-width: 34ch;
+		margin: 0 0 clamp(32px, 6vw, 72px);
+	}
+	.gf-num {
+		font-family: 'Panchang', sans-serif;
+		font-weight: 800;
+		font-size: clamp(22px, 3vw, 40px);
+		line-height: 1;
+		margin: 0 0 10px 1.2em;
+	}
+	.gf-serif {
+		font-family: 'Bodoni Moda', serif;
+		font-size: clamp(14px, 1.3vw, 18px);
+		line-height: 1.4;
+		max-width: 24ch;
+		margin: 0;
+	}
+
+	/* Web */
+	.gf-web {
+		padding-top: clamp(100px, 14vw, 200px);
+	}
+	.gf-domain {
+		font-family: 'Satoshi', sans-serif;
+		font-weight: 500;
+		letter-spacing: -0.02em;
+		line-height: 0.85;
+		color: #1a1816;
+		text-decoration: none;
+		white-space: nowrap;
+		margin-bottom: -0.06em;
+		position: relative;
+		z-index: 1;
+	}
+	.gf-web-stage {
+		background: #2a221d url('/images/projects/04-glow/historia/espuma-fondo.jpg') center / cover;
+		padding: clamp(100px, 14vw, 200px) var(--pad);
+		display: flex;
+		justify-content: center;
+	}
+	.gf-web-capture {
+		width: min(84%, 760px) !important;
+		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+	}
+	.gf-web-copy {
+		padding: 28px var(--pad) 0;
+	}
+
+	/* Frase */
+	.gf-phrase {
+		padding: clamp(160px, 20vw, 300px) var(--pad) clamp(24px, 3vw, 40px);
+		text-align: right;
+	}
+	.gf-big {
+		font-family: 'Panchang', sans-serif;
+		font-weight: 500;
+		text-transform: lowercase;
+		font-size: clamp(32px, 7.4vw, 132px);
+		line-height: 1;
+		margin: 0;
+	}
+
+	/* Bodegón */
+	.gf-still {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+	}
+	.gf-still-big {
+		grid-column: 5 / 13;
+		grid-row: 1;
+	}
+	.gf-still-cut {
+		grid-column: 1 / 7;
+		grid-row: 1;
+		align-self: end;
+		margin-bottom: -18% !important;
+		margin-left: 6% !important;
+		position: relative;
+	}
+	@media (min-width: 900px) {
+		.gf-still-big { grid-column: 6 / 12; }
+		.gf-still-cut { grid-column: 2 / 6; }
+	}
+	.gf-photo-copy {
+		padding: calc(18% + 40px) var(--pad) 0;
+	}
+	@media (min-width: 900px) {
+		.gf-photo-copy {
+			padding-top: clamp(120px, 12vw, 200px);
+			padding-left: calc(var(--pad) + 8.33vw);
+		}
+	}
+
+	/* Galería final */
+	.gf-gallery {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: clamp(16px, 2vw, 32px);
+		padding: clamp(120px, 14vw, 220px) 0 clamp(120px, 14vw, 220px);
+	}
+	.gf-gallery-col {
+		grid-column: 1 / 5;
+		display: flex;
+		flex-direction: column;
+		gap: clamp(16px, 2.4vw, 32px);
+	}
+	.gf-gallery-big {
+		grid-column: 5 / 13;
+		margin-top: clamp(40px, 8vw, 140px);
+		align-self: start;
+		display: flex;
+		flex-direction: column;
+		gap: clamp(16px, 2.4vw, 32px);
+	}
+	@media (min-width: 900px) {
+		.gf-gallery-col { grid-column: 1 / 4; }
+		.gf-gallery-big { grid-column: 5 / 12; }
+	}
+</style>
