@@ -50,7 +50,7 @@ const t = {
 	<section class="gf-hero">
 		<img src={img('melena.jpg')} alt="Melena pelirroja ondulada de espaldas" class="gf-hero-img" fetchpriority="high" />
 		<div class="gf-hero-text">
-			<h1 class="gf-display" data-gf-fit>GLOW22</h1>
+			<div class="gf-display-box"><h1 class="gf-display" data-gf-fit>GLOW22</h1></div>
 			<p class="gf-hero-intro">{t.intro}</p>
 		</div>
 	</section>
@@ -220,6 +220,12 @@ const t = {
 		margin: 0 0 14px;
 		white-space: nowrap;
 		max-width: 100%;
+	}
+	.gf-display-box {
+		width: 70%;
+	}
+	@media (min-width: 900px) {
+		.gf-display-box { width: min(34vw, 560px); }
 	}
 	.gf-hero-intro {
 		font-family: 'Satoshi', sans-serif;
