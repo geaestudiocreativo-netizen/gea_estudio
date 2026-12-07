@@ -25,7 +25,7 @@ const t = {
 		campPhrase: ['del taller', 'al museo.'],
 		camp: 'La pintora: una mujer que pasa del taller al museo llevando las joyas como parte de su obra. Fotografía y vídeo con la misma luz y el mismo personaje.',
 		spaceLabel: '04 — Espacio',
-		space: 'Una tienda en el casco antiguo, medio taller de pintora, medio pequeño museo: piedra, una cortina rojo tomate y una estantería de nichos que recuerda a la tabla periódica.',
+		space: 'Una tienda en el casco antiguo, medio taller de pintora, medio pequeño museo: piedra, una cortina rojo tomate y las piezas expuestas como obras.',
 		elements: { B: 'Boro', C: 'Carbono', Al: 'Aluminio', Si: 'Silicio', Ni: 'Níquel', Cu: 'Cobre', Zn: 'Zinc', Ga: 'Galio', Ge: 'Germanio', Pd: 'Paladio', Ag: 'Plata', Cd: 'Cadmio', In: 'Indio', Sn: 'Estaño', Pt: 'Platino', Au: 'Oro', Hg: 'Mercurio', Tl: 'Talio', Pb: 'Plomo', Ds: 'Darmstadtio', Rg: 'Roentgenio', Cn: 'Copernicio', Nh: 'Nihonio', Fl: 'Flerovio' }
 	},
 	en: {
@@ -41,7 +41,7 @@ const t = {
 		campPhrase: ['from the studio', 'to the museum.'],
 		camp: 'The painter: a woman moving from the studio to the museum, wearing the jewellery as part of her work. Photography and film with the same light and the same character.',
 		spaceLabel: '04 — Space',
-		space: 'A shop in the old town, half painter\'s studio, half small museum: stone, a tomato-red curtain and a shelf of niches that recalls the periodic table.',
+		space: 'A shop in the old town, half painter\'s studio, half small museum: stone, a tomato-red curtain and the pieces displayed like artworks.',
 		elements: { B: 'Boron', C: 'Carbon', Al: 'Aluminium', Si: 'Silicon', Ni: 'Nickel', Cu: 'Copper', Zn: 'Zinc', Ga: 'Gallium', Ge: 'Germanium', Pd: 'Palladium', Ag: 'Silver', Cd: 'Cadmium', In: 'Indium', Sn: 'Tin', Pt: 'Platinum', Au: 'Gold', Hg: 'Mercury', Tl: 'Thallium', Pb: 'Lead', Ds: 'Darmstadtium', Rg: 'Roentgenium', Cn: 'Copernicium', Nh: 'Nihonium', Fl: 'Flerovium' }
 	}
 }[locale];
@@ -136,15 +136,14 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 	</section>
 
 	<section class="mf-space">
-		<div class="mf-space-grid">
-			<figure class="mf-space-front"><img src={h('fachada-v1-frontal.jpg')} alt="" loading="lazy" /></figure>
-			<figure class="mf-space-window"><img src={h('escaparate-cerca-v2.jpg')} alt="" loading="lazy" /></figure>
-		</div>
 		<div class="mf-space-copy">
 			<p class="mf-label">{t.spaceLabel}</p>
 			<p class="mf-text">{t.space}</p>
 		</div>
-		<figure class="mf-space-inside"><img src={h('interior-v1.jpg')} alt="" loading="lazy" /></figure>
+		<div class="mf-space-pair">
+			<figure><img src={h('fachada-v1-frontal.jpg')} alt="" loading="lazy" /></figure>
+			<figure><img src={h('escaparate-cerca-v2.jpg')} alt="" loading="lazy" /></figure>
+		</div>
 	</section>
 
 </div>
@@ -442,20 +441,13 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 	.mf-space {
 		padding: clamp(140px, 18vw, 280px) 0 clamp(120px, 14vw, 220px);
 	}
-	.mf-space-grid {
+	.mf-space-copy { padding: 0 var(--pad) clamp(28px, 4vw, 48px); }
+	.mf-space-pair {
 		display: grid;
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-		column-gap: clamp(12px, 2vw, 32px);
+		grid-template-columns: 1fr 1fr;
+		gap: 0;
 	}
-	.mf-space-front { grid-column: 1 / 9; }
-	.mf-space-window { grid-column: 7 / 13; grid-row: 2; margin-top: -30% !important; position: relative; }
-	.mf-space-copy { padding: 40px var(--pad) 0; }
-	.mf-space-inside { margin-top: clamp(80px, 10vw, 160px) !important; }
 	@media (min-width: 900px) {
-		.mf-space-front { grid-column: 2 / 7; }
-		.mf-space-window { grid-column: 8 / 11; grid-row: 1; align-self: end; margin-top: 0 !important; }
-		.mf-space-copy { padding: 40px var(--pad) 0 calc(var(--pad) + 8.33vw); }
-		.mf-space-inside { width: 83.33%; margin-left: auto !important; }
+		.mf-space-copy { padding-left: calc(var(--pad) + 8.33vw); }
 	}
-
 </style>
