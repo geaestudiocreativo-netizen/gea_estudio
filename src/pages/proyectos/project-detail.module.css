@@ -1175,3 +1175,7 @@
 		width: min(64vw, 260px);
 	}
 }
+
+.pageFeature {
+	padding: 0 !important;
+}

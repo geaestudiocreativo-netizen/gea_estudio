@@ -1,4 +1,5 @@
 ---
+import GlowFeature from '../../../components/ProjectFeature/GlowFeature.astro';
 import Layout from '../../../layouts/Layout.astro';
 import ProjectTabs from '../../../components/ProjectTabs/ProjectTabs.astro';
 import BrandIntro from '../../../components/BrandIntro/BrandIntro.astro';
@@ -31,6 +32,7 @@ if (projectIndex === -1) {
 }
 
 const project = projects[projectIndex];
+const feature = project.slug === 'glow';
 const previousProject = projects[(projectIndex - 1 + projects.length) % projects.length];
 const nextProject = projects[(projectIndex + 1) % projects.length];
 const content = projectDetailContent.en;
@@ -77,14 +79,16 @@ const sections = project.services.map((service) => ({
 ---
 
 <Layout title={`${project.title} | Gea Studio`} description={projectDescription}>
-	<main class={styles.page}>
+	<main class={feature ? `${styles.page} ${styles.pageFeature}` : styles.page}>
+		{feature ? <GlowFeature locale="en" /> : (
 		<header class={styles.projectHeader}>
 			<ProjectSpecs project={project} locale={'en'} hideCase={project.slug === 'g' || project.slug === 'glow' || project.slug === 'mercurio' || project.slug === 'gea-artesania'} />
 		</header>
+		)}
 
 		<div class={styles.projectContent}>
 		{
-			sections.length > 0 && (
+			!feature && sections.length > 0 && (
 				<nav class={styles.sectionTabsWrap} aria-label={content.sectionsAria}>
 					<div class={styles.sectionTabs}>
 						<ProjectTabs
@@ -97,7 +101,7 @@ const sections = project.services.map((service) => ({
 		}
 
 		{
-			sections.map((section, index) => (
+			!feature && sections.map((section, index) => (
 				<section
 					id={`panel-${section.id}`}
 					class={`${styles.section} ${section.isSocialMedia ? styles.socialMediaSection : ''}`}
