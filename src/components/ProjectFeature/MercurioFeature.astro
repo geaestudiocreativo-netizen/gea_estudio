@@ -135,7 +135,6 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 				<video src="/images/projects/05-mercurio/stack/mercurio-campana-v2.mp4" poster="/images/projects/05-mercurio/stack/mercurio-campana-v2.jpg" muted loop playsinline autoplay preload="none"></video>
 			</figure>
 			<span class="mf-tiny mf-tiny-b">fig. 02 — el museo</span>
-			<figure class="mf-film-field"><img src={f('mercurio-04.jpg')} alt="" loading="lazy" /></figure>
 		</div>
 
 		<div class="mf-collage">
@@ -455,7 +454,7 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 		align-items: end;
 	}
 	.mf-film-video {
-		grid-column: 1 / 9;
+		grid-column: 2 / 12;
 		grid-row: 2;
 	}
 	.mf-film-video video {
@@ -464,8 +463,8 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 		max-width: 100%;
 		margin: 0 auto;
 	}
-	.mf-tiny-a { grid-column: 1 / 13; grid-row: 1; margin-bottom: 14px; }
-	.mf-tiny-b { grid-column: 6 / 13; grid-row: 3; text-align: right; margin-top: 16px; }
+	.mf-tiny-a { grid-column: 2 / 12; grid-row: 1; margin-bottom: 14px; }
+	.mf-tiny-b { grid-column: 2 / 12; grid-row: 3; text-align: right; margin-top: 14px; }
 	.mf-film-field {
 		grid-column: 7 / 13;
 		grid-row: 2;
@@ -475,36 +474,24 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 		z-index: 1;
 	}
 	@media (min-width: 900px) {
-		.mf-film-video { grid-column: 4 / 8; }
-		.mf-film-field { grid-column: 9 / 12; }
-		.mf-tiny-a { grid-column: 4 / 8; }
+		.mf-film-video { grid-column: 5 / 9; }
+		.mf-tiny-a, .mf-tiny-b { grid-column: 5 / 9; }
 	}
 
 	/* Collage */
 	.mf-collage {
-		position: relative;
-		display: grid;
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-		padding-top: clamp(160px, 20vw, 300px);
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: flex-end;
+		gap: clamp(14px, 2vw, 28px);
+		padding: clamp(180px, 24vw, 360px) var(--pad);
 	}
-	.mf-col-big { grid-column: 1 / 10; grid-row: 1; }
-	.mf-col-over {
-		grid-column: 7 / 13;
-		grid-row: 1;
-		align-self: end;
-		margin-bottom: -22% !important;
-		position: relative;
-		z-index: 1;
-		border: clamp(6px, 0.8vw, 12px) solid #f2efe9;
-	}
+	.mf-col-big, .mf-col-over { width: clamp(110px, 26vw, 190px); margin: 0 !important; }
 	.mf-col-note {
-		grid-column: 1 / 7;
-		grid-row: 2;
-		padding: 18px var(--pad) 0;
-	}
-	@media (min-width: 900px) {
-		.mf-col-big { grid-column: 2 / 8; }
-		.mf-col-over { grid-column: 7 / 10; margin-bottom: -10% !important; }
+		flex-basis: 100%;
+		text-align: center;
+		padding-top: 8px;
 	}
 
 	/* Recorte final con la frase */
