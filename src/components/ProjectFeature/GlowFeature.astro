@@ -56,7 +56,18 @@ const t = {
 	</section>
 
 	<section class="gf-logo">
-		<figure class="gf-logo-img"><img src="/images/projects/04-glow/branding/glow-pelo.jpg" alt="" loading="lazy" /></figure>
+		<figure class="gf-logo-img">
+			<img src="/images/projects/04-glow/branding/glow-pelo.jpg" alt="" loading="lazy" />
+			<svg class="gf-logo-mark" viewBox="0 0 614 200" role="img" aria-label="Logotipo de GLOW22">
+				<defs>
+					<clipPath id="gf-in"><rect x="0" y="0" width="406" height="200" /></clipPath>
+					<clipPath id="gf-out"><rect x="406" y="0" width="208" height="200" /></clipPath>
+				</defs>
+				<image href={img('logo-blanco.svg')} x="100" y="0" width="511" height="152" clip-path="url(#gf-in)" />
+				<image href={img('logo-blanco.svg')} x="100" y="0" width="511" height="152" clip-path="url(#gf-out)" style="filter: brightness(0)" />
+				<text x="0" y="190" textLength="614" lengthAdjust="spacing" class="gf-logo-tag">PRODUCTOS DE PELUQUERÍA Y ESTÉTICA</text>
+			</svg>
+		</figure>
 		<div class="gf-logo-copy">
 			<p class="gf-label">{t.logoLabel}</p>
 			<p class="gf-text">{t.logo}</p>
@@ -276,12 +287,17 @@ const t = {
 		grid-column: 1 / 8;
 		position: relative;
 	}
-	.gf .gf-logo-mark {
+	.gf-logo-mark {
 		position: absolute;
-		left: 7%;
-		width: 46%;
-		top: 7%;
-		filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.18));
+		left: 30%;
+		width: 105.9%;
+		top: 42%;
+		overflow: visible;
+	}
+	.gf-logo-tag {
+		font-family: 'Bodoni Moda', serif;
+		font-size: 17px;
+		fill: #1a1816;
 	}
 	.gf-logo-copy {
 		grid-column: 1 / -1;
