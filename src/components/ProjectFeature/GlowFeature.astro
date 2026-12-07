@@ -186,7 +186,8 @@ const t = {
 	/* Portada */
 	.gf-hero {
 		position: relative;
-		height: 100svh;
+		margin-top: 58px;
+		height: calc(100svh - 58px);
 		min-height: 560px;
 		overflow: hidden;
 	}
@@ -195,8 +196,17 @@ const t = {
 		inset: 0;
 		height: 100% !important;
 		object-fit: cover;
+		object-position: 50% 0;
+	}
+	.gf-hero::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to top, rgba(40, 18, 8, 0.5), rgba(40, 18, 8, 0) 50%);
+		pointer-events: none;
 	}
 	.gf-hero-text {
+		z-index: 1;
 		position: absolute;
 		left: var(--pad);
 		right: var(--pad);
