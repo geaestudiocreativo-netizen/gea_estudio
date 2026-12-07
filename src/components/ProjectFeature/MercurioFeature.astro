@@ -1,0 +1,538 @@
+---
+// Página de proyecto de Mercurio contada como historia (misma línea que GLOW22, dic. 2026).
+import hgSvg from '../../assets/mercurio-hg-crema.svg?raw';
+
+interface Props {
+	locale: 'es' | 'en';
+}
+
+const { locale } = Astro.props;
+const f = (name: string) => `/images/projects/05-mercurio/fotografia/${name}`;
+const b = (name: string) => `/images/projects/05-mercurio/branding/${name}`;
+const h = (name: string) => `/images/projects/05-mercurio/historia/${name}`;
+
+const t = {
+	es: {
+		kicker: 'Proyecto conceptual · Joyería de plata',
+		intro: 'Una joyería de plata, de la primera idea al último detalle: concepto, marca, campaña y espacio.',
+		conceptLabel: '01 — Concepto',
+		concept: 'Plata que recuerda haber sido líquida. Cada pieza parece detenida justo antes de enfriarse: ni perfecta ni pulida del todo, con la huella del metal fundido.',
+		phrase: ['la plata,', 'líquida.'],
+		idLabel: '02 — Identidad',
+		id: 'El nombre lleva a la tabla periódica: Hg, número 80, el mercurio, el único metal líquido. El logotipo es esa casilla, con letras que gotean como la plata al fundirse.',
+		versions: 'Versiones de color: negro, rojo tomate y crema.',
+		campLabel: '03 — Campaña',
+		campPhrase: ['del taller', 'al museo.'],
+		campTitle: 'musa',
+		camp: 'Una pintora que pasa del taller al museo llevando las joyas como parte de su obra. Fotografía y vídeo con la misma luz y el mismo personaje.',
+		spaceLabel: '04 — Espacio',
+		space: 'Una tienda en el casco antiguo, medio taller de pintora, medio pequeño museo: piedra, una cortina rojo tomate y las piezas expuestas como obras.',
+		elements: { B: 'Boro', C: 'Carbono', Al: 'Aluminio', Si: 'Silicio', Ni: 'Níquel', Cu: 'Cobre', Zn: 'Zinc', Ga: 'Galio', Ge: 'Germanio', Pd: 'Paladio', Ag: 'Plata', Cd: 'Cadmio', In: 'Indio', Sn: 'Estaño', Pt: 'Platino', Au: 'Oro', Hg: 'Mercurio', Tl: 'Talio', Pb: 'Plomo', Ds: 'Darmstadtio', Rg: 'Roentgenio', Cn: 'Copernicio', Nh: 'Nihonio', Fl: 'Flerovio' }
+	},
+	en: {
+		kicker: 'Concept project · Silver jewellery',
+		intro: 'A silver jewellery brand, from the first idea to the last detail: concept, brand, campaign and space.',
+		conceptLabel: '01 — Concept',
+		concept: 'Silver that remembers being liquid. Each piece looks stopped just before it cooled: never perfectly polished, still carrying the trace of molten metal.',
+		phrase: ['silver,', 'liquid.'],
+		idLabel: '02 — Identity',
+		id: 'The name leads to the periodic table: Hg, number 80, mercury, the only liquid metal. The logo is that tile, with letters that drip like melting silver.',
+		versions: 'Colour versions: black, tomato red and cream.',
+		campLabel: '03 — Campaign',
+		campPhrase: ['from the studio', 'to the museum.'],
+		campTitle: 'muse',
+		camp: 'A painter moving from the studio to the museum, wearing the jewellery as part of her work. Photography and film with the same light and the same character.',
+		spaceLabel: '04 — Space',
+		space: 'A shop in the old town, half painter\'s studio, half small museum: stone, a tomato-red curtain and the pieces displayed like artworks.',
+		elements: { B: 'Boron', C: 'Carbon', Al: 'Aluminium', Si: 'Silicon', Ni: 'Nickel', Cu: 'Copper', Zn: 'Zinc', Ga: 'Gallium', Ge: 'Germanium', Pd: 'Palladium', Ag: 'Silver', Cd: 'Cadmium', In: 'Indium', Sn: 'Tin', Pt: 'Platinum', Au: 'Gold', Hg: 'Mercury', Tl: 'Thallium', Pb: 'Lead', Ds: 'Darmstadtium', Rg: 'Roentgenium', Cn: 'Copernicium', Nh: 'Nihonium', Fl: 'Flerovium' }
+	}
+}[locale];
+
+// Trozo de la tabla periódica: [fila, columna, número, símbolo]
+const cells: [number, number, number, keyof typeof t.elements][] = [
+	[0, 3, 5, 'B'], [0, 4, 6, 'C'],
+	[1, 3, 13, 'Al'], [1, 4, 14, 'Si'],
+	[2, 0, 28, 'Ni'], [2, 1, 29, 'Cu'], [2, 2, 30, 'Zn'], [2, 3, 31, 'Ga'], [2, 4, 32, 'Ge'],
+	[3, 0, 46, 'Pd'], [3, 1, 47, 'Ag'], [3, 2, 48, 'Cd'], [3, 3, 49, 'In'], [3, 4, 50, 'Sn'],
+	[4, 0, 78, 'Pt'], [4, 1, 79, 'Au'], [4, 2, 80, 'Hg'], [4, 3, 81, 'Tl'], [4, 4, 82, 'Pb'],
+	[5, 0, 110, 'Ds'], [5, 1, 111, 'Rg'], [5, 2, 112, 'Cn'], [5, 3, 113, 'Nh'], [5, 4, 114, 'Fl']
+];
+---
+
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@500,800&f[]=satoshi@400,500,700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Courier+Prime&display=swap" />
+
+<div class="mf">
+	<section class="mf-hero">
+		<img src={f('mercurio-02.jpg')} alt="Modelo de frente con pendientes de plata de Mercurio" class="mf-hero-img" fetchpriority="high" />
+		<div class="mf-hero-text">
+			<div class="mf-display-box"><h1 class="mf-display" data-mf-fit>MERCURIO</h1></div>
+			<p class="mf-kicker">{t.kicker}</p>
+			<p class="mf-hero-intro">{t.intro}</p>
+		</div>
+	</section>
+
+	<section class="mf-concept">
+		<figure class="mf-wave"><img src={f('mercurio-ancho-ola.jpg')} alt="" loading="lazy" /></figure>
+		<div class="mf-concept-row">
+			<figure class="mf-concept-img"><img src={f('mercurio-pendiente.jpg')} alt="" loading="lazy" /></figure>
+			<div class="mf-concept-copy">
+				<p class="mf-label">{t.conceptLabel}</p>
+				<p class="mf-text">{t.concept}</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="mf-phrase">
+		<p class="mf-big">{t.phrase[0]}<br />{t.phrase[1]}</p>
+	</section>
+
+	<section class="mf-id">
+		<div class="mf-table" style={`--img: url('${h('tabla-bn.jpg')}')`}>
+			{cells.map(([r, c, n, s]) => (
+				<div class={`mf-cell ${s === 'Hg' ? 'mf-cell-hg' : ''}`} style={`--r:${r};--c:${c};`}>
+					{s === 'Hg' ? (
+						<>
+							<div class="mf-hg" set:html={hgSvg} />
+							<span class="mf-cell-name">{t.elements[s]}</span>
+						</>
+					) : (
+						<>
+							<span class="mf-cell-n">{n}</span>
+							<span class="mf-cell-s">{s}</span>
+							<span class="mf-cell-name">{t.elements[s]}</span>
+						</>
+					)}
+				</div>
+			))}
+		</div>
+		<div class="mf-id-copy">
+			<p class="mf-label">{t.idLabel}</p>
+			<p class="mf-text">{t.id}</p>
+		</div>
+	</section>
+
+	<section class="mf-versions">
+		{['mercurio-logo-version-1.jpg', 'mercurio-logo-version-2.jpg', 'mercurio-logo-version-3.jpg', 'mercurio-logo-version-4.jpg'].map((v) => (
+			<figure><img src={b(v)} alt="" loading="lazy" /></figure>
+		))}
+		<p class="mf-caption">{t.versions}</p>
+	</section>
+
+	<section class="mf-camp">
+		<div class="mf-camp-head">
+			<p class="mf-label">{t.campLabel}</p>
+			<p class="mf-camp-title" data-mf-fit>{t.campTitle}</p>
+		</div>
+		<figure class="mf-museum"><img src={f('mercurio-ancho-museo-v3.jpg')} alt="" loading="lazy" /></figure>
+		<div class="mf-camp-copy">
+			<p class="mf-text">{t.camp}</p>
+		</div>
+
+		<div class="mf-film">
+			<span class="mf-tiny mf-tiny-a">fig. 01 — el taller</span>
+			<figure class="mf-film-video">
+				<video src="/images/projects/05-mercurio/stack/mercurio-campana-v2.mp4" poster="/images/projects/05-mercurio/stack/mercurio-campana-v2.jpg" muted loop playsinline autoplay preload="none"></video>
+			</figure>
+			<span class="mf-tiny mf-tiny-b">fig. 02 — el museo</span>
+		</div>
+
+		<div class="mf-collage">
+			<figure class="mf-col-big"><img src={f('mercurio-gargantilla.jpg')} alt="" loading="lazy" /></figure>
+			<figure class="mf-col-over"><img src={f('mercurio-05.jpg')} alt="" loading="lazy" /></figure>
+			<span class="mf-tiny mf-col-note">{locale === 'es' ? 'la obra también se lleva puesta' : 'art you can wear'}</span>
+		</div>
+
+		<figure class="mf-crop">
+			<img src={f('mercurio-01.jpg')} alt="" loading="lazy" />
+			<p class="mf-crop-phrase">{t.campPhrase[0]}<br />{t.campPhrase[1]}</p>
+		</figure>
+	</section>
+
+	<section class="mf-space">
+		<div class="mf-space-copy">
+			<p class="mf-label">{t.spaceLabel}</p>
+			<p class="mf-text">{t.space}</p>
+		</div>
+		<div class="mf-space-pair">
+			<figure><img src={h('fachada-v1-frontal.jpg')} alt="" loading="lazy" /></figure>
+			<figure><img src={h('escaparate-cerca-v2.jpg')} alt="" loading="lazy" /></figure>
+		</div>
+	</section>
+
+</div>
+
+<script>
+	const fit = () => {
+		document.querySelectorAll<HTMLElement>('[data-mf-fit]').forEach((el) => {
+			const box = el.parentElement;
+			if (!box) return;
+			el.style.fontSize = '100px';
+			el.style.display = 'inline-block';
+			const w = el.scrollWidth;
+			el.style.fontSize = `${Math.floor(((100 * box.clientWidth) / w) * 0.995)}px`;
+			el.style.display = 'block';
+		});
+	};
+	fit();
+	document.fonts?.ready.then(fit);
+	window.addEventListener('resize', fit);
+</script>
+
+<style>
+	.mf {
+		--pad: clamp(16px, 3vw, 42px);
+		width: 100vw;
+		margin-left: calc(50% - 50vw);
+		background: #f2efe9;
+		color: #1a1816;
+		overflow-x: clip;
+	}
+	.mf img,
+	.mf video {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.mf figure {
+		margin: 0;
+	}
+	.mf-label {
+		font-family: 'Satoshi', sans-serif;
+		font-weight: 700;
+		font-size: 12px;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		margin: 0 0 12px;
+	}
+	.mf-text {
+		font-family: 'Satoshi', sans-serif;
+		font-size: clamp(13px, 1.1vw, 15px);
+		line-height: 1.45;
+		letter-spacing: 0.04em;
+		max-width: 56ch;
+		margin: 0;
+	}
+
+	/* Portada */
+	.mf-hero {
+		position: relative;
+		margin-top: 58px;
+		height: calc(100svh - 58px);
+		min-height: 560px;
+		overflow: hidden;
+	}
+	.mf-hero-img {
+		position: absolute;
+		inset: 0;
+		height: 100% !important;
+		object-fit: cover;
+		object-position: 50% 20%;
+	}
+	.mf-hero::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to top, rgba(20, 16, 12, 0.5), rgba(20, 16, 12, 0) 50%);
+		pointer-events: none;
+	}
+	.mf-hero-text {
+		position: absolute;
+		z-index: 1;
+		left: var(--pad);
+		right: var(--pad);
+		bottom: clamp(32px, 6vw, 72px);
+		color: #fff;
+	}
+	.mf-display-box {
+		width: 80%;
+	}
+	.mf-display {
+		font-family: 'Panchang', sans-serif;
+		font-weight: 800;
+		line-height: 0.9;
+		margin: 0 0 12px;
+		white-space: nowrap;
+	}
+	.mf-kicker {
+		font-family: 'Satoshi', sans-serif;
+		font-size: 11px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		margin: 0 0 10px;
+	}
+	.mf-hero-intro {
+		font-family: 'Satoshi', sans-serif;
+		font-size: clamp(14px, 1.2vw, 17px);
+		line-height: 1.4;
+		max-width: 46ch;
+		margin: 0;
+	}
+	@media (min-width: 900px) {
+		.mf-hero-img { left: 50%; width: 50% !important; object-position: 50% 30%; }
+		.mf-hero::after { display: none; }
+		.mf-hero-text { right: auto; width: 42vw; color: #1a1816; }
+		.mf-display-box { width: min(42vw, 680px); }
+	}
+
+	/* 01 Concepto */
+	.mf-concept {
+		padding-top: clamp(120px, 16vw, 240px);
+	}
+	.mf-wave {
+		width: 100%;
+	}
+	.mf-concept-row {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: 16px;
+		margin-top: clamp(-120px, -8vw, -40px);
+	}
+	.mf-concept-img {
+		grid-column: 2 / 7;
+		position: relative;
+	}
+	.mf-concept-copy {
+		grid-column: 1 / -1;
+		padding: 28px var(--pad) 0;
+	}
+	@media (min-width: 900px) {
+		.mf-concept-img { grid-column: 2 / 5; }
+		.mf-concept-copy { grid-column: 6 / 11; align-self: end; padding: 0; }
+	}
+
+	/* Frase */
+	.mf-phrase {
+		padding: clamp(160px, 20vw, 300px) var(--pad) clamp(80px, 10vw, 160px);
+		text-align: right;
+	}
+	.mf-big {
+		font-family: 'Panchang', sans-serif;
+		font-weight: 500;
+		font-size: clamp(36px, 8vw, 140px);
+		line-height: 1;
+		margin: 0;
+	}
+
+	/* 02 Identidad: tabla periódica */
+	.mf-id {
+		display: grid;
+		gap: clamp(28px, 4vw, 64px);
+		padding: 0 var(--pad);
+	}
+	.mf-table {
+		--gap: clamp(3px, 0.5vw, 6px);
+		--cell: calc((min(100vw - 2 * var(--pad), 760px) - 4 * var(--gap)) / 5);
+		position: relative;
+		width: calc(5 * var(--cell) + 4 * var(--gap));
+		height: calc(6 * var(--cell) + 5 * var(--gap));
+	}
+	.mf-cell {
+		position: absolute;
+		left: calc(var(--c) * (var(--cell) + var(--gap)));
+		top: calc(var(--r) * (var(--cell) + var(--gap)));
+		width: var(--cell);
+		height: var(--cell);
+		background-image: var(--img);
+		background-size: calc(5 * var(--cell) + 4 * var(--gap)) auto;
+		background-position: calc(var(--c) * (var(--cell) + var(--gap)) * -1) calc((var(--r) * (var(--cell) + var(--gap)) + var(--cell) * 0.45) * -1);
+		box-shadow: inset 0 0 0 999px rgba(0, 0, 0, 0.14);
+		color: #fff;
+		font-family: 'Satoshi', sans-serif;
+	}
+	.mf-cell-n {
+		position: absolute;
+		left: 7%;
+		top: 6%;
+		font-size: clamp(8px, 1.1vw, 12px);
+	}
+	.mf-cell-s {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 50%;
+		transform: translateY(-58%);
+		text-align: center;
+		font-size: clamp(18px, 4vw, 40px);
+	}
+	.mf-cell-name {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 7%;
+		text-align: center;
+		font-size: clamp(7px, 1vw, 11px);
+	}
+	.mf-cell-hg {
+		background: #141210;
+		box-shadow: none;
+		color: #ece8e1;
+	}
+	.mf-hg {
+		position: absolute;
+		left: 50%;
+		top: 46%;
+		width: 46%;
+		transform: translate(-50%, -50%);
+	}
+	.mf-hg :global(svg) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	@media (min-width: 900px) {
+		.mf-id {
+			grid-template-columns: auto minmax(0, 1fr);
+			align-items: end;
+			padding-left: calc(var(--pad) + 4vw);
+		}
+		.mf-table { --cell: calc((min(56vw, 760px) - 4 * var(--gap)) / 5); }
+	}
+
+	/* Versiones */
+	.mf-versions {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(8px, 1.2vw, 16px);
+		padding: clamp(100px, 12vw, 180px) var(--pad) 0;
+	}
+	.mf-caption {
+		grid-column: 1 / -1;
+		font-family: 'Satoshi', sans-serif;
+		font-size: 11px;
+		letter-spacing: 0.08em;
+		margin: 6px 0 0;
+	}
+	@media (min-width: 900px) {
+		.mf-versions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	}
+
+	/* 03 Campaña */
+	.mf-camp {
+		padding-top: clamp(140px, 18vw, 280px);
+	}
+	.mf-camp-head {
+		padding: 0 var(--pad);
+		position: relative;
+		z-index: 2;
+		margin-bottom: -0.32em;
+		font-size: 1px;
+	}
+	.mf-camp-head .mf-label {
+		font-size: 12px;
+	}
+	.mf-camp-title {
+		font-family: 'Panchang', sans-serif;
+		font-weight: 800;
+		line-height: 0.82;
+		margin: 0;
+		white-space: nowrap;
+		color: #1a1816;
+	}
+	.mf-camp-copy {
+		padding: 28px var(--pad) 0;
+		display: flex;
+		justify-content: flex-end;
+	}
+	.mf-tiny {
+		font-family: 'Courier Prime', 'Courier New', monospace;
+		font-size: 11px;
+		letter-spacing: 0.02em;
+		text-transform: lowercase;
+	}
+
+	/* Película: banda negra con el vídeo */
+	.mf-film {
+		position: relative;
+		margin-top: clamp(100px, 12vw, 200px);
+		background: #141210;
+		color: #ece8e1;
+		padding: clamp(64px, 9vw, 140px) var(--pad);
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: 16px;
+		align-items: end;
+	}
+	.mf-film-video {
+		grid-column: 2 / 12;
+		grid-row: 2;
+	}
+	.mf-film-video video {
+		max-height: 82svh;
+		width: auto !important;
+		max-width: 100%;
+		margin: 0 auto;
+	}
+	.mf-tiny-a { grid-column: 2 / 12; grid-row: 1; margin-bottom: 14px; }
+	.mf-tiny-b { grid-column: 2 / 12; grid-row: 3; text-align: right; margin-top: 14px; }
+	.mf-film-field {
+		grid-column: 7 / 13;
+		grid-row: 2;
+		align-self: end;
+		margin-bottom: clamp(-160px, -14vw, -60px) !important;
+		position: relative;
+		z-index: 1;
+	}
+	@media (min-width: 900px) {
+		.mf-film-video { grid-column: 5 / 9; }
+		.mf-tiny-a, .mf-tiny-b { grid-column: 5 / 9; }
+	}
+
+	/* Collage */
+	.mf-collage {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		align-items: flex-end;
+		gap: clamp(14px, 2vw, 28px);
+		padding: clamp(180px, 24vw, 360px) var(--pad);
+	}
+	.mf-col-big, .mf-col-over { width: clamp(110px, 26vw, 190px); margin: 0 !important; }
+	.mf-col-note {
+		flex-basis: 100%;
+		text-align: center;
+		padding-top: 8px;
+	}
+
+	/* Recorte final con la frase */
+	.mf-crop {
+		position: relative;
+		margin-top: clamp(160px, 20vw, 300px) !important;
+		height: clamp(420px, 80svh, 900px);
+		overflow: hidden;
+	}
+	.mf-crop img {
+		position: absolute;
+		inset: 0;
+		height: 100% !important;
+		object-fit: cover;
+		object-position: 60% 62%;
+		transform: scale(1.35);
+		transform-origin: 62% 62%;
+	}
+	.mf-crop-phrase {
+		position: absolute;
+		left: var(--pad);
+		bottom: clamp(24px, 5vw, 64px);
+		margin: 0;
+		font-family: 'Panchang', sans-serif;
+		font-weight: 500;
+		font-size: clamp(36px, 8.4vw, 150px);
+		line-height: 1;
+		color: #f2efe9;
+	}
+
+	/* 04 Espacio */
+	.mf-space {
+		padding: clamp(140px, 18vw, 280px) 0 clamp(120px, 14vw, 220px);
+	}
+	.mf-space-copy { padding: 0 var(--pad) clamp(28px, 4vw, 48px); }
+	.mf-space-pair {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0;
+	}
+	@media (min-width: 900px) {
+		.mf-space-copy { padding-left: calc(var(--pad) + 8.33vw); }
+	}
+</style>
