@@ -14,7 +14,7 @@ const h = (name: string) => `/images/projects/05-mercurio/historia/${name}`;
 const t = {
 	es: {
 		kicker: 'Proyecto conceptual · Joyería de plata',
-		intro: 'Una joyería de plata, de la primera idea al último detalle: concepto, marca, campaña y pieza.',
+		intro: 'Una joyería de plata, de la primera idea al último detalle: concepto, marca, campaña y espacio.',
 		conceptLabel: '01 — Concepto',
 		concept: 'Plata que recuerda haber sido líquida. Cada pieza parece detenida justo antes de enfriarse: ni perfecta ni pulida del todo, con la huella del metal fundido.',
 		phrase: ['la plata,', 'líquida.'],
@@ -25,13 +25,11 @@ const t = {
 		camp: 'La pintora: una mujer que pasa del taller al museo llevando las joyas como parte de su obra. Fotografía y vídeo con la misma luz y el mismo personaje.',
 		spaceLabel: '04 — Espacio',
 		space: 'Una tienda en el casco antiguo, medio taller de pintora, medio pequeño museo: piedra, una cortina rojo tomate y una estantería de nichos que recuerda a la tabla periódica.',
-		pieceLabel: '05 — Pieza',
-		piece: 'Pendientes, ear cuff y gargantilla: formas de gota, nada simétrico, plata que brilla donde la toca la luz.',
 		elements: { B: 'Boro', C: 'Carbono', Al: 'Aluminio', Si: 'Silicio', Ni: 'Níquel', Cu: 'Cobre', Zn: 'Zinc', Ga: 'Galio', Ge: 'Germanio', Pd: 'Paladio', Ag: 'Plata', Cd: 'Cadmio', In: 'Indio', Sn: 'Estaño', Pt: 'Platino', Au: 'Oro', Hg: 'Mercurio', Tl: 'Talio', Pb: 'Plomo', Ds: 'Darmstadtio', Rg: 'Roentgenio', Cn: 'Copernicio', Nh: 'Nihonio', Fl: 'Flerovio' }
 	},
 	en: {
 		kicker: 'Concept project · Silver jewellery',
-		intro: 'A silver jewellery brand, from the first idea to the last detail: concept, brand, campaign and piece.',
+		intro: 'A silver jewellery brand, from the first idea to the last detail: concept, brand, campaign and space.',
 		conceptLabel: '01 — Concept',
 		concept: 'Silver that remembers being liquid. Each piece looks stopped just before it cooled: never perfectly polished, still carrying the trace of molten metal.',
 		phrase: ['silver,', 'liquid.'],
@@ -42,8 +40,6 @@ const t = {
 		camp: 'The painter: a woman moving from the studio to the museum, wearing the jewellery as part of her work. Photography and film with the same light and the same character.',
 		spaceLabel: '04 — Space',
 		space: 'A shop in the old town, half painter\'s studio, half small museum: stone, a tomato-red curtain and a shelf of niches that recalls the periodic table.',
-		pieceLabel: '05 — Piece',
-		piece: 'Earrings, ear cuff and choker: drop shapes, nothing symmetrical, silver that shines where the light touches it.',
 		elements: { B: 'Boron', C: 'Carbon', Al: 'Aluminium', Si: 'Silicon', Ni: 'Nickel', Cu: 'Copper', Zn: 'Zinc', Ga: 'Gallium', Ge: 'Germanium', Pd: 'Palladium', Ag: 'Silver', Cd: 'Cadmium', In: 'Indium', Sn: 'Tin', Pt: 'Platinum', Au: 'Gold', Hg: 'Mercury', Tl: 'Thallium', Pb: 'Lead', Ds: 'Darmstadtium', Rg: 'Roentgenium', Cn: 'Copernicium', Nh: 'Nihonium', Fl: 'Flerovium' }
 	}
 }[locale];
@@ -131,6 +127,8 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 				<video src="/images/projects/05-mercurio/stack/mercurio-campana-v2.mp4" poster="/images/projects/05-mercurio/stack/mercurio-campana-v2.jpg" muted loop playsinline autoplay preload="none"></video>
 			</figure>
 			<figure class="mf-camp-b"><img src={f('mercurio-05.jpg')} alt="" loading="lazy" /></figure>
+			<figure class="mf-camp-c"><img src={f('mercurio-01.jpg')} alt="" loading="lazy" /></figure>
+			<figure class="mf-camp-d"><img src={f('mercurio-gargantilla.jpg')} alt="" loading="lazy" /></figure>
 		</div>
 	</section>
 
@@ -146,16 +144,6 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 		<figure class="mf-space-inside"><img src={h('interior-v1.jpg')} alt="" loading="lazy" /></figure>
 	</section>
 
-	<section class="mf-piece">
-		<div class="mf-piece-copy">
-			<p class="mf-label">{t.pieceLabel}</p>
-			<p class="mf-text">{t.piece}</p>
-		</div>
-		<div class="mf-piece-grid">
-			<figure class="mf-piece-small"><img src={f('mercurio-01.jpg')} alt="" loading="lazy" /></figure>
-			<figure class="mf-piece-big"><img src={f('mercurio-gargantilla.jpg')} alt="" loading="lazy" /></figure>
-		</div>
-	</section>
 </div>
 
 <script>
@@ -419,6 +407,12 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 	.mf-camp-a { grid-column: 1 / 6; }
 	.mf-camp-video { grid-column: 7 / 12; margin-top: clamp(80px, 14vw, 220px) !important; }
 	.mf-camp-b { grid-column: 3 / 9; margin-top: clamp(40px, 6vw, 100px) !important; grid-row: 2; }
+	.mf-camp-c { grid-column: 1 / 5; grid-row: 3; align-self: end; margin-top: clamp(60px, 10vw, 160px) !important; }
+	.mf-camp-d { grid-column: 6 / 13; grid-row: 3; margin-top: clamp(60px, 10vw, 160px) !important; }
+	@media (min-width: 900px) {
+		.mf-camp-c { grid-column: 2 / 5; grid-row: 2; }
+		.mf-camp-d { grid-column: 6 / 11; grid-row: 2; }
+	}
 	@media (min-width: 900px) {
 		.mf-camp-copy { padding-left: calc(var(--pad) + 8.33vw); }
 		.mf-camp-a { grid-column: 2 / 5; }
@@ -428,7 +422,7 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 
 	/* 04 Espacio */
 	.mf-space {
-		padding-top: clamp(140px, 18vw, 280px);
+		padding: clamp(140px, 18vw, 280px) 0 clamp(120px, 14vw, 220px);
 	}
 	.mf-space-grid {
 		display: grid;
@@ -446,26 +440,4 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 		.mf-space-inside { width: 83.33%; margin-left: auto !important; }
 	}
 
-	/* 05 Pieza */
-	.mf-piece {
-		padding: clamp(140px, 18vw, 280px) 0 clamp(120px, 14vw, 220px);
-	}
-	.mf-piece-copy {
-		padding: 0 var(--pad) clamp(40px, 6vw, 80px);
-		display: flex;
-		flex-direction: column;
-		align-items: flex-end;
-		text-align: right;
-	}
-	.mf-piece-grid {
-		display: grid;
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-		column-gap: clamp(12px, 2vw, 32px);
-	}
-	.mf-piece-small { grid-column: 1 / 5; align-self: end; }
-	.mf-piece-big { grid-column: 6 / 13; }
-	@media (min-width: 900px) {
-		.mf-piece-small { grid-column: 2 / 5; }
-		.mf-piece-big { grid-column: 6 / 11; }
-	}
 </style>
