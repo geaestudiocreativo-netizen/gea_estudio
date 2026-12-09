@@ -188,10 +188,7 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 			<p class="mf-label">{t.spaceLabel}</p>
 			<p class="mf-text">{t.space}</p>
 		</div>
-		<div class="mf-space-pair">
-			<figure><img src={h('06-espacio-fachada.jpg')} alt="" loading="lazy" /></figure>
-			<figure><img src={h('06-espacio-escaparate.jpg')} alt="" loading="lazy" /></figure>
-		</div>
+		<figure class="mf-space-img"><img src={h('06-espacio-fachada.jpg')} alt="Fachada de la tienda de Mercurio en el Casco Antiguo de Logroño" loading="lazy" /></figure>
 		<div class="mf-drop">
 			<p class="mf-drop-title">{t.dropTitle}</p>
 			<p class="mf-text">{t.drop}</p>
@@ -514,11 +511,6 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 		padding: clamp(140px, 18vw, 280px) 0 clamp(120px, 14vw, 220px);
 	}
 	.mf-space-copy { padding: 0 var(--pad) clamp(28px, 4vw, 48px); }
-	.mf-space-pair {
-		display: grid;
-		grid-template-columns: 1.5fr 0.8fr;
-	}
-	.mf-space-pair img { height: 100% !important; object-fit: cover; }
 	@media (min-width: 900px) {
 		.mf-space-copy { padding-left: calc(var(--pad) + 8.33vw); }
 	}
