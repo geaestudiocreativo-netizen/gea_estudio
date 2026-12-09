@@ -13,37 +13,51 @@ const h = (name: string) => `/images/projects/05-mercurio/historia/${name}`;
 
 const t = {
 	es: {
-		kicker: 'Proyecto conceptual · Joyería de plata',
-		intro: 'Una joyería de plata, de la primera idea al último detalle: concepto, marca, campaña y espacio.',
-		conceptLabel: '01 — Concepto',
-		concept: 'Plata que recuerda haber sido líquida. Cada pieza parece detenida justo antes de enfriarse: ni perfecta ni pulida del todo, con la huella del metal fundido.',
+		kicker: 'Joyería · Proyecto conceptual',
+		intro: 'Una joyera que trabaja la plata a mano y no tiene nombre, imagen ni tienda. El encargo, ficticio: crear su marca desde cero, de la idea a la puerta de la tienda.',
+		areas: ['Concepto y dirección creativa', 'Identidad y personalidad', 'Producto y presentación', 'Imagen y contenido', 'Espacio y experiencia'],
+		ideaLabel: '02 — La idea',
+		ideaQuote: '«Plata que recuerda haber sido líquida».',
+		idea: 'El mercurio es el único metal líquido. Su símbolo, Hg, viene de hydrargyrum, que significa «plata líquida». Toda la marca nace de ahí: piezas que parecen gotas detenidas justo antes de caer.',
 		phrase: ['la plata,', 'líquida.'],
-		idLabel: '02 — Identidad',
-		id: 'El nombre lleva a la tabla periódica: Hg, número 80, el mercurio, el único metal líquido. El logotipo es esa casilla, con letras que gotean como la plata al fundirse.',
-		versions: 'Versiones de color: negro, rojo tomate y crema.',
-		campLabel: '03 — Campaña',
-		campPhrase: ['del taller', 'al museo.'],
+		idLabel: '03 — Identidad',
+		id: 'La casilla 80 de la tabla periódica, con las letras Hg dibujadas como metal fundido. Un rojo tomate para la campaña y crema y negro para el día a día.',
+		prodLabel: '04 — Producto',
+		prodTitle: 'colada',
+		prod: 'Tres piezas, una firma cada una: el collar, con la gota que nace del propio hilo; el brazalete, vertido a mano con una cornalina; y el anillo, una gota que se escurre por la mano.',
+		pieces: ['el collar', 'el brazalete', 'el anillo'],
+		imgLabel: '05 — Imagen y contenido',
+		img: 'Dos historias. «La pintora», del atelier al museo, en reel y retratos. Y «Colada», en la lava de Lanzarote, donde la roca también fue líquida.',
 		campTitle: 'musa',
-		camp: 'Una pintora que pasa del taller al museo llevando las joyas como parte de su obra. Fotografía y vídeo con la misma luz y el mismo personaje.',
-		spaceLabel: '04 — Espacio',
-		space: 'Una tienda en el casco antiguo, medio taller de pintora, medio pequeño museo: piedra, una cortina rojo tomate y las piezas expuestas como obras.',
+		campPhrase: ['del taller', 'al museo.'],
+		spaceLabel: '06 — Espacio y experiencia',
+		space: 'La tienda, en el Casco Antiguo de Logroño: un escaparate casi vacío, gotas de papel hechas a mano y la cortina roja.',
+		dropTitle: 'tu gota',
+		drop: 'Dentro, la experiencia «Tu gota»: el cliente deja caer cera en agua fría y esa forma, imposible de repetir, se funde en plata.',
 		elements: { B: 'Boro', C: 'Carbono', Al: 'Aluminio', Si: 'Silicio', Ni: 'Níquel', Cu: 'Cobre', Zn: 'Zinc', Ga: 'Galio', Ge: 'Germanio', Pd: 'Paladio', Ag: 'Plata', Cd: 'Cadmio', In: 'Indio', Sn: 'Estaño', Pt: 'Platino', Au: 'Oro', Hg: 'Mercurio', Tl: 'Talio', Pb: 'Plomo', Ds: 'Darmstadtio', Rg: 'Roentgenio', Cn: 'Copernicio', Nh: 'Nihonio', Fl: 'Flerovio' }
 	},
 	en: {
-		kicker: 'Concept project · Silver jewellery',
-		intro: 'A silver jewellery brand, from the first idea to the last detail: concept, brand, campaign and space.',
-		conceptLabel: '01 — Concept',
-		concept: 'Silver that remembers being liquid. Each piece looks stopped just before it cooled: never perfectly polished, still carrying the trace of molten metal.',
+		kicker: 'Jewellery · Concept project',
+		intro: 'A silversmith who works silver by hand, with no name, no image and no shop. The brief, fictional: build her brand from scratch, from the idea to the shop door.',
+		areas: ['Concept and creative direction', 'Identity and personality', 'Product and presentation', 'Image and content', 'Space and experience'],
+		ideaLabel: '02 — The idea',
+		ideaQuote: '“Silver that remembers being liquid.”',
+		idea: 'Mercury is the only liquid metal. Its symbol, Hg, comes from hydrargyrum, “liquid silver”. The whole brand grows from there: pieces that look like drops stopped just before falling.',
 		phrase: ['silver,', 'liquid.'],
-		idLabel: '02 — Identity',
-		id: 'The name leads to the periodic table: Hg, number 80, mercury, the only liquid metal. The logo is that tile, with letters that drip like melting silver.',
-		versions: 'Colour versions: black, tomato red and cream.',
-		campLabel: '03 — Campaign',
-		campPhrase: ['from the studio', 'to the museum.'],
+		idLabel: '03 — Identity',
+		id: 'Tile 80 of the periodic table, with the letters Hg drawn as molten metal. Tomato red for the campaign, cream and black for every day.',
+		prodLabel: '04 — Product',
+		prodTitle: 'colada',
+		prod: 'Three pieces, one signature each: the necklace, with a drop growing from the chain itself; the cuff, hand-poured around a carnelian; and the ring, a drop running down the hand.',
+		pieces: ['the necklace', 'the cuff', 'the ring'],
+		imgLabel: '05 — Image and content',
+		img: 'Two stories. “The painter”, from the studio to the museum, in a reel and portraits. And “Colada”, on the lava fields of Lanzarote, where the rock was once liquid too.',
 		campTitle: 'muse',
-		camp: 'A painter moving from the studio to the museum, wearing the jewellery as part of her work. Photography and film with the same light and the same character.',
-		spaceLabel: '04 — Space',
-		space: 'A shop in the old town, half painter\'s studio, half small museum: stone, a tomato-red curtain and the pieces displayed like artworks.',
+		campPhrase: ['from the studio', 'to the museum.'],
+		spaceLabel: '06 — Space and experience',
+		space: 'The shop, in Logroño\'s old town: an almost empty window, handmade paper drops and the red curtain.',
+		dropTitle: 'your drop',
+		drop: 'Inside, the “Your drop” experience: the customer drops hot wax into cold water, and that shape, impossible to repeat, is cast in silver.',
 		elements: { B: 'Boron', C: 'Carbon', Al: 'Aluminium', Si: 'Silicon', Ni: 'Nickel', Cu: 'Copper', Zn: 'Zinc', Ga: 'Gallium', Ge: 'Germanium', Pd: 'Palladium', Ag: 'Silver', Cd: 'Cadmium', In: 'Indium', Sn: 'Tin', Pt: 'Platinum', Au: 'Gold', Hg: 'Mercury', Tl: 'Thallium', Pb: 'Lead', Ds: 'Darmstadtium', Rg: 'Roentgenium', Cn: 'Copernicium', Nh: 'Nihonium', Fl: 'Flerovium' }
 	}
 }[locale];
@@ -72,15 +86,17 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 		</div>
 	</section>
 
-	<section class="mf-concept">
-		<figure class="mf-wave"><img src={f('mercurio-ancho-ola.jpg')} alt="" loading="lazy" /></figure>
-		<div class="mf-concept-row">
-			<figure class="mf-concept-img"><img src={f('mercurio-pendiente.jpg')} alt="" loading="lazy" /></figure>
-			<div class="mf-concept-copy">
-				<p class="mf-label">{t.conceptLabel}</p>
-				<p class="mf-text">{t.concept}</p>
-			</div>
+	<ul class="mf-areas">
+		{t.areas.map((a, i) => <li class="mf-tiny"><span>0{i + 1}</span> {a}</li>)}
+	</ul>
+
+	<section class="mf-idea">
+		<div class="mf-idea-copy">
+			<p class="mf-label">{t.ideaLabel}</p>
+			<p class="mf-quote">{t.ideaQuote}</p>
+			<p class="mf-text">{t.idea}</p>
 		</div>
+		<figure class="mf-idea-img"><img src={h('02-idea-logo.jpg')} alt="Logotipo de Mercurio en crema, sobre fondo claro y sobre foto desenfocada" loading="lazy" /></figure>
 	</section>
 
 	<section class="mf-phrase">
@@ -112,34 +128,52 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 		</div>
 	</section>
 
-	<section class="mf-versions">
-		{['mercurio-logo-version-1.jpg', 'mercurio-logo-version-2.jpg', 'mercurio-logo-version-3.jpg', 'mercurio-logo-version-4.jpg'].map((v) => (
-			<figure><img src={b(v)} alt="" loading="lazy" /></figure>
-		))}
-		<p class="mf-caption">{t.versions}</p>
+	<section class="mf-id-sheets">
+		<figure class="mf-sheet-versions"><img src={h('03-identidad-versiones.jpg')} alt="Aplicaciones y versiones de color del logotipo" loading="lazy" /></figure>
+		<figure class="mf-sheet-tomate"><img src={h('03-identidad-tomate.jpg')} alt="Logotipo en rojo tomate sobre negro" loading="lazy" /></figure>
+	</section>
+
+	<section class="mf-prod">
+		<div class="mf-prod-head">
+			<p class="mf-label">{t.prodLabel}</p>
+			<p class="mf-prod-title" data-mf-fit>{t.prodTitle}</p>
+		</div>
+		<div class="mf-prod-grid">
+			<figure class="mf-p1"><img src={h('04-producto-collar.jpg')} alt="" loading="lazy" /><figcaption class="mf-tiny">i. {t.pieces[0]}</figcaption></figure>
+			<figure class="mf-p2"><img src={h('04-producto-brazalete.jpg')} alt="" loading="lazy" /><figcaption class="mf-tiny">ii. {t.pieces[1]}</figcaption></figure>
+			<figure class="mf-p3"><img src={h('04-producto-anillo.jpg')} alt="" loading="lazy" /><figcaption class="mf-tiny">iii. {t.pieces[2]}</figcaption></figure>
+		</div>
+		<div class="mf-prod-copy"><p class="mf-text">{t.prod}</p></div>
+	</section>
+
+	<section class="mf-img">
+		<div class="mf-img-copy">
+			<p class="mf-label">{t.imgLabel}</p>
+			<p class="mf-text">{t.img}</p>
+		</div>
+		<div class="mf-img-pair">
+			<figure class="mf-img-lips"><img src={h('05-imagen-anillo-labios.jpg')} alt="" loading="lazy" /></figure>
+			<figure class="mf-img-mag"><img src={h('05-imagen-revista-brazalete.jpg')} alt="" loading="lazy" /></figure>
+		</div>
 	</section>
 
 	<section class="mf-camp">
 		<div class="mf-camp-head">
-			<p class="mf-label">{t.campLabel}</p>
 			<p class="mf-camp-title" data-mf-fit>{t.campTitle}</p>
 		</div>
-		<figure class="mf-museum"><img src={f('mercurio-ancho-museo-v3.jpg')} alt="" loading="lazy" /></figure>
-		<div class="mf-camp-copy">
-			<p class="mf-text">{t.camp}</p>
-		</div>
+		<figure class="mf-museum"><img src={h('05-imagen-pintora-museo.jpg')} alt="" loading="lazy" /></figure>
 
 		<div class="mf-film">
 			<span class="mf-tiny mf-tiny-a">fig. 01 — el taller</span>
 			<figure class="mf-film-video">
-				<video src="/images/projects/05-mercurio/stack/mercurio-campana-v2.mp4" poster="/images/projects/05-mercurio/stack/mercurio-campana-v2.jpg" muted loop playsinline autoplay preload="none"></video>
+				<video src={h('05-reel-pintora.mp4')} poster={h('05-reel-pintora.jpg')} muted loop playsinline autoplay preload="none"></video>
 			</figure>
 			<span class="mf-tiny mf-tiny-b">fig. 02 — el museo</span>
 		</div>
 
 		<div class="mf-collage">
-			<figure class="mf-col-big"><img src={f('mercurio-gargantilla.jpg')} alt="" loading="lazy" /></figure>
-			<figure class="mf-col-over"><img src={f('mercurio-05.jpg')} alt="" loading="lazy" /></figure>
+			<figure class="mf-col-big"><img src={h('05-imagen-pintora-retrato.jpg')} alt="" loading="lazy" /></figure>
+			<figure class="mf-col-over"><img src={f('mercurio-gargantilla.jpg')} alt="" loading="lazy" /></figure>
 			<span class="mf-tiny mf-col-note">{locale === 'es' ? 'la obra también se lleva puesta' : 'art you can wear'}</span>
 		</div>
 
@@ -155,11 +189,19 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 			<p class="mf-text">{t.space}</p>
 		</div>
 		<div class="mf-space-pair">
-			<figure><img src={h('fachada-v1-frontal.jpg')} alt="" loading="lazy" /></figure>
-			<figure><img src={h('escaparate-cerca-v2.jpg')} alt="" loading="lazy" /></figure>
+			<figure><img src={h('06-espacio-fachada.jpg')} alt="" loading="lazy" /></figure>
+			<figure><img src={h('06-espacio-escaparate.jpg')} alt="" loading="lazy" /></figure>
+		</div>
+		<div class="mf-drop">
+			<p class="mf-drop-title">{t.dropTitle}</p>
+			<p class="mf-text">{t.drop}</p>
 		</div>
 	</section>
 
+	<section class="mf-end">
+		<img src={h('05-imagen-lanzarote.jpg')} alt="" loading="lazy" />
+		<div class="mf-end-logo" set:html={hgSvg} />
+	</section>
 </div>
 
 <script>
@@ -275,32 +317,6 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 		.mf-display-box { width: min(42vw, 680px); }
 	}
 
-	/* 01 Concepto */
-	.mf-concept {
-		padding-top: clamp(120px, 16vw, 240px);
-	}
-	.mf-wave {
-		width: 100%;
-	}
-	.mf-concept-row {
-		display: grid;
-		grid-template-columns: repeat(12, minmax(0, 1fr));
-		column-gap: 16px;
-		margin-top: clamp(-120px, -8vw, -40px);
-	}
-	.mf-concept-img {
-		grid-column: 2 / 7;
-		position: relative;
-	}
-	.mf-concept-copy {
-		grid-column: 1 / -1;
-		padding: 28px var(--pad) 0;
-	}
-	@media (min-width: 900px) {
-		.mf-concept-img { grid-column: 2 / 5; }
-		.mf-concept-copy { grid-column: 6 / 11; align-self: end; padding: 0; }
-	}
-
 	/* Frase */
 	.mf-phrase {
 		padding: clamp(160px, 20vw, 300px) var(--pad) clamp(80px, 10vw, 160px);
@@ -389,24 +405,6 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 		.mf-table { --cell: calc((min(56vw, 760px) - 4 * var(--gap)) / 5); }
 	}
 
-	/* Versiones */
-	.mf-versions {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: clamp(8px, 1.2vw, 16px);
-		padding: clamp(100px, 12vw, 180px) var(--pad) 0;
-	}
-	.mf-caption {
-		grid-column: 1 / -1;
-		font-family: 'Satoshi', sans-serif;
-		font-size: 11px;
-		letter-spacing: 0.08em;
-		margin: 6px 0 0;
-	}
-	@media (min-width: 900px) {
-		.mf-versions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-	}
-
 	/* 03 Campaña */
 	.mf-camp {
 		padding-top: clamp(140px, 18vw, 280px);
@@ -417,9 +415,6 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 		z-index: 2;
 		margin-bottom: -0.32em;
 		font-size: 1px;
-	}
-	.mf-camp-head .mf-label {
-		font-size: 12px;
 	}
 	.mf-camp-title {
 		font-family: 'Panchang', sans-serif;
@@ -465,14 +460,6 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 	}
 	.mf-tiny-a { grid-column: 2 / 12; grid-row: 1; margin-bottom: 14px; }
 	.mf-tiny-b { grid-column: 2 / 12; grid-row: 3; text-align: right; margin-top: 14px; }
-	.mf-film-field {
-		grid-column: 7 / 13;
-		grid-row: 2;
-		align-self: end;
-		margin-bottom: clamp(-160px, -14vw, -60px) !important;
-		position: relative;
-		z-index: 1;
-	}
 	@media (min-width: 900px) {
 		.mf-film-video { grid-column: 5 / 9; }
 		.mf-tiny-a, .mf-tiny-b { grid-column: 5 / 9; }
@@ -529,10 +516,113 @@ const cells: [number, number, number, keyof typeof t.elements][] = [
 	.mf-space-copy { padding: 0 var(--pad) clamp(28px, 4vw, 48px); }
 	.mf-space-pair {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 0;
+		grid-template-columns: 1.5fr 0.8fr;
 	}
+	.mf-space-pair img { height: 100% !important; object-fit: cover; }
 	@media (min-width: 900px) {
 		.mf-space-copy { padding-left: calc(var(--pad) + 8.33vw); }
 	}
+
+	/* Áreas */
+	.mf-areas {
+		list-style: none;
+		margin: 0;
+		padding: 22px var(--pad) 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px 22px;
+	}
+	.mf-areas span { opacity: 0.5; }
+
+	/* 02 La idea */
+	.mf-idea { padding-top: clamp(120px, 16vw, 240px); }
+	.mf-idea-copy { padding: 0 var(--pad) clamp(32px, 5vw, 64px); }
+	.mf-quote {
+		font-family: 'Bodoni Moda', serif;
+		font-size: clamp(26px, 4vw, 56px);
+		line-height: 1.05;
+		margin: 0 0 18px;
+		max-width: 16ch;
+	}
+	@media (min-width: 900px) {
+		.mf-idea-copy { padding-left: calc(var(--pad) + 8.33vw); }
+	}
+
+	/* Láminas de identidad */
+	.mf-id-sheets {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		row-gap: clamp(80px, 10vw, 160px);
+		padding-top: clamp(100px, 12vw, 180px);
+	}
+	.mf-sheet-versions { grid-column: 3 / 12; }
+	.mf-sheet-tomate { grid-column: 1 / -1; }
+	@media (min-width: 900px) {
+		.mf-sheet-versions { grid-column: 6 / 11; }
+	}
+
+	/* 04 Producto */
+	.mf-prod { padding: clamp(140px, 18vw, 280px) var(--pad) 0; }
+	.mf-prod-head { font-size: 1px; margin-bottom: clamp(16px, 2vw, 28px); }
+	.mf-prod-head .mf-label { font-size: 12px; }
+	.mf-prod-title {
+		font-family: 'Panchang', sans-serif;
+		font-weight: 800;
+		line-height: 0.82;
+		margin: 0;
+		white-space: nowrap;
+	}
+	.mf-prod-grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: clamp(8px, 1.2vw, 16px);
+		row-gap: clamp(40px, 6vw, 80px);
+		align-items: start;
+	}
+	.mf-prod-grid figcaption { display: block; margin-top: 8px; }
+	.mf-p1 { grid-column: 1 / 9; }
+	.mf-p2 { grid-column: 5 / 13; }
+	.mf-p3 { grid-column: 2 / 8; }
+	.mf-prod-copy { display: flex; justify-content: flex-end; padding-top: clamp(32px, 4vw, 56px); }
+	@media (min-width: 900px) {
+		.mf-p1 { grid-column: 1 / 5; }
+		.mf-p2 { grid-column: 5 / 9; margin-top: 18%; }
+		.mf-p3 { grid-column: 9 / 13; margin-top: 6%; }
+	}
+
+	/* 05 Imagen y contenido */
+	.mf-img { padding-top: clamp(140px, 18vw, 280px); }
+	.mf-img-copy { padding: 0 var(--pad) clamp(28px, 4vw, 48px); }
+	.mf-img-pair {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		align-items: end;
+	}
+	.mf-img-lips { grid-column: 1 / -1; grid-row: 1; }
+	.mf-img-mag { grid-column: 8 / 13; grid-row: 2; margin: clamp(-120px, -12vw, -60px) var(--pad) 0 0 !important; position: relative; border: clamp(6px, 0.8vw, 12px) solid #f2efe9; }
+	@media (min-width: 900px) {
+		.mf-img-copy { padding-left: calc(var(--pad) + 8.33vw); }
+		.mf-img-lips { grid-column: 1 / 8; }
+		.mf-img-mag { grid-column: 9 / 12; grid-row: 1; margin: 0 0 12% !important; border: 0; }
+	}
+	.mf-museum { width: 62%; margin-left: auto !important; margin-right: var(--pad) !important; }
+	@media (min-width: 900px) { .mf-museum { width: 34%; margin-right: 16.66% !important; } }
+
+	/* Tu gota */
+	.mf-drop { padding: clamp(100px, 12vw, 180px) var(--pad) 0; text-align: center; }
+	.mf-drop .mf-text { margin: 0 auto; }
+	.mf-drop-title {
+		font-family: 'Bodoni Moda', serif;
+		font-style: italic;
+		font-size: clamp(56px, 12vw, 200px);
+		line-height: 0.9;
+		margin: 0 0 24px;
+		color: #E0442E;
+	}
+
+	/* 07 Cierre */
+	.mf-end { position: relative; height: clamp(560px, 100svh, 1100px); overflow: hidden; }
+	.mf-end img { position: absolute; inset: 0; height: 100% !important; object-fit: cover; object-position: 50% 60%; }
+	.mf-end-logo { position: absolute; left: 50%; top: 16%; width: clamp(64px, 8vw, 120px); transform: translateX(-50%); filter: brightness(0.12); }
+	.mf-end-logo :global(svg) { display: block; width: 100%; height: auto; }
 </style>
