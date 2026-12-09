@@ -1,4 +1,5 @@
 ---
+import GFeature from '../../../components/ProjectFeature/GFeature.astro';
 import MercurioFeature from '../../../components/ProjectFeature/MercurioFeature.astro';
 import GlowFeature from '../../../components/ProjectFeature/GlowFeature.astro';
 import Layout from '../../../layouts/Layout.astro';
@@ -33,7 +34,7 @@ if (projectIndex === -1) {
 }
 
 const project = projects[projectIndex];
-const feature = project.slug === 'glow' || project.slug === 'mercurio';
+const feature = project.slug === 'glow' || project.slug === 'mercurio' || project.slug === 'g';
 const previousProject = projects[(projectIndex - 1 + projects.length) % projects.length];
 const nextProject = projects[(projectIndex + 1) % projects.length];
 const content = projectDetailContent.en;
@@ -81,9 +82,9 @@ const sections = project.services.map((service) => ({
 
 <Layout title={`${project.title} | Gea Studio`} description={projectDescription}>
 	<main class={feature ? `${styles.page} ${styles.pageFeature}` : styles.page}>
-		{feature ? (project.slug === 'glow' ? <GlowFeature locale="en" /> : <MercurioFeature locale="en" />) : (
+		{feature ? (project.slug === 'glow' ? <GlowFeature locale="en" /> : project.slug === 'g' ? <GFeature locale="en" /> : <MercurioFeature locale="en" />) : (
 		<header class={styles.projectHeader}>
-			<ProjectSpecs project={project} locale={'en'} hideCase={project.slug === 'g' || project.slug === 'glow' || project.slug === 'mercurio' || project.slug === 'gea-artesania'} />
+			<ProjectSpecs project={project} locale={'en'} hideCase={project.slug === 'g' || project.slug === 'glow' || project.slug === 'mercurio' || project.slug === 'g' || project.slug === 'gea-artesania'} />
 		</header>
 		)}
 

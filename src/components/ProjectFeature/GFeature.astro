@@ -1,0 +1,379 @@
+---
+// Página de proyecto de .G contada como historia (misma línea que GLOW22 y Mercurio, dic. 2026).
+interface Props {
+	locale: 'es' | 'en';
+}
+
+const { locale } = Astro.props;
+const g = (name: string) => `/images/projects/02-punto-g/${name}`;
+
+const t = {
+	es: {
+		kicker: 'Pastelería · Las Rozas, Madrid',
+		intro: 'Tartas artesanales que merecían verse como se saborean. Identidad, dos sesiones de fotografía y una web editorial.',
+		idLabel: '01 — Identidad',
+		id: 'Un punto y una G: la firma de Gabriel García. Marrón oscuro y marfil, como el cacao y la nata, y un azul bebé para la cinta.',
+		phrase: ['más que tartas,', 'momentos.'],
+		packLabel: '02 — Packaging y papelería',
+		pack: 'Cajas en los dos colores de la marca, una pegatina redonda para cerrarlas y una tarjeta cuadrada con un QR para pedir la siguiente.',
+		cardNote: 'escanea tu próximo antojo',
+		photoLabel: '03 — Fotografía',
+		photo: 'Dos sesiones: Gabriel en plena faena y las tartas recién cortadas, muy de cerca, para que se note la textura.',
+		photoTitle: 'antojo',
+		webLabel: '04 — Web',
+		web: 'Una web editorial donde las tartas mandan: mucha foto y poco texto.',
+		reel: 'he diseñado una web que da hambre'
+	},
+	en: {
+		kicker: 'Bakery · Las Rozas, Madrid',
+		intro: 'Handmade cakes that deserved to look the way they taste. Identity, two photo shoots and an editorial website.',
+		idLabel: '01 — Identity',
+		id: 'A dot and a G: Gabriel García\'s signature. Dark brown and ivory, like cocoa and cream, and a baby blue for the ribbon.',
+		phrase: ['more than cakes,', 'moments.'],
+		packLabel: '02 — Packaging and stationery',
+		pack: 'Boxes in the two brand colours, a round sticker to seal them and a square card with a QR code to order the next one.',
+		cardNote: 'scan your next craving',
+		photoLabel: '03 — Photography',
+		photo: 'Two shoots: Gabriel at work and the cakes freshly cut, up close, so you can feel the texture.',
+		photoTitle: 'craving',
+		webLabel: '04 — Website',
+		web: 'An editorial website where the cakes lead: lots of photography and little text.',
+		reel: 'i designed a website that makes you hungry'
+	}
+}[locale];
+---
+
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@500,800&f[]=satoshi@400,500,700&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Courier+Prime&display=swap" />
+
+<div class="xg">
+	<section class="xg-hero">
+		<img src={g('fotografia/fotografia_gabi_cocinando.JPG')} alt="Gabriel García terminando una tarta" class="xg-hero-img" fetchpriority="high" />
+		<div class="xg-hero-text">
+			<div class="xg-display-box"><h1 class="xg-display" data-xg-fit>.G</h1></div>
+			<p class="xg-kicker">{t.kicker}</p>
+			<p class="xg-hero-intro">{t.intro}</p>
+		</div>
+	</section>
+
+	<section class="xg-id">
+		<figure class="xg-logo"><img src={g('branding/Logotype.jpg')} alt="Logotipo de .G By Gabriel García" loading="lazy" /></figure>
+		<div class="xg-copy xg-id-copy">
+			<p class="xg-label">{t.idLabel}</p>
+			<p class="xg-text">{t.id}</p>
+		</div>
+		<div class="xg-colors">
+			<figure><img src={g('branding/Color_brown.jpg')} alt="Marrón oscuro #1B1917" loading="lazy" /></figure>
+			<figure><img src={g('branding/Color_ivory.jpg')} alt="Marfil" loading="lazy" /></figure>
+		</div>
+		<figure class="xg-ribbon"><img src={g('branding/cinta-g-algodon.jpg')} alt="Cinta de algodón azul bebé" loading="lazy" /></figure>
+	</section>
+
+	<section class="xg-phrase">
+		<p class="xg-big">{t.phrase[0]}<br />{t.phrase[1]}</p>
+	</section>
+
+	<section class="xg-pack">
+		<div class="xg-copy">
+			<p class="xg-label">{t.packLabel}</p>
+			<p class="xg-text">{t.pack}</p>
+		</div>
+		<div class="xg-pack-grid">
+			<figure class="xg-pk1"><img src={g('branding/cajas.jpg')} alt="" loading="lazy" /></figure>
+			<figure class="xg-pk2"><img src={g('branding/pegatina.jpg')} alt="" loading="lazy" /></figure>
+		</div>
+		<div class="xg-cards">
+			<figure><img src={g('branding/tarjetas-visita.jpg')} alt="Tarjetas cuadradas de .G con código QR" loading="lazy" /></figure>
+			<span class="xg-tiny">{t.cardNote}</span>
+		</div>
+		<figure class="xg-street"><img src={g('branding/calle-toldo-azul.jpg')} alt="" loading="lazy" /></figure>
+	</section>
+
+	<section class="xg-photo">
+		<div class="xg-photo-head">
+			<p class="xg-label">{t.photoLabel}</p>
+			<p class="xg-photo-title" data-xg-fit>{t.photoTitle}</p>
+		</div>
+		<figure class="xg-wide"><img src={g('fotografia/fotografia_tarta_limon_entera.JPG')} alt="" loading="lazy" /></figure>
+		<div class="xg-copy xg-photo-copy"><p class="xg-text">{t.photo}</p></div>
+		<div class="xg-photo-grid">
+			<figure class="xg-ph1"><img src={g('fotografia/fotografia_gabi_chocolates.JPG')} alt="" loading="lazy" /></figure>
+			<figure class="xg-ph2"><img src={g('fotografia/tarta-triangulo-cacao.jpg')} alt="" loading="lazy" /></figure>
+			<figure class="xg-ph3"><img src={g('fotografia/fotografia_oreo.JPG')} alt="" loading="lazy" /></figure>
+			<figure class="xg-ph4"><img src={g('fotografia/6A45AB35-71A0-48B1-9ED1-B4A5AEF66EB7_1_105_c.jpeg')} alt="" loading="lazy" /></figure>
+		</div>
+		<div class="xg-small-pair">
+			<figure><img src={g('fotografia/fotografia_cheescake.JPG')} alt="" loading="lazy" /></figure>
+			<figure><img src={g('fotografia/D458DE10-3D64-4D6A-9994-AE20B026DCC4_1_105_c.jpeg')} alt="" loading="lazy" /></figure>
+		</div>
+		<figure class="xg-wide"><img src={g('fotografia/fotografia_7.JPG')} alt="" loading="lazy" /></figure>
+	</section>
+
+	<section class="xg-web">
+		<a class="xg-domain" href="https://www.tartaspuntog.es" target="_blank" rel="noopener" data-xg-fit>tartaspuntog.es</a>
+		<div class="xg-web-stage">
+			<img class="xg-web-capture" src={g('web/web-pagina-captura.jpg')} alt="Web de .G" loading="lazy" />
+		</div>
+		<div class="xg-web-row">
+			<div class="xg-copy">
+				<p class="xg-label">{t.webLabel}</p>
+				<p class="xg-text">{t.web}</p>
+			</div>
+			<figure class="xg-reel">
+				<video src={g('web/reel-web-g.mp4')} poster={g('web/reel-web-g-poster.jpg')} muted loop playsinline autoplay preload="none"></video>
+				<figcaption class="xg-tiny">{t.reel}</figcaption>
+			</figure>
+		</div>
+	</section>
+
+	<section class="xg-end">
+		<img src={g('fotografia/fotografia_tartas.JPG')} alt="" loading="lazy" />
+	</section>
+</div>
+
+<script>
+	const fit = () => {
+		document.querySelectorAll<HTMLElement>('[data-xg-fit]').forEach((el) => {
+			const box = el.parentElement;
+			if (!box) return;
+			el.style.fontSize = '100px';
+			el.style.display = 'inline-block';
+			const w = el.scrollWidth;
+			el.style.fontSize = `${Math.floor(((100 * box.clientWidth) / w) * 0.995)}px`;
+			el.style.display = 'block';
+		});
+	};
+	fit();
+	document.fonts?.ready.then(fit);
+	window.addEventListener('resize', fit);
+</script>
+
+<style>
+	.xg {
+		--pad: clamp(16px, 3vw, 42px);
+		width: 100vw;
+		margin-left: calc(50% - 50vw);
+		background: #f2efe9;
+		color: #1a1816;
+		overflow-x: clip;
+	}
+	.xg img,
+	.xg video {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.xg figure { margin: 0; }
+	.xg-label {
+		font-family: 'Satoshi', sans-serif;
+		font-weight: 700;
+		font-size: 12px;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		margin: 0 0 12px;
+	}
+	.xg-text {
+		font-family: 'Satoshi', sans-serif;
+		font-size: clamp(13px, 1.1vw, 15px);
+		line-height: 1.45;
+		letter-spacing: 0.04em;
+		max-width: 56ch;
+		margin: 0;
+	}
+	.xg-tiny {
+		display: block;
+		font-family: 'Courier Prime', 'Courier New', monospace;
+		font-size: 11px;
+		letter-spacing: 0.02em;
+		text-transform: lowercase;
+		margin-top: 8px;
+	}
+	.xg-copy { padding: 0 var(--pad) clamp(28px, 4vw, 48px); }
+	@media (min-width: 900px) {
+		.xg-copy { padding-left: calc(var(--pad) + 8.33vw); }
+	}
+
+	/* Portada */
+	.xg-hero {
+		position: relative;
+		margin-top: 58px;
+		height: calc(100svh - 58px);
+		min-height: 560px;
+		overflow: hidden;
+	}
+	.xg-hero-img {
+		position: absolute;
+		inset: 0;
+		height: 100% !important;
+		object-fit: cover;
+		object-position: 50% 50%;
+	}
+	.xg-hero::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(to top, rgba(20, 16, 12, 0.6), rgba(20, 16, 12, 0) 55%);
+		pointer-events: none;
+	}
+	.xg-hero-text {
+		position: absolute;
+		z-index: 1;
+		left: var(--pad);
+		right: var(--pad);
+		bottom: clamp(32px, 6vw, 72px);
+		color: #fff;
+	}
+	.xg-display-box { width: 46%; }
+	.xg-display {
+		font-family: 'Panchang', sans-serif;
+		font-weight: 800;
+		line-height: 0.9;
+		margin: 0 0 12px;
+		white-space: nowrap;
+	}
+	.xg-kicker {
+		font-family: 'Satoshi', sans-serif;
+		font-size: 11px;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		margin: 0 0 10px;
+	}
+	.xg-hero-intro {
+		font-family: 'Satoshi', sans-serif;
+		font-size: clamp(14px, 1.2vw, 17px);
+		line-height: 1.4;
+		max-width: 46ch;
+		margin: 0;
+	}
+	@media (min-width: 900px) {
+		.xg-hero-img { left: 50%; width: 50% !important; }
+		.xg-hero::after { display: none; }
+		.xg-hero-text { right: auto; width: 42vw; color: #1a1816; }
+		.xg-display-box { width: min(24vw, 380px); }
+	}
+
+	/* 01 Identidad */
+	.xg-id { padding-top: clamp(120px, 16vw, 240px); }
+	.xg-logo { margin-bottom: clamp(28px, 4vw, 48px) !important; }
+	.xg-colors {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		margin-top: clamp(60px, 8vw, 120px);
+	}
+	.xg-colors img { aspect-ratio: 4 / 5; object-fit: cover; }
+	.xg-ribbon { width: 100%; }
+	@media (min-width: 900px) {
+		.xg-colors { width: 50%; margin-left: auto; margin-right: var(--pad); }
+	}
+
+	/* Frase */
+	.xg-phrase {
+		padding: clamp(160px, 20vw, 300px) var(--pad);
+		text-align: right;
+	}
+	.xg-big {
+		font-family: 'Bodoni Moda', serif;
+		font-style: italic;
+		font-size: clamp(40px, 8.4vw, 150px);
+		line-height: 1;
+		margin: 0;
+	}
+
+	/* 02 Packaging */
+	.xg-pack-grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		align-items: end;
+	}
+	.xg-pk1 { grid-column: 1 / 9; grid-row: 1; }
+	.xg-pk2 { grid-column: 7 / 13; grid-row: 1; margin-bottom: -18% !important; position: relative; border: clamp(6px, 0.8vw, 12px) solid #f2efe9; }
+	@media (min-width: 900px) {
+		.xg-pk1 { grid-column: 2 / 7; }
+		.xg-pk2 { grid-column: 7 / 10; margin-bottom: 8% !important; border: 0; }
+	}
+	.xg-cards {
+		width: clamp(180px, 46vw, 420px);
+		margin: clamp(160px, 20vw, 280px) auto 0;
+		text-align: center;
+	}
+	.xg-street {
+		width: 62%;
+		margin: clamp(140px, 18vw, 260px) var(--pad) 0 auto !important;
+	}
+	@media (min-width: 900px) { .xg-street { width: 30%; margin-right: 16.66% !important; } }
+
+	/* 03 Fotografía */
+	.xg-photo { padding-top: clamp(140px, 18vw, 280px); }
+	.xg-photo-head { padding: 0 var(--pad); font-size: 1px; margin-bottom: -0.3em; position: relative; z-index: 1; }
+	.xg-photo-head .xg-label { font-size: 12px; }
+	.xg-photo-title {
+		font-family: 'Panchang', sans-serif;
+		font-weight: 800;
+		line-height: 0.82;
+		margin: 0;
+		white-space: nowrap;
+	}
+	.xg-photo-copy { padding-top: 28px; display: flex; justify-content: flex-end; }
+	.xg-photo-grid {
+		display: grid;
+		grid-template-columns: repeat(12, minmax(0, 1fr));
+		column-gap: clamp(8px, 1.2vw, 16px);
+		row-gap: clamp(40px, 6vw, 90px);
+		padding: clamp(60px, 8vw, 120px) var(--pad) 0;
+		align-items: start;
+	}
+	.xg-ph1 { grid-column: 1 / 8; }
+	.xg-ph2 { grid-column: 9 / 13; margin-top: 40% !important; }
+	.xg-ph3 { grid-column: 2 / 6; }
+	.xg-ph4 { grid-column: 7 / 13; margin-top: 20% !important; }
+	@media (min-width: 900px) {
+		.xg-ph1 { grid-column: 1 / 5; }
+		.xg-ph2 { grid-column: 6 / 8; margin-top: 30% !important; }
+		.xg-ph3 { grid-column: 9 / 12; margin-top: 10% !important; }
+		.xg-ph4 { grid-column: 4 / 8; margin-top: 0 !important; }
+	}
+	.xg-small-pair {
+		display: flex;
+		justify-content: center;
+		gap: clamp(14px, 2vw, 28px);
+		padding: clamp(160px, 22vw, 320px) var(--pad);
+	}
+	.xg-small-pair figure { width: clamp(110px, 26vw, 190px); }
+
+	/* 04 Web */
+	.xg-web { padding-top: clamp(140px, 18vw, 280px); }
+	.xg-domain {
+		font-family: 'Satoshi', sans-serif;
+		font-weight: 500;
+		letter-spacing: -0.02em;
+		line-height: 0.85;
+		color: #1a1816;
+		text-decoration: none;
+		white-space: nowrap;
+		margin-bottom: -0.06em;
+		position: relative;
+		z-index: 1;
+	}
+	.xg-web-stage {
+		background: #1b1917 url('/images/projects/02-punto-g/web/web-fondo-bn.jpg') center / cover;
+		padding: clamp(100px, 14vw, 200px) var(--pad);
+		display: flex;
+		justify-content: center;
+	}
+	.xg-web-capture {
+		width: min(84%, 760px) !important;
+		box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+	}
+	.xg-web-row {
+		display: grid;
+		gap: clamp(40px, 6vw, 80px);
+		padding-top: 28px;
+	}
+	.xg-reel { width: clamp(180px, 50vw, 300px); margin: 0 auto !important; }
+	@media (min-width: 900px) {
+		.xg-web-row { grid-template-columns: 1fr auto; align-items: start; padding-right: 16.66%; }
+	}
+
+	/* Cierre */
+	.xg-end { margin-top: clamp(140px, 18vw, 260px); }
+</style>
