@@ -20,6 +20,8 @@ const t = {
 		photoLabel: '03 — Fotografía',
 		photo: 'Dos sesiones: Gabriel en plena faena y las tartas recién cortadas, muy de cerca, para que se note la textura.',
 		photoTitle: 'antojo',
+		bandPhrase: ['hecho', 'a mano.'],
+		cropPhrase: 'de cerca.',
 		webLabel: '04 — Web',
 		web: 'Una web editorial donde las tartas mandan: mucha foto y poco texto.',
 		reel: 'he diseñado una web que da hambre'
@@ -36,6 +38,8 @@ const t = {
 		photoLabel: '03 — Photography',
 		photo: 'Two shoots: Gabriel at work and the cakes freshly cut, up close, so you can feel the texture.',
 		photoTitle: 'craving',
+		bandPhrase: ['made', 'by hand.'],
+		cropPhrase: 'up close.',
 		webLabel: '04 — Website',
 		web: 'An editorial website where the cakes lead: lots of photography and little text.',
 		reel: 'i designed a website that makes you hungry'
@@ -96,17 +100,30 @@ const t = {
 		</div>
 		<figure class="xg-wide"><img src={g('fotografia/fotografia_tarta_limon_entera.JPG')} alt="" loading="lazy" /></figure>
 		<div class="xg-copy xg-photo-copy"><p class="xg-text">{t.photo}</p></div>
-		<div class="xg-photo-grid">
-			<figure class="xg-ph1"><img src={g('fotografia/fotografia_gabi_chocolates.JPG')} alt="" loading="lazy" /></figure>
-			<figure class="xg-ph2"><img src={g('fotografia/tarta-triangulo-cacao.jpg')} alt="" loading="lazy" /></figure>
-			<figure class="xg-ph3"><img src={g('fotografia/fotografia_oreo.JPG')} alt="" loading="lazy" /></figure>
-			<figure class="xg-ph4"><img src={g('fotografia/6A45AB35-71A0-48B1-9ED1-B4A5AEF66EB7_1_105_c.jpeg')} alt="" loading="lazy" /></figure>
+		<div class="xg-band">
+			<figure class="xg-band-img"><img src={g('fotografia/fotografia_gabi_chocolates.JPG')} alt="" loading="lazy" /><figcaption class="xg-tiny">fig. 01</figcaption></figure>
+			<p class="xg-band-phrase">{t.bandPhrase[0]}<br />{t.bandPhrase[1]}</p>
+			<figure class="xg-band-small"><img src={g('fotografia/tarta-triangulo-cacao.jpg')} alt="" loading="lazy" /></figure>
 		</div>
+
+		<div class="xg-spread">
+			<figure class="xg-spread-left"><img src={g('fotografia/fotografia_oreo.JPG')} alt="" loading="lazy" /></figure>
+			<div class="xg-spread-right">
+				<span class="xg-tiny xg-folio">.G — {t.photoLabel.split('— ')[1].toLowerCase()}</span>
+				<figure><img src={g('fotografia/6A45AB35-71A0-48B1-9ED1-B4A5AEF66EB7_1_105_c.jpeg')} alt="" loading="lazy" /><figcaption class="xg-tiny">fig. 02</figcaption></figure>
+				<span class="xg-tiny xg-page">p. 22</span>
+			</div>
+		</div>
+
+		<figure class="xg-crop">
+			<img src={g('fotografia/C110F99B-F169-4474-BB53-D288C0980722_1_105_c.jpeg')} alt="" loading="lazy" />
+			<p class="xg-crop-phrase">{t.cropPhrase}</p>
+		</figure>
+
 		<div class="xg-small-pair">
 			<figure><img src={g('fotografia/fotografia_cheescake.JPG')} alt="" loading="lazy" /></figure>
 			<figure><img src={g('fotografia/D458DE10-3D64-4D6A-9994-AE20B026DCC4_1_105_c.jpeg')} alt="" loading="lazy" /></figure>
 		</div>
-		<figure class="xg-wide"><img src={g('fotografia/fotografia_7.JPG')} alt="" loading="lazy" /></figure>
 	</section>
 
 	<section class="xg-web">
@@ -314,23 +331,93 @@ const t = {
 		white-space: nowrap;
 	}
 	.xg-photo-copy { padding-top: 28px; display: flex; justify-content: flex-end; }
-	.xg-photo-grid {
+	.xg-band .xg-tiny { color: rgba(242, 239, 233, 0.7); }
+	/* Banda marrón */
+	.xg-band {
+		margin-top: clamp(100px, 12vw, 200px);
+		background: #1b1917;
+		color: #f2efe9;
+		padding: clamp(64px, 9vw, 140px) var(--pad) 0;
 		display: grid;
 		grid-template-columns: repeat(12, minmax(0, 1fr));
-		column-gap: clamp(8px, 1.2vw, 16px);
-		row-gap: clamp(40px, 6vw, 90px);
-		padding: clamp(60px, 8vw, 120px) var(--pad) 0;
+		column-gap: 16px;
 		align-items: start;
 	}
-	.xg-ph1 { grid-column: 1 / 8; }
-	.xg-ph2 { grid-column: 9 / 13; margin-top: 40% !important; }
-	.xg-ph3 { grid-column: 2 / 6; }
-	.xg-ph4 { grid-column: 7 / 13; margin-top: 20% !important; }
+	.xg-band-img { grid-column: 1 / 9; grid-row: 1 / 3; margin-bottom: clamp(64px, 9vw, 140px) !important; }
+	.xg-band-phrase {
+		grid-column: 7 / 13;
+		grid-row: 1;
+		margin: clamp(40px, 8vw, 120px) 0 0;
+		font-family: 'Bodoni Moda', serif;
+		font-style: italic;
+		font-size: clamp(36px, 7vw, 120px);
+		line-height: 0.95;
+		text-align: right;
+		position: relative;
+		z-index: 1;
+	}
+	.xg-band-small {
+		grid-column: 9 / 13;
+		grid-row: 2;
+		align-self: end;
+		margin-bottom: clamp(-120px, -10vw, -50px) !important;
+		position: relative;
+		z-index: 1;
+	}
 	@media (min-width: 900px) {
-		.xg-ph1 { grid-column: 1 / 5; }
-		.xg-ph2 { grid-column: 6 / 8; margin-top: 30% !important; }
-		.xg-ph3 { grid-column: 9 / 12; margin-top: 10% !important; }
-		.xg-ph4 { grid-column: 4 / 8; margin-top: 0 !important; }
+		.xg-band-img { grid-column: 2 / 7; }
+		.xg-band-phrase { grid-column: 6 / 12; text-align: left; padding-left: 8%; }
+		.xg-band-small { grid-column: 9 / 11; }
+	}
+
+	/* Doble página de revista */
+	.xg-spread {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		margin-top: clamp(200px, 24vw, 360px);
+		border-top: 1px solid rgba(26, 24, 22, 0.15);
+		border-bottom: 1px solid rgba(26, 24, 22, 0.15);
+	}
+	.xg-spread-left img { height: 100% !important; object-fit: cover; aspect-ratio: 3 / 4; }
+	.xg-spread-right {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 18% 14%;
+	}
+	.xg-spread-right figure { width: 62%; }
+	.xg-folio { position: absolute; top: 14px; right: var(--pad); margin: 0; }
+	.xg-page { position: absolute; bottom: 14px; right: var(--pad); margin: 0; }
+	@media (min-width: 900px) {
+		.xg-spread { width: 72%; margin-left: auto; margin-right: auto; }
+	}
+
+	/* Recorte extremo */
+	.xg-crop {
+		position: relative;
+		margin-top: clamp(160px, 20vw, 300px) !important;
+		height: clamp(420px, 80svh, 900px);
+		overflow: hidden;
+	}
+	.xg-crop img {
+		position: absolute;
+		inset: 0;
+		height: 100% !important;
+		object-fit: cover;
+		object-position: 50% 55%;
+		transform: scale(1.4);
+	}
+	.xg-crop-phrase {
+		position: absolute;
+		left: var(--pad);
+		bottom: clamp(24px, 5vw, 64px);
+		margin: 0;
+		font-family: 'Panchang', sans-serif;
+		font-weight: 500;
+		font-size: clamp(40px, 9vw, 160px);
+		line-height: 1;
+		color: #f2efe9;
 	}
 	.xg-small-pair {
 		display: flex;
