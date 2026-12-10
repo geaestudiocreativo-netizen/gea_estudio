@@ -1,0 +1,320 @@
+---
+// Planificador de feed (widget para Notion). Página independiente, sin cabecera ni pie de la web.
+// Uso: /feed?db=<id de la base de datos de Notion>&u=<usuario de Instagram>
+//   &clave=<FEED_EDIT_KEY>  activa arrastrar, fijar y preparar la base de datos
+//   &tema=oscuro|claro      fuerza el tema (Notion no avisa al widget de su modo oscuro)
+//   &cols=5                 abre en la vista de 5 columnas
+//   db=demo                 enseña un ejemplo sin Notion
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Planificador de feed · Gea</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<style is:global>
+/* Gea editorial: lino #F2EFE9, tinta #1A1816, Bodoni Moda para títulos, Satoshi para todo lo pequeño. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#F2EFE9,#191715);--surface:light-dark(#FBFAF7,#221F1C);--ink:light-dark(#1A1816,#F5F1EB);
+  --muted:light-dark(#7A716A,#A69C92);--line:light-dark(#DCD5CB,#38322D);--accent:light-dark(#A0402C,#D27A62);
+  --tile:light-dark(#E3DDD2,#2B2724);--serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --sans:"Satoshi",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:14px 12px 28px}
+.wrap.wide{max-width:1100px}
+/* Barra */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.bar .name{margin-right:auto;font:500 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;min-height:32px;display:inline-flex;align-items:center;gap:6px;background:var(--surface)}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill svg{width:14px;height:14px}
+.pill.spin svg{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+/* Perfil */
+.prof{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center;padding:6px 4px 16px}
+.av{width:76px;height:76px;border-radius:50%;background:var(--tile);display:grid;place-items:center;overflow:hidden;font:italic 30px/1 var(--serif);border:1px solid var(--line)}
+.av img{width:100%;height:100%;object-fit:cover}
+.prof h1{margin:0;font:400 clamp(22px,4vw,30px)/1.05 var(--serif)}
+.prof h1 em{font-style:italic}
+.prof .handle{font-size:13px;color:var(--muted)}
+.prof .counts{display:flex;gap:16px;font-size:13px;margin-top:4px}
+.prof .counts b{font-weight:700;font-variant-numeric:tabular-nums}
+.prof .bio{grid-column:1/-1;margin:4px 0 0;white-space:pre-line;font-size:13.5px;max-width:60ch}
+.tabs{display:flex;border-top:1px solid var(--line)}
+.tabs span{flex:1;text-align:center;padding:9px 0 8px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.tabs span:first-child{color:var(--ink);box-shadow:inset 0 1px 0 var(--ink)}
+/* Cuadrícula */
+.grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:3px}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;background:var(--tile);display:block;width:100%;text-align:left;color:#fff;touch-action:manipulation}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tile .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;color:var(--muted);font:italic 15px/1.15 var(--serif);text-align:center;overflow-wrap:anywhere}
+.tile .ics{position:absolute;top:6px;right:6px;display:flex;gap:4px}
+.tile .ics svg{width:16px;height:16px;filter:drop-shadow(0 0 2px rgba(0,0,0,.55))}
+.tile .lab{position:absolute;left:0;right:0;bottom:0;padding:22px 7px 6px;background:linear-gradient(transparent,rgba(0,0,0,.6));font-size:10.5px;line-height:1.25;display:none}
+.tile .lab b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.labels .tile .lab{display:block}
+.tile .st{position:absolute;top:6px;left:6px;font:700 8.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;background:rgba(245,241,235,.93);color:#1A1816;padding:3px 5px;border-radius:2px;display:none}
+.labels .tile .st{display:block}
+.tile.ghost{opacity:.3}
+.tile.chosen{outline:3px solid var(--accent);outline-offset:-3px}
+.edit .grid .tile:not(.pin){cursor:grab}
+.empty{grid-column:1/-1;padding:48px 16px;text-align:center;color:var(--muted)}
+/* Ideas sin fecha */
+.ideas{margin-top:22px}
+.ideas h2{font:400 20px/1.1 var(--serif);margin:0 0 2px}
+.ideas p{margin:0 0 10px;color:var(--muted);font-size:12.5px}
+.tray{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:3px;min-height:40px}
+.tray .tile .ph{font-size:12px}
+/* Aviso / ayuda */
+.msg{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin:8px 0;font-size:14px}
+.msg h2{font:400 24px/1.1 var(--serif);margin:0 0 8px}
+.msg ol{padding-left:20px;margin:8px 0}
+.msg code{font-size:12.5px;background:var(--bg);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:13px;z-index:30;max-width:calc(100vw - 24px);text-align:center}
+/* Vista de publicación */
+dialog{border:0;padding:0;background:var(--surface);color:var(--ink);width:min(470px,calc(100vw - 20px));max-height:calc(100dvh - 20px);border-radius:14px;overflow:auto}
+dialog::backdrop{background:rgba(20,16,12,.6)}
+.ph-head{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ph-head .av{width:32px;height:32px;font-size:14px}
+.ph-head b{font-weight:700;font-size:13px}
+.ph-head span{font-size:12px;color:var(--muted)}
+.ph-head .x{margin-left:auto;width:36px;height:36px;display:grid;place-items:center;border-radius:50%}
+.ph-head .x svg{width:18px;height:18px}
+.media{position:relative;background:#000}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slides>div{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:var(--ar,4/5);display:grid;place-items:center}
+.slides img,.slides video{width:100%;height:100%;object-fit:cover;display:block}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.85);color:#1A1816;display:grid;place-items:center}
+.nav svg{width:16px;height:16px}.nav.p{left:8px}.nav.n{right:8px}.nav[hidden]{display:none}
+.dots{display:flex;justify-content:center;gap:4px;padding:10px 0 0}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+.ph-body{padding:10px 14px 16px;display:flex;flex-direction:column;gap:8px}
+.ph-body .cap{white-space:pre-wrap;font-size:14px;margin:0;overflow-wrap:anywhere}
+.ph-body .meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted)}
+.ph-body .meta span{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.ph-acts{display:flex;flex-wrap:wrap;gap:8px}
+.noimg{color:#bbb;font:italic 18px/1.2 var(--serif);padding:20px;text-align:center}
+@media (max-width:420px){.prof{gap:4px 12px}.av{width:60px;height:60px}.bar .name{width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="bar">
+    <span class="name" id="bname">Planificador de feed</span>
+    <button class="pill" id="b-labels" aria-pressed="false" type="button">Fechas</button>
+    <button class="pill" id="b-cols" aria-pressed="false" type="button">5 columnas</button>
+    <button class="pill" id="b-ref" type="button" aria-label="Actualizar desde Notion"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg>Actualizar</button>
+  </div>
+  <div id="app"><p class="msg">Cargando el feed…</p></div>
+</div>
+<dialog id="dlg" aria-label="Publicación"></dialog>
+<script is:inline src="/vendor/sortable-1.15.6.min.js"></script>
+<script is:inline>
+{
+const Q=new URLSearchParams(location.search);
+const DB=(Q.get("db")||"").trim();
+const DEMO=DB==="demo";
+let KEY=Q.get("clave")||"";
+try{if(KEY&&DB)localStorage.setItem("gea-feed-key:"+DB,KEY);else KEY=localStorage.getItem("gea-feed-key:"+DB)||""}catch(_){}
+const EDIT=!!KEY||DEMO;
+const theme=Q.get("tema");if(theme)document.documentElement.dataset.theme=/osc|dark/.test(theme)?"dark":"light";
+const $=s=>document.querySelector(s);
+const app=$("#app"),wrap=$("#wrap"),dlg=$("#dlg");
+let data=null,cols=Q.get("cols")==="5"?5:3,labels=false,sortables=[];
+try{labels=localStorage.getItem("gea-feed-labels")==="1";if(!Q.get("cols")&&localStorage.getItem("gea-feed-cols")==="5")cols=5}catch(_){}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const IC={
+  carrusel:'<svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.6" aria-label="Carrusel"><rect x="2" y="4.5" width="9" height="9" rx="1"/><path d="M5 2.5h8.5V11"/></svg>',
+  reel:'<svg viewBox="0 0 16 16" fill="#fff" aria-label="Reel"><path d="M5 3.5v9l7.5-4.5z"/></svg>',
+  pin:'<svg viewBox="0 0 16 16" fill="#fff" aria-label="Fijado"><path d="M10.2 1.5 14.5 5.8l-1.4.6-2.6 2.6.3 3.1-1.3 1.3-2.6-2.6L3 14.6l-.6-.6 3.8-3.9-2.6-2.6L4.9 6.2l3.1.3 2.6-2.6z"/></svg>'};
+const ARROW=d=>`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${d?"M6 3l5 5-5 5":"M10 3 5 8l5 5"}"/></svg>`;
+const ini=()=>((data&&data.title)||"G").trim()[0]||"G";
+const fmtDate=s=>{if(!s)return"Sin fecha";const d=new Date(s.length===10?s+"T12:00":s);const o={day:"numeric",month:"short"};if(s.length>10)Object.assign(o,{hour:"2-digit",minute:"2-digit"});return d.toLocaleDateString("es-ES",o)};
+const isPub=p=>/publicad|publish/i.test(p.status||"");
+let tt;function toast(m){let t=$(".toast");if(!t){t=document.createElement("div");t.className="toast";t.setAttribute("role","status");document.body.append(t)}t.textContent=m;clearTimeout(tt);tt=setTimeout(()=>t.remove(),2800)}
+
+/* ---------- datos ---------- */
+async function load(){
+  const b=$("#b-ref");b.classList.add("spin");
+  try{
+    if(DEMO)data=data||demo();
+    else{
+      if(!DB){help();return}
+      const r=await fetch("/api/feed?db="+encodeURIComponent(DB)+"&t="+Date.now());
+      const j=await r.json().catch(()=>({error:"Respuesta extraña del servidor."}));
+      if(!r.ok){problem(j.error,r.status);return}
+      data=j}
+    render()
+  }catch(e){problem("No se pudo conectar. Revisa la conexión y pulsa Actualizar.")}
+  finally{b.classList.remove("spin")}
+}
+async function save(changes,okMsg){
+  if(!changes.length)return;
+  if(DEMO){toast(okMsg+" (ejemplo: no se guarda)");return}
+  try{const r=await fetch("/api/feed",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({db:DB,key:KEY,action:"update",changes})});
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Error");toast(okMsg)}
+  catch(e){toast("No se guardó en Notion: "+e.message);load()}
+}
+
+/* ---------- pintar ---------- */
+function tile(p,i){
+  const m=p.media[0];
+  const fig=!m?`<span class="ph">${esc(p.title||"Sin título")}</span>`:m.type==="video"?`<video src="${esc(m.url)}#t=0.1" muted playsinline preload="metadata"></video>`:`<img src="${esc(m.url)}" alt="" loading="lazy" referrerpolicy="no-referrer">`;
+  const ics=(p.pinned?IC.pin:"")+(p.format==="reel"?IC.reel:p.format==="carrusel"||p.media.length>1?IC.carrusel:"");
+  return `<button type="button" class="tile${p.pinned?" pin":""}" data-id="${esc(p.id)}" aria-label="${esc((p.title||"Publicación")+", "+fmtDate(p.date))}">${fig}<span class="ics">${ics}</span>${p.status&&!isPub(p)?`<span class="st">${esc(p.status)}</span>`:""}<span class="lab"><b>${esc(p.title||"Sin título")}</b>${esc(fmtDate(p.date))}</span></button>`;
+}
+function order(){
+  const pins=data.posts.filter(p=>p.pinned).slice(0,3);
+  const dated=data.posts.filter(p=>!p.pinned&&p.date).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,60);
+  const ideas=data.posts.filter(p=>!p.pinned&&!p.date);
+  return{pins,dated,ideas};
+}
+function render(){
+  const{pins,dated,ideas}=order();
+  document.body.classList.toggle("labels",labels);document.body.classList.toggle("edit",EDIT);
+  wrap.classList.toggle("wide",cols===5);
+  $("#b-labels").setAttribute("aria-pressed",labels);$("#b-cols").setAttribute("aria-pressed",cols===5);
+  $("#bname").textContent=(EDIT?"Editando · ":"")+(data.title||"Planificador de feed");
+  const handle=Q.get("u")||(data.title||"").toLowerCase().replace(/\s+/g,".").replace(/[^a-z0-9._]/g,"");
+  const pend=dated.filter(p=>!isPub(p)).length;
+  const av=data.avatar?`<img src="${esc(data.avatar)}" alt="">`:esc(data.emoji||ini());
+  const tw=(data.title||"").trim().split(/\s+/);
+  const title=tw.length>1?esc(tw.slice(0,-1).join(" "))+" <em>"+esc(tw.at(-1))+"</em>":`<em>${esc(data.title||"Feed")}</em>`;
+  app.innerHTML=`
+  <section class="prof" aria-label="Perfil">
+    <div class="av">${av}</div>
+    <div><h1>${title}</h1><div class="handle">@${esc(handle.replace(/^@/,""))}</div>
+      <div class="counts"><span><b>${pins.length+dated.length}</b> en la cuadrícula</span><span><b>${pend}</b> por publicar</span>${ideas.length?`<span><b>${ideas.length}</b> ideas</span>`:""}</div></div>
+    ${data.bio?`<p class="bio">${esc(data.bio)}</p>`:""}
+  </section>
+  <div class="tabs"><span>Publicaciones</span><span>Reels</span><span>Etiquetas</span></div>
+  <div class="grid" id="grid" style="--cols:${cols}">${pins.map(tile).join("")}${dated.map(tile).join("")}${!pins.length&&!dated.length?`<p class="empty">Aún no hay publicaciones con fecha. Añádelas en Notion y pulsa Actualizar.</p>`:""}</div>
+  ${ideas.length||EDIT?`<section class="ideas"><h2>Ideas <em>sin fecha</em></h2><p>${EDIT?"Arrastra una idea a la cuadrícula para darle fecha.":"Publicaciones que aún no tienen día."}</p><div class="tray" id="tray">${ideas.map(tile).join("")}</div></section>`:""}
+  ${EDIT&&!DEMO&&data.schema&&Object.values(data.schema).some(v=>!v)?`<p class="msg">A esta base de datos le faltan columnas del planificador (fecha, imágenes, enlace, formato, fijado…). <button class="pill" id="b-setup" type="button">Añadirlas en Notion</button></p>`:""}`;
+  app.querySelectorAll(".tile").forEach(t=>t.addEventListener("click",()=>openPost(t.dataset.id)));
+  const su=$("#b-setup");if(su)su.onclick=setup;
+  sortables.forEach(s=>s.destroy());sortables=[];
+  if(EDIT&&window.Sortable){
+    const opt={group:"feed",animation:160,ghostClass:"ghost",chosenClass:"chosen",delay:180,delayOnTouchOnly:true,filter:".pin,.empty",onMove:e=>!(e.related&&e.related.classList.contains("pin")&&e.to.id==="grid"),onEnd:reorder};
+    sortables.push(Sortable.create($("#grid"),opt));
+    if($("#tray"))sortables.push(Sortable.create($("#tray"),{...opt,sort:false}));
+  }
+}
+const byId=id=>data.posts.find(p=>p.id===id);
+const day=(s,n)=>{const d=new Date((s||"").slice(0,10)+"T12:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+// Al soltar: las fechas se quedan en su hueco y las publicaciones cambian de hueco (como en Instagram).
+function reorder(e){
+  if(e.from===e.to&&e.oldIndex===e.newIndex)return;
+  const{dated}=order();
+  const slots=dated.map(p=>p.date);
+  const ids=[...$("#grid").querySelectorAll(".tile:not(.pin)")].map(t=>t.dataset.id);
+  const changes=[];
+  const moved=byId(e.item.dataset.id);
+  if(e.to.id==="tray"){ // de la cuadrícula a ideas: se queda sin fecha
+    if(e.from.id==="grid"){moved.date="";changes.push({id:moved.id,date:""})}
+    render();save(changes,"Vuelve a ideas sin fecha");return}
+  if(e.from.id==="tray"){ // una idea entra: fecha entre sus vecinas
+    const k=ids.indexOf(moved.id),newer=byId(ids[k-1]),older=byId(ids[k+1]);
+    let d;if(newer&&older){const a=new Date(older.date.slice(0,10)),b=new Date(newer.date.slice(0,10));const gap=Math.round((b-a)/864e5);d=gap>1?day(older.date,Math.floor(gap/2)):older.date.slice(0,10)}
+    else if(newer)d=day(newer.date,-1);else if(older)d=day(older.date,1);else d=day(new Date().toISOString().slice(0,10),1);
+    moved.date=d;changes.push({id:moved.id,date:d});render();save(changes,"«"+(moved.title||"Idea")+"» pasa al "+fmtDate(d));return}
+  ids.forEach((id,k)=>{const p=byId(id);if(p&&slots[k]&&p.date!==slots[k]){p.date=slots[k];changes.push({id,date:slots[k]})}});
+  render();save(changes,"Orden guardado en Notion");
+}
+async function setup(){
+  try{const r=await fetch("/api/feed",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({db:DB,key:KEY,action:"setup"})});
+    const j=await r.json();if(!r.ok)throw new Error(j.error);toast(j.added.length?"Añadidas: "+j.added.join(", "):"No faltaba nada");load()}
+  catch(e){toast("No se pudo: "+e.message)}
+}
+
+/* ---------- vista de publicación ---------- */
+function openPost(id){
+  const p=byId(id);if(!p)return;
+  const n=p.media.length,ar=p.format==="reel"?"9/16":"4/5";
+  const av=data.avatar?`<img src="${esc(data.avatar)}" alt="">`:esc(data.emoji||ini());
+  const slides=n?p.media.map(m=>`<div>${m.type==="video"?`<video src="${esc(m.url)}" controls playsinline muted loop preload="metadata"></video>`:`<img src="${esc(m.url)}" alt="" referrerpolicy="no-referrer">`}</div>`).join(""):`<div><span class="noimg">${esc(p.title||"Sin imagen")}</span></div>`;
+  dlg.innerHTML=`
+   <div class="ph-head"><div class="av">${av}</div><div><b>${esc(data.title||"")}</b><br><span>${esc(fmtDate(p.date))}</span></div>
+     <button class="x" type="button" aria-label="Cerrar"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>
+   <div class="media" style="--ar:${ar}"><div class="slides" tabindex="0">${slides}</div>
+     <button class="nav p" type="button" aria-label="Anterior" hidden>${ARROW(0)}</button><button class="nav n" type="button" aria-label="Siguiente" ${n>1?"":"hidden"}>${ARROW(1)}</button></div>
+   ${n>1?`<div class="dots">${p.media.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}
+   <div class="ph-body">
+     <div class="meta"><span>${esc(p.format==="reel"?"Reel":p.format==="carrusel"||n>1?"Carrusel · "+n:"Foto")}</span>${p.status?`<span>${esc(p.status)}</span>`:""}${p.pinned?"<span>Fijado</span>":""}</div>
+     ${p.title?`<b>${esc(p.title)}</b>`:""}
+     ${p.caption?`<p class="cap">${esc(p.caption)}</p>`:""}
+     <div class="ph-acts">${p.caption?`<button class="pill" id="d-copy" type="button">Copiar texto</button>`:""}
+       ${EDIT?`<button class="pill" id="d-pin" type="button">${p.pinned?"Quitar fijado":"Fijar arriba"}</button>`:""}
+       ${EDIT&&p.url?`<a class="pill" href="${esc(p.url)}" target="_blank" rel="noopener">Abrir en Notion</a>`:""}</div>
+   </div>`;
+  const sl=dlg.querySelector(".slides"),pv=dlg.querySelector(".nav.p"),nx=dlg.querySelector(".nav.n"),dots=dlg.querySelectorAll(".dots i");
+  const go=k=>sl.scrollTo({left:k*sl.clientWidth,behavior:"smooth"});
+  const cur=()=>Math.round(sl.scrollLeft/Math.max(1,sl.clientWidth));
+  pv.onclick=()=>go(cur()-1);nx.onclick=()=>go(cur()+1);
+  sl.addEventListener("scroll",()=>{const k=cur();pv.hidden=k<=0;nx.hidden=k>=n-1;dots.forEach((d,i)=>d.classList.toggle("on",i===k));sl.querySelectorAll("video").forEach((v,i)=>i!==k&&v.pause())},{passive:true});
+  sl.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur()+1);if(e.key==="ArrowLeft")go(cur()-1)});
+  dlg.querySelector(".x").onclick=()=>dlg.close();
+  const cp=dlg.querySelector("#d-copy");if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(p.caption);cp.textContent="Copiado"}catch(_){cp.textContent="No se pudo copiar"}};
+  const pn=dlg.querySelector("#d-pin");if(pn)pn.onclick=()=>{
+    if(!p.pinned&&data.posts.filter(x=>x.pinned).length>=3){toast("Instagram solo deja fijar 3. Quita uno antes.");return}
+    p.pinned=!p.pinned;dlg.close();render();save([{id:p.id,pinned:p.pinned}],p.pinned?"Fijado arriba":"Ya no está fijado")};
+  dlg.showModal();
+  const v=sl.querySelector("video");if(v&&p.format==="reel")v.play().catch(()=>{});
+}
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("close",()=>dlg.querySelectorAll("video").forEach(v=>v.pause()));
+
+/* ---------- mensajes ---------- */
+function problem(msg,status){
+  app.innerHTML=`<div class="msg"><h2>No puedo leer el <em>feed</em></h2><p>${esc(msg||"Algo ha fallado.")}</p>${status===404||status===400?`<p>Comprueba que el enlace lleva <code>?db=</code> con el identificador de la base de datos y que la base de datos está conectada a la integración en Notion (··· → Conexiones).</p>`:""}</div>`;
+}
+function help(){
+  app.innerHTML=`<div class="msg"><h2>Planificador de <em>feed</em></h2>
+  <p>Este widget enseña una base de datos de Notion como la cuadrícula de Instagram.</p>
+  <ol><li>En Notion, crea una base de datos (una por cliente) y conéctala a la integración del planificador: ··· → Conexiones.</li>
+  <li>Copia el enlace de la base de datos; el identificador son las 32 letras y números antes de <code>?v=</code>.</li>
+  <li>En una página de Notion escribe <code>/embed</code> y pega <code>${esc(location.origin)}/feed?db=IDENTIFICADOR</code>.</li></ol>
+  <p><a href="?db=demo">Ver un ejemplo</a></p></div>`;
+}
+function demo(){
+  const I="/images/",d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")};
+  const P=(title,date,media,o={})=>({id:"demo-"+title,title,date,media:media.map(u=>({type:/\.mp4$/.test(u)?"video":"image",url:I+u})),format:o.f||(media.length>1?"carrusel":/\.mp4$/.test(media[0]||"")?"reel":"foto"),status:o.s||(date&&date<d(0)?"Publicado":"Programado"),pinned:!!o.pin,caption:o.c||"",url:""});
+  return{title:"Gea Estudio",bio:"Estudio creativo en Logroño.\nTransformamos negocios en universos creativos.",avatar:"",emoji:"",schema:{},posts:[
+    P("Glow, capítulo 01",d(-40),["projects/04-glow/hero.jpg"],{pin:true,c:"Un nombre, dos dueñas y una persiana a punto de subir."}),
+    P("Mercurio: la plata, líquida",d(-30),["projects/05-mercurio/hero.jpg","projects/05-mercurio/historia/04-producto-anillo.jpg","projects/05-mercurio/historia/05-imagen-anillo-labios.jpg"],{pin:true}),
+    P("Musa",d(9),["projects/05-mercurio/historia/05-reel-pintora.mp4"],{s:"Preparando",c:"Del taller al museo."}),
+    P("Orquídea",d(7),["others/orquidea-blanca.jpg"],{s:"Listo"}),
+    P(".G: tartas de autor",d(5),["projects/02-punto-g/hero.JPG","services/fotografia-home.jpg"],{s:"Programado"}),
+    P("Fachada Mercurio",d(3),["projects/05-mercurio/historia/06-espacio-fachada.jpg"]),
+    P("Collar",d(1),["projects/05-mercurio/historia/04-producto-collar.jpg"],{s:"Listo"}),
+    P("Lanzarote",d(-2),["projects/05-mercurio/historia/05-imagen-lanzarote.jpg"]),
+    P("Revista",d(-5),["projects/05-mercurio/historia/05-imagen-revista-brazalete.jpg"]),
+    P("Web",d(-8),["services/web-home.jpg"]),
+    P("Branding",d(-12),["services/branding-home.jpg"]),
+    P("Retrato",d(-15),["projects/05-mercurio/historia/05-imagen-pintora-retrato.jpg"]),
+    P("Editorial",d(-19),["services/editorial-home.jpg"]),
+    P("Gota",d(-23),["projects/05-mercurio/historia/anillo-gota.jpg"]),
+    P("Un día en el estudio","",[],{s:"Idea"}),
+    P("Antes y después Talleres","",["services/web-service.jpg"],{s:"Idea",f:"reel"})]};
+}
+
+$("#b-labels").onclick=()=>{labels=!labels;try{localStorage.setItem("gea-feed-labels",labels?"1":"0")}catch(_){}render()};
+$("#b-cols").onclick=()=>{cols=cols===5?3:5;try{localStorage.setItem("gea-feed-cols",String(cols))}catch(_){}render()};
+$("#b-ref").onclick=()=>{if(DEMO){toast("Es un ejemplo: no hay nada que actualizar");return}load()};
+load();
+}
+</script>
+</body>
+</html>
